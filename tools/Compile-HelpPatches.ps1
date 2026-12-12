@@ -123,6 +123,7 @@ $OurNodes = @{
     'Split'              = '(GeometryNodes|FeatureNodes)\.Split\('
     'GeometryFactory'    = 'GeometryNodes\.GeometryFactory\('
     'Coordinate (FromVector2)' = 'GeometryNodes\.CoordinateFromVector2\('
+    'Nearest'            = 'IndexNodes\.Nearest\('
     'FromSKPath'         = 'GeometryNodes\.FromSKPath\('
     'FromSKPath (Lines)' = 'GeometryNodes\.FromSKPathLines\('
     'ToSKPath'           = 'GeometryNodes\.ToSKPath\('

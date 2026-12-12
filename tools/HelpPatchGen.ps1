@@ -211,6 +211,7 @@ function Region($d, [string]$Bounds, [string]$TopAt, [string]$BottomAt, $Region 
     $r = [pscustomobject]@{
         Id = New-Id; Top = New-Id; Bottom = New-Id; Bounds = $Bounds; TopAt = $TopAt; BottomAt = $BottomAt; Kind = $Kind
         Elements = [System.Collections.Generic.List[object]]::new()
+        More = [System.Collections.Generic.List[string]]::new()
     }
     if ($Region) { $Region.Elements.Add($r) } else { $d.Elements.Add($r) }
     $r
@@ -224,6 +225,14 @@ function Region($d, [string]$Bounds, [string]$TopAt, [string]$BottomAt, $Region 
 # compares geometry by value. Geometries hands the new objects straight through.) Shape copied
 # from shipped help: ProcessStatefulRegion Cache, pins Force / Dispose Cached Outputs / Has
 # Changed, inner patches Create and Then. Same wiring rules as ForEach.
+# One more control point on a region, beyond its first Top and Bottom: a Cache with several inputs
+# or outputs. -At is canvas coordinates on the region's border. Returns its id.
+function ControlPoint($r, [ValidateSet('Top', 'Bottom')][string]$Alignment, [string]$At) {
+    $id = New-Id
+    $r.More.Add("            <ControlPoint Id=`"$id`" Bounds=`"$At`" Alignment=`"$Alignment`" />")
+    $id
+}
+
 function CacheRegion($d, [string]$Bounds, [string]$TopAt, [string]$BottomAt, $Region = $null) {
     Region $d $Bounds $TopAt $BottomAt -Region $Region -Kind 'Cache'
 }
@@ -244,6 +253,7 @@ function Render-Element($e) {
             "            <Pin Id=`"$(New-Id)`" Name=`"Has Changed`" Kind=`"OutputPin`" />",
             $(if ($e.TopAt) { "            <ControlPoint Id=`"$($e.Top)`" Bounds=`"$($e.TopAt)`" Alignment=`"Top`" />" } else { $null }),
             "            <ControlPoint Id=`"$($e.Bottom)`" Bounds=`"$($e.BottomAt)`" Alignment=`"Bottom`" />",
+            $(if ($e.More.Count) { $e.More -join "`r`n" } else { $null }),
             "            <Patch Id=`"$(New-Id)`" ManuallySortedPins=`"true`">",
             "              <Patch Id=`"$(New-Id)`" Name=`"Create`" ManuallySortedPins=`"true`" />",
             "              <Patch Id=`"$(New-Id)`" Name=`"Then`" ManuallySortedPins=`"true`" />",

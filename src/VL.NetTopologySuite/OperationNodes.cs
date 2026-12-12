@@ -306,6 +306,10 @@ public static partial class OperationNodes
 
     // ── Predicates ────────────────────────────────────────────────────────────
 
+    // Many points against one area: SpatialIndex and Query with a Predicate, outside the loop, prepare
+    // the area once and skip the far points (docs/DESIGN-SPATIAL-QUERIES.md, direction B). These
+    // nodes stay plain NTS calls with no hidden cache; their remarks point the way.
+
     // The broadest of the predicates and usually the one to reach for first, since it is also the
     // cheapest.
 
@@ -314,6 +318,7 @@ public static partial class OperationNodes
     /// </summary>
     /// <remarks>
     /// True when they share any point, even only a boundary.
+    /// Many points against one area: SpatialIndex, then Query with this Predicate, is far faster.
     /// </remarks>
     public static bool Intersects(Geometry? a, Geometry? b)
         => a is not null && b is not null && a.Intersects(b);
@@ -326,6 +331,7 @@ public static partial class OperationNodes
     /// </summary>
     /// <remarks>
     /// A geometry lying only on A's boundary is not contained by A.
+    /// Many points against one area: SpatialIndex, then Query with this Predicate, is far faster.
     /// </remarks>
     public static bool Contains(Geometry? a, Geometry? b)
         => a is not null && b is not null && a.Contains(b);
@@ -339,6 +345,7 @@ public static partial class OperationNodes
     /// </summary>
     /// <remarks>
     /// Contains with the inputs the other way round.
+    /// Many points in one area: SpatialIndex, then Query with Predicate Contains, is far faster.
     /// </remarks>
     public static bool Within(Geometry? a, Geometry? b)
         => a is not null && b is not null && a.Within(b);
@@ -391,6 +398,7 @@ public static partial class OperationNodes
     /// </summary>
     /// <remarks>
     /// Like Contains, but a geometry lying on A's boundary counts as covered.
+    /// Many points against one area: SpatialIndex, then Query with this Predicate, is far faster.
     /// </remarks>
     public static bool Covers(Geometry? a, Geometry? b)
         => a is not null && b is not null && a.Covers(b);

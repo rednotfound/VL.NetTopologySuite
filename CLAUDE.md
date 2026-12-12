@@ -62,7 +62,7 @@ Coverage with 84 nodes:
 
 No VL package shares a type with NTS, so the next steps are, in order:
 1. the bridge: rings as `Spread<Spread<Vector2>>`, and `SKPath` ↔ `Geometry`. **Built 2026-12-12**: `FromSKPath`, `FromSKPath (Lines)`, `ToSKPath`, `Polygon (FromVector2)` (88 nodes), help `HowTo Turn a path into a geometry` ([docs/DESIGN-BRIDGE.md](docs/DESIGN-BRIDGE.md))
-2. spatial queries: `Nearest`, prepared geometry. The forum asks for these and no package has them.
+2. spatial queries: `Nearest`, prepared geometry. The forum asks for these and no package has them. **Built 2026-12-12**: `Nearest` (89 nodes), Query's `Predicate`, which prepares the search area once per call (24x on 100,000 points); the predicate nodes stay plain, many points against one area is `SpatialIndex` + `Query` outside the loop, the vvvv team's advice (direction B, the maintainer's choice). Query and Nearest also output `Indices`, the way back to the user's own data (`IndexedTree.cs`). Help `HowTo Find the nearest geometry`, and `Example Ask a world map what is under the mouse` on Natural Earth's countries and cities ([docs/DESIGN-SPATIAL-QUERIES.md](docs/DESIGN-SPATIAL-QUERIES.md))
 3. what only a GIS does: `Polygonize`, `LineMerge`, `Split`, the largest inscribed circle, clipped
    `Voronoi`
 4. self-sufficiency
@@ -242,12 +242,12 @@ captured (`PrintWindow`) before it is handed over.
 
 | | proves | state |
 |---|---|---|
-| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 715 tests, ~1 s, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (191 input pins), `NodeShapeTests` |
-| `tools\Test-Patches.ps1` | every help patch compiles in vvvv 8's own compiler and runs one frame in its runtime (VL.TestFramework) | ✅ 49 + 3 negatives, 2026-12-12 |
-| `tools\Test-HelpPictures.ps1` | every help patch shows in vvvv what it showed before (values, drawn IOBoxes) | ✅ 26 pictures, 2026-12-12, vvvv 8.0, fail above 0.002 % (a wrong readout moves ~0.01 %; negative-tested on Buffer's Distance) |
-| `tools\Test-VLPatch.ps1` | the `.vl` documents are well formed, annotation boxes typed, labels not colliding | ✅ 26 documents (24 help patches, the package, the HDE companion), 88 of 88 nodes flagged for F1; layout warnings (upward links, a drawn result far from its node) measured from the maintainer's hand edits |
+| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 749 tests, ~3 s, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (196 input pins), `NodeShapeTests` |
+| `tools\Test-Patches.ps1` | every help patch compiles in vvvv 8's own compiler and runs one frame in its runtime (VL.TestFramework) | ✅ 53 + 3 negatives, 2026-12-12 |
+| `tools\Test-HelpPictures.ps1` | every help patch shows in vvvv what it showed before (values, drawn IOBoxes) | ✅ 29 pictures, 2026-12-12, vvvv 8.0, fail above 0.002 % (a wrong readout moves ~0.01 %; negative-tested on Buffer's Distance) |
+| `tools\Test-VLPatch.ps1` | the `.vl` documents are well formed, annotation boxes typed, labels not colliding | ✅ 28 documents (26 help patches, the package, the HDE companion), 89 of 89 nodes flagged for F1; layout warnings (upward links, a drawn result far from its node) measured from the maintainer's hand edits |
 | `tools\Test-VLPackage.ps1` | the package can structurally contribute nodes | ✅ passes |
-| `tools\Compile-HelpPatches.ps1` (`vvvvc`) | every node in a patch **resolved**, read from the generated C# | ✅ all 23 help patches with vvvv 8.0's `vvvvc`, 2026-12-12; `HowTo Turn a path into a geometry` the same day |
+| `tools\Compile-HelpPatches.ps1` (`vvvvc`) | every node in a patch **resolved**, read from the generated C# | ✅ all 23 help patches with vvvv 8.0's `vvvvc`, 2026-12-12; `HowTo Turn a path into a geometry` and `HowTo Find the nearest geometry` the same day |
 | `tools\Test-Install.ps1` | the **packed** package installs from `dist\feed` with its dependencies, and every help patch inside the install compiles with that install as the only repository | ✅ 23 of 23, vvvv 8.0, 2026-12-12 |
 | the vvvv **NodeBrowser** | **which category a node is in** | ✅ 2026-10-17: typing `NetTopologySuite` lists the category folder `NetTopologySuite` and the package; its nodes sit under `NetTopologySuite.Geometry` … `.Network` (was `NTS` until that day) |
 | the vvvv **GUI, running** | the patch computes the right value | ✅ 2026-08-14, vvvv 7.4; all 15 help patches 2026-09-24, reviewed by the maintainer 2026-09-25; the six tier-1 patches 2026-11-07 |
@@ -373,7 +373,10 @@ vl-nettopologysuite/
 │   ├── IONodes.WKB.cs                 # NetTopologySuite.IO - FromWKB, ToWKB and their (Hex) versions (PostGIS's hex EWKB)
 │   ├── FeatureNodes.cs                # NetTopologySuite.Feature - Feature, Split, GetAttribute (the whole category: a feature is a container)
 │   ├── SpatialIndexNode.cs            # NetTopologySuite.Index - SpatialIndex (process node)
-│   ├── IndexNodes.cs                  # NetTopologySuite.Index - Query
+│   ├── IndexNodes.cs                  # NetTopologySuite.Index - Query (with a Predicate), Nearest
+│   ├── SpatialPredicate.cs            # Query's Predicate enum
+│   ├── IndexedTree.cs                 # the STRtree SpatialIndex builds, remembering positions for Indices (internal)
+│   ├── Prepared.cs                    # the predicates' prepared geometries, kept weakly (internal)
 │   ├── Network.cs                     # NetTopologySuite.Network - the retained handle type, and the scope sentence
 │   ├── NetworkNode.cs                 # NetTopologySuite.Network - Network (process node)
 │   ├── NetworkNodes.cs                # NetTopologySuite.Network - ShortestPath
@@ -387,7 +390,7 @@ vl-nettopologysuite/
 │   ├── GeometrySketch.cs              # a drawing as parts (point / line / polygon with holes) <-> WKT (internal, tested)
 │   └── SketchView.cs                  # the window's view: geometry <-> pixels, zoom, pan, grid step (internal, tested)
 ├── test/VL.NetTopologySuite.Tests/    # 469 xunit tests, no network, no vvvv
-├── help/VL.NetTopologySuite/          # 24 help patches + Help.xml (nine noun topics, as the core packs name them)
+├── help/VL.NetTopologySuite/          # 26 help patches + Help.xml, Assets\ (Natural Earth world data, tools\Make-WorldHelpData.py) (nine noun topics, as the core packs name them)
 ├── docs/AUDIT.md                      # the audit this package was designed from, and every measurement
 ├── docs/ARCHITECTURE.md               # why each node exists, what stays raw, the boundary
 ├── docs/HELP-PATCH-STYLE.md           # the community's help style, measured; help flags; the Skia recipe

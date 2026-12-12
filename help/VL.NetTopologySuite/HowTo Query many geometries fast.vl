@@ -164,12 +164,18 @@
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="ApHfZO4IFPZAoj9dhXltWf" Name="Index" Kind="InputPin" />
             <Pin Id="FQkTaOvYuxwSVeE4Ay7NSC" Name="Search Geometry" Kind="InputPin" />
+            <Pin Id="A0HYXfs6iB0L72uQAxnjSX" Name="Predicate" Kind="InputPin" />
             <Pin Id="FtOvgcfaWVxOLT3AfWFQBD" Name="Result" Kind="OutputPin" />
             <Pin Id="ATTwMRykeeBSx5Ap97Bo1W" Name="Candidate Count" Kind="OutputPin" />
           </Node>
+          <Pad Id="NTrB0i89ZJgL7i7BvqDsqN" Comment="Predicate" Bounds="230,616,80,15" ShowValueBox="true" isIOBox="true" Value="Intersects">
+            <p:TypeAnnotation LastCategoryFullName="NetTopologySuite" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="TypeFlag" Name="SpatialPredicate" />
+            </p:TypeAnnotation>
+          </Pad>
           <Pad Id="PIoaeu8SiocIjTGcjDsPWM" Comment="Candidates" Bounds="117,700,50,15" ShowValueBox="true" isIOBox="true" />
           <Pad Id="QGhP7c6EeQtyl4s277pAic" Comment="Result" Bounds="62,750,270,122" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="L53ltEYaP8itBzLneoPuay" Bounds="649,661,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; CANDIDATES, not results: their boxes touch the search box, their shapes may not. Run Intersects on the candidates for the final yes/no - on a few instead of on all.">
+          <Pad Id="L53ltEYaP8itBzLneoPuay" Bounds="649,661,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Candidates are what the boxes find: their shapes may not touch. Predicate Intersects keeps only those that do; None gives all the candidates.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -210,7 +216,8 @@
         <Link Id="IXO8Gd19GZlhmFA0ekNiuT" Ids="IeDhLyqa9K5U3OUmxbjSKh,UXLEpYYTtlOd7brVwWsx3m" />
         <Link Id="Lytwghs2Gst6lBfWThQwSv" Ids="T1AJg875uxDBf4Q4gZwCjK,ApHfZO4IFPZAoj9dhXltWf" />
         <Link Id="Aarnu9LAImWhXCkKbPPxyU" Ids="PUcAkk2J046PRKILoZvRzR,FQkTaOvYuxwSVeE4Ay7NSC" />
-        <Link Id="FUCYJNKgkKQjp8HPQlgfsO" Ids="ATTwMRykeeBSx5Ap97Bo1W,PIoaeu8SiocIjTGcjDsPWM" />
+        <Link Id="THuwgCzK2XAV5m4BcxhZ5U" Ids="NTrB0i89ZJgL7i7BvqDsqN,A0HYXfs6iB0L72uQAxnjSX" />
+    <Link Id="FUCYJNKgkKQjp8HPQlgfsO" Ids="ATTwMRykeeBSx5Ap97Bo1W,PIoaeu8SiocIjTGcjDsPWM" />
         <Link Id="Tiq0GeSirDxEDFjK8GJ6XQ" Ids="FtOvgcfaWVxOLT3AfWFQBD,QGhP7c6EeQtyl4s277pAic" />
         <Link Id="LFcKgIxawD0NdkYbahOCBk" Ids="PUcAkk2J046PRKILoZvRzR,LHVuJtpuRvLRY7eLUVJ5QV" />
         <Link Id="OuXdVxDb86UFUfsKFnDz3p" Ids="KiYD0l7mYYUH2bXx1mF0dp,EarU1k9AhNAPVKGTNKG4Pu" />

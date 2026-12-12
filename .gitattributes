@@ -17,3 +17,8 @@
 # Same reasoning, same silent failure: Help.xml orders the help patches and carries their search
 # tags, and vvvv ignores a malformed one without complaint.
 Help.xml text eol=crlf
+
+# The world data of 'Example Countries and cities under the mouse': the patch splits the names on
+# vvvv's NewLine, which is CRLF on Windows, so the line endings are pinned like the .vl ones.
+help/VL.NetTopologySuite/Assets/*.txt text eol=crlf
+help/VL.NetTopologySuite/Assets/*.wkt text eol=crlf
