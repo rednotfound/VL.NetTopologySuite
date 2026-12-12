@@ -47,3 +47,7 @@ scratch/
 
 # Test-HelpPictures writes what differed here; never committed
 test/VL.NetTopologySuite.PatchTests/Pictures-failed/
+
+# Claude's working notes for this machine - kept locally, not in the public repository (the maintainer, 2026-12-12, as VL.Mapsui since 2026-12-10)
+CLAUDE.md
+CLAUDE.local.md
