@@ -435,7 +435,16 @@ geometry nor operating on it — its model is *build an acceleration structure, 
 it grows it will grow with nearest-neighbour and prepared-geometry queries, which belong together.
 Nothing is added now to fill it.
 
-### The lifecycle contract: rebuild when the set of geometry REFERENCES changes
+### The lifecycle contract: rebuild when the geometries' CONTENT changes (since 2026-12-12)
+
+**Changed on 2026-12-12** (docs/REVIEW-NODES.md B3, the maintainer's decision): the set is compared
+element by element, the same object first, then type, SRID and every ordinate (`InputSets.SameGeometries`;
+not `EqualsExact`, which ignores Z and M). New objects of equal content keep the old index or network,
+and the objects it was built with, so `FromWKT` straight into `SpatialIndex` builds once. The claim
+below that comparing 100,000 geometries costs more than the index saves was never measured; it is
+now, in `IndexTests.Comparing_content_costs_less_than_the_rebuild_it_saves`, and it was wrong. The
+rest of this section is the reference-only contract as it stood from 2026-08-23, kept for its
+evidence about VL.
 
 This is the decision that had to be investigated rather than assumed. The evidence:
 

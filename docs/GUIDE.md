@@ -157,7 +157,7 @@ What the GUI showed, category by category:
   which draws its town with VL.Skia): `Networks Built` stays at 1 while From and To move, `Found`
   turns False on an island, the teal path follows the streets.
 - **`[Name]` on a *method* is honoured**, so the nodes render as `FromWKT`, `ToWKT`,
-  `Nearest Points`. Fluent operations get an `Output` pin, the rest get `Result` — confirmed in
+  `NearestPoints`. Fluent operations get an `Output` pin, the rest get `Result` — confirmed in
   the generated C#.
 
 Two things the tooling caught that the eye would not:
@@ -272,7 +272,7 @@ draws and picks them, and a patch can make one by hand. The reasoning and the fi
 
 ### `NetTopologySuite.Operation`
 
-`Buffer` · `ConvexHull` · `Reverse` · `Intersection` · `Union` · `Difference` · `SymmetricDifference` · `Distance` · `Nearest Points` · `IsWithinDistance` · `Intersects` · `Contains` · `Within` · `Touches` · `Crosses` · `Overlaps` · `Covers` · `CoveredBy` · `Relate`
+`Buffer` · `ConvexHull` · `Reverse` · `Intersection` · `Union` · `Difference` · `SymmetricDifference` · `Distance` · `NearestPoints` · `IsWithinDistance` · `Intersects` · `Contains` · `Within` · `Touches` · `Crosses` · `Overlaps` · `Covers` · `CoveredBy` · `Relate`
 
 Every predicate is false when either input is missing. `Covers` is `Contains` without the boundary
 exception, `Relate` is the nine-character DE-9IM string behind all of them, and `Disjoint` is still

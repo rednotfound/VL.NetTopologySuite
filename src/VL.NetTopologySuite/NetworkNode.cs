@@ -34,7 +34,7 @@ namespace VL.NetTopologySuite;
 /// </summary>
 /// <remarks>
 /// Lines connect only where their endpoints are exactly equal; lines that cross are not connected.
-/// It rebuilds when a different set of lines arrives, so build the lines once rather than every frame.
+/// It rebuilds only when the lines change: new objects with the same coordinates keep the network.
 /// </remarks>
 [ProcessNode(Name = "Network", Category = "NetTopologySuite.Network")]
 public class NetworkNode
@@ -71,7 +71,7 @@ public class NetworkNode
         }
 
         var incoming = InputSets.ToArray(lineStrings);
-        if (!_hasInput || !InputSets.SameReferences(incoming, _lines))
+        if (!_hasInput || !InputSets.SameGeometries(incoming, _lines))
         {
             _network = Build(incoming);
             _lines = incoming;

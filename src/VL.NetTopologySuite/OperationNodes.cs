@@ -40,7 +40,7 @@ namespace VL.NetTopologySuite;
 // Geometry-in, geometry-out nodes hand back what NTS builds and do not copy whole geometries. Some
 // NTS results share Coordinate objects with their input (ConvexHull's ring is made of the input's
 // own coordinate instances); that is safe here because every node that hands coordinates OUT
-// (Coordinates, Nearest Points, IsValid) copies them, so no patch can write through. The same
+// (Coordinates, NearestPoints, IsValid) copies them, so no patch can write through. The same
 // precedent as Geometries, which returns the collection's own parts.
 
 /// <summary>
@@ -270,7 +270,8 @@ public static partial class OperationNodes
     /// <param name="b">The second geometry.</param>
     /// <param name="onA">The closest point on A. Nothing when either input is missing or empty.</param>
     /// <param name="onB">The closest point on B. Nothing when either input is missing or empty.</param>
-    [Name("Nearest Points")]
+    // Named NearestPoints by its method since 2026-12-12 (docs/REVIEW-NODES.md B1); "Nearest Points"
+    // until then, the only node name with a space that was not a version.
     public static void NearestPoints(Geometry? a, Geometry? b,
         out Coordinate? onA, out Coordinate? onB)
     {

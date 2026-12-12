@@ -83,8 +83,8 @@ public class PinSensitivityTests
         ["SpatialIndex.geometries"] = () => new[] { SquareA },
         ["Network.lineStrings"] = () => new[] { G("LINESTRING (0 0, 10 0)") },
         ["ShortestPath.network"] = () => Streets("LINESTRING (0 0, 10 0)", "LINESTRING (10 0, 10 10)"),
-        ["ShortestPath.from"] = () => G("POINT (0 1)"),
-        ["ShortestPath.to"] = () => G("POINT (10 10)"),
+        ["ShortestPath.from"] = () => GeometryNodes.Coordinate(0, 1),
+        ["ShortestPath.to"] = () => GeometryNodes.Coordinate(10, 10),
         ["ShortestPath.maxSnapDistance"] = () => double.PositiveInfinity,
         ["Polygon.shell"] = () => GeometryNodes.LinearRing([C(0, 0), C(10, 0), C(10, 10), C(0, 10)]),
         ["Polygon.holes"] = () => null,
@@ -121,7 +121,7 @@ public class PinSensitivityTests
         ["Crosses.b"] = () => SquareA,
         ["Touches.a"] = () => Touching,
         ["Touches.b"] = () => SquareA,
-        ["Nearest Points.b"] = () => FarSquare,
+        ["NearestPoints.b"] = () => FarSquare,
         ["Distance.b"] = () => FarSquare,
         ["IsWithinDistance.b"] = () => FarSquare,
     };
@@ -246,8 +246,8 @@ public class PinSensitivityTests
         // NetTopologySuite.Network
         ["Network.lineStrings"] = () => new[] { G("LINESTRING (0 0, 10 0)"), G("LINESTRING (10 0, 10 10)") },
         ["ShortestPath.network"] = () => Streets("LINESTRING (0 0, 0 10)", "LINESTRING (0 10, 10 10)"),
-        ["ShortestPath.from"] = () => G("POINT (10 0)"),
-        ["ShortestPath.to"] = () => G("POINT (10 0)"),
+        ["ShortestPath.from"] = () => GeometryNodes.Coordinate(10, 0),
+        ["ShortestPath.to"] = () => GeometryNodes.Coordinate(10, 0),
         ["ShortestPath.maxSnapDistance"] = () => 0.5,
 
         // NetTopologySuite.Operation: one geometry in
@@ -299,8 +299,8 @@ public class PinSensitivityTests
         ["SymmetricDifference.b"] = () => FarSquare,
         ["Distance.a"] = () => BigSquare,
         ["Distance.b"] = () => SquareA,
-        ["Nearest Points.a"] = () => BigSquare,
-        ["Nearest Points.b"] = () => G("POINT (30 30)"),
+        ["NearestPoints.a"] = () => BigSquare,
+        ["NearestPoints.b"] = () => G("POINT (30 30)"),
         ["IsWithinDistance.a"] = () => BigSquare,
         ["IsWithinDistance.b"] = () => SquareA,
         ["IsWithinDistance.distance"] = () => 100.0,

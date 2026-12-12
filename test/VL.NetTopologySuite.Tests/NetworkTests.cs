@@ -17,7 +17,7 @@ namespace VL.NetTopologySuite.Tests;
 public class NetworkTests
 {
     static Coordinate C(double x, double y) => GeometryNodes.Coordinate(x, y);
-    static Point P(double x, double y) => GeometryNodes.Point(C(x, y));
+    static Coordinate P(double x, double y) => C(x, y);
     static LineString L(params (double x, double y)[] pts)
         => GeometryNodes.LineString(pts.Select(p => C(p.x, p.y)).ToArray());
 
@@ -220,6 +220,31 @@ public class NetworkTests
         var again = node.Update(new List<Geometry?>(lines), out _, out _, out var built);
 
         Assert.Same(first, again);
+        Assert.Equal(1, built);
+    }
+
+    [Fact]
+    public void A_NaN_coordinate_is_no_position()
+    {
+        var net = Build(L((0, 0), (10, 0)));
+        var path = NetworkNodes.ShortestPath(net, new Coordinate(double.NaN, double.NaN), P(10, 0), out var length, out var found, out _, out _);
+        Assert.False(found);
+        Assert.True(path.IsEmpty);
+        Assert.Equal(0, length);
+    }
+
+    [Fact]
+    public void New_lines_of_equal_content_do_not_rebuild()
+    {
+        // FromWKT makes new objects every frame; until 2026-12-12 each frame rebuilt the network
+        // (1819 times in 30 s, measured 2026-09-24). Content is compared now (REVIEW-NODES B3).
+        static LineString[] Streets() => [L((0, 0), (10, 0)), L((10, 0), (10, 10))];
+        var node = new NetworkNode();
+
+        var first = node.Update(Streets(), out _, out _, out _);
+        var second = node.Update(Streets(), out _, out _, out var built);
+
+        Assert.Same(first, second);
         Assert.Equal(1, built);
     }
 

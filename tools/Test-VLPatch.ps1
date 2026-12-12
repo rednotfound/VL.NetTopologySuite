@@ -431,7 +431,7 @@ if (-not $Path) {
         'NetTopologySuite.Geometry|Coordinate (FromVector2)', 'NetTopologySuite.Geometry|GeometryEditor', 'NetTopologySuite.Geometry|SetSRID',
         'NetTopologySuite.Feature|Feature', 'NetTopologySuite.Feature|Split', 'NetTopologySuite.Feature|GetAttribute', 'NetTopologySuite.IO|FromWKT', 'NetTopologySuite.IO|ToWKT',
         'NetTopologySuite.Operation|Buffer', 'NetTopologySuite.Operation|Intersection', 'NetTopologySuite.Operation|Union', 'NetTopologySuite.Operation|Difference',
-        'NetTopologySuite.Operation|Distance', 'NetTopologySuite.Operation|Nearest Points', 'NetTopologySuite.Operation|Intersects', 'NetTopologySuite.Operation|Contains', 'NetTopologySuite.Operation|Within',
+        'NetTopologySuite.Operation|Distance', 'NetTopologySuite.Operation|NearestPoints', 'NetTopologySuite.Operation|Intersects', 'NetTopologySuite.Operation|Contains', 'NetTopologySuite.Operation|Within',
         'NetTopologySuite.Operation|SymmetricDifference', 'NetTopologySuite.Operation|ConvexHull', 'NetTopologySuite.Operation|Reverse', 'NetTopologySuite.Operation|IsWithinDistance',
         'NetTopologySuite.Operation|Touches', 'NetTopologySuite.Operation|Crosses', 'NetTopologySuite.Operation|Overlaps', 'NetTopologySuite.Operation|Covers', 'NetTopologySuite.Operation|CoveredBy', 'NetTopologySuite.Operation|Relate',
         'NetTopologySuite.Operation|Simplify', 'NetTopologySuite.Operation|Union (Spread)', 'NetTopologySuite.Operation|Translate', 'NetTopologySuite.Operation|Rotate', 'NetTopologySuite.Operation|Scale',

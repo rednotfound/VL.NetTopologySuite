@@ -107,7 +107,7 @@ public class ReviewRegressionTests
             f.CreateLineString(new[] { new Coordinate(1, 0), new Coordinate(1, 1) }),
         };
         var network = new NetworkNode().Update(streets, out _, out _, out _);
-        var path = NetworkNodes.ShortestPath(network, f.CreatePoint(new Coordinate(0, 0)), f.CreatePoint(new Coordinate(1, 1)),
+        var path = NetworkNodes.ShortestPath(network, new Coordinate(0, 0), new Coordinate(1, 1),
             out _, out var found, out _, out _);
         Assert.True(found);
         Assert.Equal(4326, path.SRID);

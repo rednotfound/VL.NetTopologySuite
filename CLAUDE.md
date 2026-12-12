@@ -52,7 +52,9 @@ tier 1 is done (commits `4df2255`, `a990d44`, every node with tests and a High f
 the GUI); tier 2 is under way: its first five nodes (`Simplify`, `Union (Spread)`, `Translate`, `Rotate`, `Scale`) on 2026-11-14 (PR #6), then WKB (`FromWKB`, `ToWKB`, `FromWKB (Hex)`, `ToWKB (Hex)`, PR #7) and linear referencing (`Interpolate`, `Substring`, `Locate`: places on a line as a fraction 0..1, PR #8) the same day, then the rest of tier 2 (`Densify`, `MakeValid`, `ConcaveHull`, `MinimumBoundingCircle`, `RandomPoints` with a Seed, and `Vertices` to see them).
 
 **`NetTopologySuite.Index` is this package's first `[ProcessNode]`.** `SpatialIndex` holds an `STRtree` and
-rebuilds it only when the set of geometry *references* changes; `Query` returns **Candidates**, not
+rebuilds it only when the geometries' *content* changes (type, SRID, every ordinate; references until
+2026-12-12, when the review's B1-B4 were decided: `NearestPoints` renamed, `ShortestPath` From/To
+`Coordinate`, content comparison, rotation kept counter-clockwise - docs/REVIEW-NODES.md); `Query` returns **Candidates**, not
 results. The contract and why it is that one and not another are in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#spatialindex--query--the-first-process-node), and it
 is the template for the next stateful node (prepared geometry, when a chapter needs it).
@@ -220,7 +222,7 @@ captured (`PrintWindow`) before it is handed over.
 
 | | proves | state |
 |---|---|---|
-| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 677 tests, ~300 ms, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (182 input pins), `NodeShapeTests` |
+| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 683 tests, ~1 s, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (182 input pins), `NodeShapeTests` |
 | `tools\Test-Patches.ps1` | every help patch compiles in vvvv 8's own compiler and runs one frame in its runtime (VL.TestFramework) | ✅ 47 + 3 negatives, 2026-12-12 |
 | `tools\Test-HelpPictures.ps1` | every help patch shows in vvvv what it showed before (values, drawn IOBoxes) | ✅ 24 pictures, 2026-12-12, vvvv 8.0, fail above 0.002 % (a wrong readout moves ~0.01 %; negative-tested on Buffer's Distance) |
 | `tools\Test-VLPatch.ps1` | the `.vl` documents are well formed, annotation boxes typed, labels not colliding | ✅ 25 documents (23 help patches, the package, the HDE companion), 84 of 84 nodes flagged for F1; layout warnings (upward links, a drawn result far from its node) measured from the maintainer's hand edits |
@@ -344,7 +346,7 @@ vl-nettopologysuite/
 │   ├── OperationNodes.Refine.cs       # NetTopologySuite.Operation - Densify, MakeValid
 │   ├── OperationNodes.Construct.cs    # NetTopologySuite.Operation - MinimumBoundingCircle, ConcaveHull, RandomPoints (seeded)
 │   ├── OperationNodes.Linear.cs       # NetTopologySuite.Operation - Interpolate, Substring, Locate (a fraction 0..1 along a line)
-│   ├── OperationNodes.cs              # NetTopologySuite.Operation - Buffer, ConvexHull, Reverse, four overlays, eight predicates + Relate, Distance, Nearest Points, IsWithinDistance
+│   ├── OperationNodes.cs              # NetTopologySuite.Operation - Buffer, ConvexHull, Reverse, four overlays, eight predicates + Relate, Distance, NearestPoints, IsWithinDistance
 │   ├── IONodes.cs                     # NetTopologySuite.IO - FromWKT, ToWKT (Read WKT, Write WKT until 0.0.6)
 │   ├── IONodes.WKB.cs                 # NetTopologySuite.IO - FromWKB, ToWKB and their (Hex) versions (PostGIS's hex EWKB)
 │   ├── FeatureNodes.cs                # NetTopologySuite.Feature - Feature, Split, GetAttribute (the whole category: a feature is a container)

@@ -442,7 +442,7 @@
             <Pin Id="Urtd4g6PWPO866nHoOgF4M" Name="B" Kind="InputPin" />
             <Pin Id="ThfJEKKB7h3tmB0MVQIf9x" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="PnaVgATx0N3SFIdUgJIoQx" Bounds="830,848,440,26" ShowValueBox="true" isIOBox="true" Value="&lt; The shortest gap. Nearest Points says where it is.">
+          <Pad Id="PnaVgATx0N3SFIdUgJIoQx" Bounds="830,848,440,26" ShowValueBox="true" isIOBox="true" Value="&lt; The shortest gap. NearestPoints says where it is.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -1491,7 +1491,7 @@
           <Node Bounds="640,881,130,19" Id="UEDKUB2sUNu5YqXohkMTPx">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Nearest Points" />
+              <Choice Kind="OperationCallFlag" Name="NearestPoints" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
             <Pin Id="FS9ToJrOcZ8T5wIlgWsrEF" Name="A" Kind="InputPin" />

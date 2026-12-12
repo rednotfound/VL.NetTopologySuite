@@ -35,7 +35,7 @@ change detection (6); tooltips (7). Done right after the move to vvvv 8.0, befor
 | A4 | `FeatureNodes` category summary | Said "turns a table into attributes": `Attributes (Join)` was removed on 2026-11-07. | Tooltip corrected. |
 | A5 | the whole assembly | The rules lived only in the skill. VL.Mapsui drifted a week after writing them. | `NodeShapeTests`: Enabled/Trigger last, Success+Error Message as the last pair, no input and output of one name, angle pins say "cycles", the node count pinned. `PinCoverageTests`: every input pin has a case. |
 
-### B. Would drop links or change behaviour: the maintainer decides
+### B. Would drop links or change behaviour: decided by the maintainer 2026-12-12, all four as recommended
 
 | # | Node | Finding | Recommendation |
 |---|---|---|---|
@@ -43,6 +43,13 @@ change detection (6); tooltips (7). Done right after the move to vvvv 8.0, befor
 | B2 | `ShortestPath` `From`, `To` | Take a `Point`; the family's rule (2026-12-12) is that a position is one `Coordinate`, and `Rotate`/`Scale` `Center` here already take one. | Retype to `Coordinate`. Breaks those two links in saved patches: 2 help patches here, 3 in VL.Overworld (Tutorial 6.1, two Prompts). Or keep, written as a decision: a Point is what a pick or a geometry gives. |
 | B3 | `SpatialIndex`, `Network` | Section 6: identity is the change signal, and every static node upstream hands out new objects each frame, so an index fed straight from `FromWKT` rebuilds every frame. The help puts a `Cache` region in between. ROADMAP already has the candidate: reference check first, then `EqualsExact` before rebuilding. | Do it: no link changes, and the `Cache` region becomes a speed choice instead of a requirement. It changes the documented contract and its tests. |
 | B4 | `Rotate`, `RegularPolygon`, `Arc`, `Sector` direction | Counter-clockwise, as NTS, PostGIS `ST_Rotate` and Shapely turn geometry in y-north coordinates. VL.Mapsui's `SymbolStyle (Image)` turns a symbol clockwise (a heading). The same number turns a symbol and its geometry opposite ways. | Keep counter-clockwise for geometry and write the difference down; a symbol's heading and a geometry's rotation are different things. |
+
+What was done, 2026-12-12:
+
+- **B1**: `NearestPoints`. The two help patches here renamed by script; VL.Overworld moves when it takes `0.0.11-alpha` (Tutorial 1.4: replace the node).
+- **B2**: `From`/`To` are `Coordinate`; a Coordinate with NaN in X or Y counts as none. `HowTo Find the shortest path` links them straight from the `Coordinate` nodes (the `Point` nodes stay, they draw the two ends). VL.Overworld (Tutorial 6.1, Prompt Grow a town, Prompt Which door) relinks From/To from the Coordinate when it moves to `0.0.11-alpha`: the links drop silently.
+- **B3**: `InputSets.SameGeometries`: the same object, or the same type, SRID and every ordinate (X, Y, Z, M - not `EqualsExact`, which compares X and Y only). Equal content keeps the index or network and the objects it was built with, so `Query` hands out the same candidates. Measured in a test: comparing 100,000 points costs less than building their index. The `Cache` region in the two help patches stays, as a saving on `FromWKT`.
+- **B4**: kept; `Rotate`'s tooltip and the code comment name the difference from VL.Mapsui's symbol heading.
 
 ### C. Looked at, no change
 
@@ -54,4 +61,4 @@ change detection (6); tooltips (7). Done right after the move to vvvv 8.0, befor
 ## Order of work
 
 1. A1-A5 with tests - **done 2026-12-12**: 677 tests (182 input pins each with a case, negative-tested: three pins broken in `src`, exactly three red); 23 help patches compiled with 8.0's `vvvvc`, the generated C# read for every `Spread` output (each still feeds what it fed). Still to see: the drawn IOBoxes (the HDE document reads `Outlines`) in vvvv.
-2. B1-B4 after the maintainer's answer.
+2. B1-B4 - **done 2026-12-12**, above.
