@@ -99,7 +99,8 @@ the shape in and uses our `Union` / `Buffer`.
 
 ### Next, in order
 
-1. **The bridge.**
+1. **The bridge.** Built 2026-12-12 (`FromSKPath`, `FromSKPath (Lines)`, `ToSKPath`,
+   `Polygon (FromVector2)`; docs/DESIGN-BRIDGE.md).
    - Rings in: `Spread<Spread<Vector2>>` → `Polygon` / `MultiPolygon` with holes. Rings out is
      `Outlines`, which exists.
    - `SKPath` ↔ `Geometry`. No new dependency: the main assembly already compiles against

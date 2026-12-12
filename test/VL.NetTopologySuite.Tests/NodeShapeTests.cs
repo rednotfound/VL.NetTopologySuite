@@ -103,6 +103,6 @@ public class NodeShapeTests
     public void The_scan_sees_every_node()
     {
         // 84 public nodes and 4 hidden viewer nodes, 2026-12-12. A scan that silently found fewer would pass anything.
-        Assert.Equal(88, NodeScan.Nodes().Count());
+        Assert.Equal(92, NodeScan.Nodes().Count());   // 88, then the bridge's 4 the same day
     }
 }
