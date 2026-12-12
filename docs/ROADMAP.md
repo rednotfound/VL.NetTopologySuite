@@ -455,7 +455,7 @@ Also settled, each of which had been listed as unknown:
 - **`LastCategoryFullName` in a `.vl` is only a hint** — negative-tested by setting it to
   `NTS.Wrong`, after which every node still resolved. A compile therefore proves a node exists and
   says nothing about its category. That distinction is now recorded in
-  [CLAUDE.md](../CLAUDE.md#verification--be-precise-about-which-one-you-have).
+  the verification ladder (docs/GUIDE.md).
 
 One bug it caught: `Segments` had a `Float64` IOBox against an `int` pin, which `vvvvc` rejects with
 `Float64 is no Integer32!`. Fixed.
