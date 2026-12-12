@@ -114,3 +114,42 @@ Not now: `LargestEmptyCircle` (easy to add later, one call), `LineSequencer`, Vo
   without an error: the labels read `[text]`. The ForEach now writes them as splicers. A value the
   whole loop shares is linked straight in, without a control point (`SkiaPaint is no
   Sequence<SkiaPaint>` otherwise).
+
+## 7. Review against the vvvv-node-design skill (2026-12-12, after the merge)
+
+Done after PR #21, when the maintainer asked whether it had been. The design followed the skill,
+but the review procedure itself (pins in one table, section 1a's questions, a split into
+link-keeping and link-breaking changes) had not been run.
+
+| Node | Inputs | Outputs | Finding |
+|---|---|---|---|
+| Polygonize | Lines (spread) | Polygons (spread), Leftovers (one geometry) | Kept. Leftovers is a diagnostic to look at, so one drawable collection (as Shapely's polygonize_full) |
+| LineMerge | Pieces (spread) | Lines (spread) | Fixed before the merge: was Lines -> Lines |
+| Split (Geometry) | Geometry, Blade | Parts (spread) | The Gray Book keeps Split for taking a container apart; the maintainer chose the GIS name (D1), and the version tells it from Feature's Split |
+| MaximumInscribedCircle | Geometry, Tolerance | Result, Center, Radius | Mirrors MinimumBoundingCircle. **Changed: Tolerance is an Optional pin**, as Circle's Resolution (keeps links; NodeShapeTests holds it) |
+| Voronoi | Points (one geometry), Area | Cells (spread) | Points is a Geometry like ConcaveHull's and MinimumBoundingCircle's, so RandomPoints and FromWKT link straight in |
+
+- **One job, no hidden effects (1a):** all five are pure functions. None holds state, none caches,
+  none changes anything outside its outputs.
+- **Static, not process:** none holds a resource. MaximumInscribedCircle (~2 ms per country) and
+  Voronoi (122 ms for 7342 points) are heavy, so their tooltips send many of them to a Cache
+  (direction B, as FromWKT).
+- **Inputs:** at most two. The main input is first, and every default does the obvious thing
+  (Tolerance 0 = a thousandth of the size, no Area = the points' box).
+- **Failure:** an empty result, never an exception, null or a long frame. These are operations, so
+  they have no Success / Error Message.
+- **Tooltips:** NodeDocsTests is green. Units are stated on Tolerance and Radius.
+- **Found by the new RobustnessTests,** which feeds every geometry pin of every static node fifteen
+  awkward geometries:
+  - Voronoi threw on huge coordinates.
+  - Four older nodes threw as well:
+    - Crosses, on a mixed collection. It now uses RelateNG, as Relate does.
+    - NearestPoints, on a NaN point.
+    - ConcaveHull, on NaN or huge coordinates.
+    - MinimumBoundingCircle, on **points all at one place**, a real case. It now gives that
+      centre and radius 0.
+  - All are fixed. The test was red before the fixes and green after: 87 cases.
+- **Verified in the host after the merge:**
+  - 57 patch tests and all 31 pictures.
+  - Install from the packed feed.
+- **Not tried by hand:** F1 on the five nodes in the GUI, and the world map under a real mouse.
