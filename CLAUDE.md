@@ -8,6 +8,10 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 as nodes for [vvvv gamma](https://vvvv.org). One package, one library — geometry creation,
 inspection, spatial operations and WKT. Nothing about maps, rendering or reprojection.
 
+**Start a new session at [docs/ROADMAP.md, "Where it stands"](docs/ROADMAP.md#where-it-stands--end-of-2026-12-12-read-this-first-in-a-new-session)**.
+It says what is published, what `0.0.11-alpha` holds (including two link-breaking changes), what is not yet verified by hand, and what comes next.
+As of 2026-12-12 night: 103 nodes, ROADMAP steps 1-4 merged (PRs #19-#23), next is step 5.
+
 **Current state (2026-11-15): `0.0.9-alpha` is on nuget.org** — `0.0.1-alpha` on 2026-09-26,
 `0.0.2-alpha` (the category rename to `NetTopologySuite.*`) on 2026-10-17, `0.0.3-alpha`
 (`GetAttribute`, the version VL.NetTopologySuite.GeoJSON depends on) and `0.0.4-alpha` (the tooltip
@@ -392,8 +396,8 @@ vl-nettopologysuite/
 │   ├── SketchSession.cs               # the tools as a state machine, no Skia (internal, tested)
 │   ├── GeometrySketch.cs              # a drawing as parts (point / line / polygon with holes) <-> WKT (internal, tested)
 │   └── SketchView.cs                  # the window's view: geometry <-> pixels, zoom, pan, grid step (internal, tested)
-├── test/VL.NetTopologySuite.Tests/    # 469 xunit tests, no network, no vvvv
-├── help/VL.NetTopologySuite/          # 26 help patches + Help.xml, Assets\ (Natural Earth world data, tools\Make-WorldHelpData.py) (nine noun topics, as the core packs name them)
+├── test/VL.NetTopologySuite.Tests/    # 900 xunit tests, no network, no vvvv (RobustnessTests fuzzes every node)
+├── help/VL.NetTopologySuite/          # 30 help patches + Help.xml, Assets\ (Natural Earth world data, tools\Make-WorldHelpData.py) (nine noun topics, as the core packs name them)
 ├── docs/AUDIT.md                      # the audit this package was designed from, and every measurement
 ├── docs/ARCHITECTURE.md               # why each node exists, what stays raw, the boundary
 ├── docs/HELP-PATCH-STYLE.md           # the community's help style, measured; help flags; the Skia recipe

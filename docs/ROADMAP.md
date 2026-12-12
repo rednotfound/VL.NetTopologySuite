@@ -8,6 +8,52 @@ comment; the work is deciding whether they earn a node, not writing them.
 
 ---
 
+## Where it stands — end of 2026-12-12 (read this first in a new session)
+
+- **Published:** `0.0.10-alpha` on nuget.org (2026-11-18).
+- **Working version:** `0.0.11-alpha` on `main` at `af0b3f8`. It is unpublished, and the maintainer
+  publishes.
+  - It targets vvvv gamma 8.0 (net10.0); the family no longer releases for 7.x.
+  - 103 public nodes, 30 help patches, 900 tests.
+- **Waiting in `0.0.11-alpha`**, in merge order:
+  1. vvvv 8.0.
+  2. The node review (docs/REVIEW-NODES.md). It has **two link-breaking changes**: B1
+     `Nearest Points` was renamed `NearestPoints`, and B2 `ShortestPath` From/To now take a
+     `Coordinate`. VL.Overworld's Tutorial 1.4 must replace that node when it moves to `0.0.11`.
+  3. The bridge: SKPath and Vector2 rings (PR #19).
+  4. Spatial queries: `Nearest`, Query's `Predicate`, `Indices`, and the world example (PR #20).
+  5. What only a GIS does (PR #21).
+  6. `RobustnessTests` and its five fixes (PR #22). Two of them change behaviour on bad input:
+     `MinimumBoundingCircle` on coincident points now gives radius 0, and `ConcaveHull` on NaN now
+     gives an empty polygon.
+  7. Self-sufficiency (PR #23).
+  
+  The release notes should name the two link-breaking changes. The process is in docs/RELEASE.md
+  and the `vvvv-package-release` skill.
+- **Not yet verified by hand:**
+  - F1 in the GUI on the nodes added since the bridge.
+  - The world example under a real mouse: the country names, and the hover.
+  - The full picture suite was last run complete after PR #22. After that, only the changed
+    pictures were recorded.
+- **Next:** step 5 below, `HowTo Use NetTopologySuite's own nodes`, tried in vvvv first. Then
+  release `0.0.11-alpha` when the maintainer chooses. Not yet built from step 3:
+  `LargestEmptyCircle` and `LineSequencer`.
+- **Each step has a design doc**, with the measurements, the maintainer's decisions and the node
+  review:
+  - DESIGN-BRIDGE
+  - DESIGN-SPATIAL-QUERIES
+  - DESIGN-GIS-OPERATIONS
+  - DESIGN-SELF-SUFFICIENCY
+- **How a step is done here:**
+  1. Measure NTS in a throwaway xunit probe.
+  2. Write the design doc and ask the maintainer the open decisions.
+  3. Build the nodes and their tests. `RobustnessTests` covers new nodes by itself.
+  4. Write the help with a scratchpad script over `tools/HelpPatchGen.ps1`.
+  5. Run vvvvc and read the C#, then run Test-Patches.
+  6. Take the pictures with `-Update` and look at them, then run Test-Install.
+  7. Review against the vvvv-node-design skill.
+  8. Commit by file name, and push only when asked.
+
 ## Position and direction — measured 2026-12-12
 
 The maintainer asked how much of NetTopologySuite (the nuget package, 2.6.0) the 84 nodes cover,
@@ -39,7 +85,7 @@ until it became a general geometry kit; `ShortestPath` is the one such algorithm
 is written down in `NETWORK-SCOPE-PROPOSAL.md`. An earlier NTS wrapper, VL.Geo (mathrioshka,
 0.0.10, 2021, 5,613 downloads), is unmaintained and uses another name.
 
-### Coverage, four ways (84 nodes)
+### Coverage, four ways (84 nodes, measured before steps 1-4)
 
 | denominator | covered | share | 2026-10-18 |
 |---|---|---|---|
@@ -137,7 +183,7 @@ follow the usual ladder.
 
 ---
 
-## Now: 0.0.7-alpha on nuget.org (2026-11-14), 0.0.8-alpha in the tree
+## History: 0.0.7-alpha on nuget.org (2026-11-14), 0.0.8-alpha in the tree
 
 **2026-11-12: the editor redesigned, and CRS steps 1 and 2.** All merged (PRs #3, #4 and #5,
 and VL.PROJ's #2):
