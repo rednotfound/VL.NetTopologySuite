@@ -28,6 +28,8 @@ namespace VL.NetTopologySuite;
 //   a line by points: cut exactly at each point's position along the line (LengthIndexedLine, as
 //     Substring). Difference with a tiny buffer, the common shortcut, leaves a 2e-9 gap: measured;
 //   a line by lines or polygons: both noded by a union, keeping the pieces that lie on the line.
+//   LineMerge's input is Pieces, not Lines: Lines is its output, and one name on both sides is what
+//   the editor wires wrongly (skill section 4; NodeShapeTests now reads returned pins too).
 //   D1: the name is the GIS world's, ST_Split / shapely.ops.split, with the version Geometry
 //   because Split alone is the Feature category's container split.
 
@@ -69,13 +71,13 @@ public static partial class OperationNodes
     /// <remarks>
     /// A reversed piece is turned round. A line stops where three or more pieces meet, at a fork.
     /// </remarks>
-    /// <param name="lines">The pieces. Polygons count by their outlines.</param>
+    /// <param name="pieces">The line pieces. Polygons count by their outlines.</param>
     /// <returns>The joined lines.</returns>
     [return: Pin(Name = "Lines")]
-    public static Spread<Geometry> LineMerge(IEnumerable<Geometry?>? lines)
+    public static Spread<Geometry> LineMerge(IEnumerable<Geometry?>? pieces)
     {
         var factory = Defaults.Factory;
-        var linework = Linework(lines, ref factory);
+        var linework = Linework(pieces, ref factory);
         if (linework.Count == 0)
             return Spread<Geometry>.Empty;
         var merger = new LineMerger();

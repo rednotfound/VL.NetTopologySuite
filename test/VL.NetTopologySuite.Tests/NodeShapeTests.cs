@@ -28,6 +28,15 @@ public class NodeShapeTests
         {
             var inputs = node.Inputs.Select(Label).ToList();
             var outputs = node.Outputs.Select(Label).ToList();
+            // The returned value is an output pin too, named by [return: Pin] (LineMerge took Lines and
+            // returned Lines until 2026-12-12, and this test, reading only the out parameters, missed it).
+            var returned = node.Method.ReturnParameter;
+            if (returned.ParameterType != typeof(void))
+            {
+                var pinName = returned.GetCustomAttribute<PinAttribute>()?.Name;
+                if (pinName is not null)
+                    outputs.Insert(0, pinName.Replace(" ", "").ToLowerInvariant());
+            }
 
             int enabled = inputs.IndexOf("enabled");
             if (enabled >= 0 && enabled != inputs.Count - 1)
