@@ -47,6 +47,7 @@
 	</Topic>
 	<Topic title="Index">
 		<VLDocument link="HowTo Query many geometries fast.vl" tags="index,spatialindex,strtree,query,candidates,fast,many,performance,envelope,processnode" />
+		<VLDocument link="HowTo Find the nearest geometry.vl" tags="nearest,knn,closest,neighbour,neighbor,distance,spatialindex,index,strtree,maxdistance,shop,search" />
 	</Topic>
 	<Topic title="Network">
 		<VLDocument link="HowTo Find the shortest path.vl" tags="network,shortestpath,dijkstra,route,path,graph,reachable,found,snap,linestring" />

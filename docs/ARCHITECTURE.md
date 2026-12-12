@@ -497,9 +497,9 @@ section and its tests.
 - **The output is named `Candidates`.** NTS documents `Query` as *"items whose bounds intersect the
   given envelope"*. A diagonal line is a candidate for a corner it passes nowhere near
   (`A_candidate_is_not_a_result`). The exact predicate is the patch's job, and the name says so.
-- **The handle is the raw `STRtree<Geometry>`.** Native types, and the one thing we add. Nearest-
-  neighbour, removal and node capacity stay reachable through raw .NET nodes and are not wrapped
-  until a chapter needs them.
+- **The handle is the raw `STRtree<Geometry>`.** Native types, and the one thing we add. Removal
+  and node capacity stay reachable through raw .NET nodes. Nearest-neighbour became the node
+  `Nearest` on 2026-12-12, and Query took a `Predicate` (docs/DESIGN-SPATIAL-QUERIES.md).
 - **STRtree only.** `Quadtree` exists for incremental insertion into a mutable index — a different
   lifecycle, waiting for a use case (ROADMAP).
 - **Nulls and empty geometries are skipped, not counted, not indexed**; an empty geometry has no
@@ -989,7 +989,7 @@ geospatial concept that benefits from a VL-native node?* — answers no for all 
   `SymmetricDifference` and the five remaining named predicates into nodes: `Normalized`,
   `PointOnSurface`, `EqualsTopologically`, `Normalize`, `GetOrdinates` and roughly thirty more stay
   raw until asked for.
-- **Whole subsystems**: prepared geometry, `Quadtree`, `LinearReferencing`, `Triangulate`,
+- **Whole subsystems**: `Quadtree`, `LinearReferencing`, `Triangulate`,
   `Precision.*`, most of `Operation.*` and `Algorithm.*`. (`STRtree` left this list on 2026-08-23
   and became `NetTopologySuite.Index`; its nearest-neighbour, removal and node-capacity APIs stay raw — the
   handle `SpatialIndex` returns *is* the NTS tree, so they are one raw .NET node away.)
@@ -1021,7 +1021,8 @@ Raw is awkward in four cases, and these earn a node:
   LineMerger and OffsetCurve all work this way.
 - **An in-place write:** `Normalize()` returns `void`.
 - **No one-call in NTS:** orient, force 2D/3D, remove repeated points on a geometry.
-- **State:** prepared geometry.
+- **State:** prepared geometry - done without a node on 2026-12-12: the predicates prepare an area
+  asked about twice (docs/DESIGN-SPATIAL-QUERIES.md).
 
 A node that another VL package already has is still wrapped when the user would otherwise leave
 `Geometry` to finish a map workflow. The four rules and the community survey behind them are in

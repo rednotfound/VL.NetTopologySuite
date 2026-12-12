@@ -85,6 +85,11 @@ public class PinSensitivityTests
         ["ConcaveHull.geometry"] = () => G("MULTIPOINT ((0 0), (10 0), (10 10), (0 10), (5 5), (5 1), (1 5), (9 5), (5 9), (2 2), (8 8))"),
         ["Query.index"] = () => Index(SquareA, FarSquare),
         ["Query.searchGeometry"] = () => Inside,
+        ["Query.predicate"] = () => SpatialPredicate.None,
+        ["Nearest.index"] = () => Index(SquareA, FarSquare),
+        ["Nearest.searchGeometry"] = () => G("POINT (10 10)"),
+        ["Nearest.count"] = () => 1,
+        ["Nearest.maxDistance"] = () => 0.0,
         ["SpatialIndex.geometries"] = () => new[] { SquareA },
         ["Network.lineStrings"] = () => new[] { G("LINESTRING (0 0, 10 0)") },
         ["ShortestPath.network"] = () => Streets("LINESTRING (0 0, 10 0)", "LINESTRING (10 0, 10 10)"),
@@ -244,6 +249,11 @@ public class PinSensitivityTests
         ["SpatialIndex.geometries"] = () => new[] { SquareA, FarSquare },
         ["Query.index"] = () => Index(SquareB, FarSquare),
         ["Query.searchGeometry"] = () => G("POINT (21 21)"),
+        ["Query.predicate"] = () => SpatialPredicate.Contains,
+        ["Nearest.index"] = () => Index(SquareB, FarSquare),
+        ["Nearest.searchGeometry"] = () => G("POINT (19 19)"),
+        ["Nearest.count"] = () => 2,
+        ["Nearest.maxDistance"] = () => 5.0,
 
         // NetTopologySuite.IO
         ["FromWKT.wkt"] = () => "POINT (3 4)",

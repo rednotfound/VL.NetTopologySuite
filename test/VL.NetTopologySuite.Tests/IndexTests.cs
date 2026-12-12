@@ -52,7 +52,7 @@ public class IndexTests
         Assert.NotNull(index);
         Assert.Equal(0, count);
         Assert.Equal(1, built);
-        Assert.Empty(IndexNodes.Query(index, Box(-1, -1, 1, 1), out var candidates));
+        Assert.Empty(IndexNodes.Query(index, Box(-1, -1, 1, 1), SpatialPredicate.None, out var candidates));
         Assert.Equal(0, candidates);
     }
 
@@ -144,7 +144,7 @@ public class IndexTests
         node.Update(grid, out _, out _);
         var index = node.Update(Grid(), out _, out _);
 
-        var candidates = IndexNodes.Query(index, Pt(0, 0), out _);
+        var candidates = IndexNodes.Query(index, Pt(0, 0), SpatialPredicate.None, out _);
         Assert.Contains(candidates, c => grid.Any(g => ReferenceEquals(g, c)));
     }
 
@@ -206,7 +206,7 @@ public class IndexTests
         node.Update(new List<Geometry> { raw }, out _, out var built);
 
         Assert.Equal(1, built);                                     // and the index does not know
-        Assert.Single(IndexNodes.Query(index, Box(4, 4, 6, 6), out _));   // still answers for x = 5
+        Assert.Single(IndexNodes.Query(index, Box(4, 4, 6, 6), SpatialPredicate.None, out _));   // still answers for x = 5
     }
 
     [Fact]
@@ -230,7 +230,7 @@ public class IndexTests
         var index = node.Update(items!, out var count, out _);
 
         Assert.Equal(2, count);
-        Assert.Equal(2, IndexNodes.Query(index, Box(-1, -1, 2, 2), out _).Count);
+        Assert.Equal(2, IndexNodes.Query(index, Box(-1, -1, 2, 2), SpatialPredicate.None, out _).Count);
     }
 
     // ---- query semantics ---------------------------------------------------------------------
@@ -240,7 +240,7 @@ public class IndexTests
     {
         var index = new SpatialIndexNode().Update(Grid(), out _, out _);
 
-        var found = IndexNodes.Query(index, Box(100, 100, 110, 110), out var candidates);
+        var found = IndexNodes.Query(index, Box(100, 100, 110, 110), SpatialPredicate.None, out var candidates);
 
         Assert.Empty(found);
         Assert.Equal(0, candidates);
@@ -252,7 +252,7 @@ public class IndexTests
         // Points have degenerate envelopes, so for points candidate == result and the count is exact.
         var index = new SpatialIndexNode().Update(Grid(), out _, out _);
 
-        var found = IndexNodes.Query(index, Box(2, 2, 4, 4), out var candidates);
+        var found = IndexNodes.Query(index, Box(2, 2, 4, 4), SpatialPredicate.None, out var candidates);
 
         Assert.Equal(9, candidates);
         Assert.Equal(9, found.Count);
@@ -270,7 +270,7 @@ public class IndexTests
         var index = new SpatialIndexNode().Update(new List<Geometry> { diagonal }, out _, out _);
         var corner = Box(0, 8, 2, 10);
 
-        var candidates = IndexNodes.Query(index, corner, out var candidateCount);
+        var candidates = IndexNodes.Query(index, corner, SpatialPredicate.None, out var candidateCount);
 
         Assert.Equal(1, candidateCount);                            // the index says "maybe"
         Assert.DoesNotContain(candidates, g => g.Intersects(corner));  // the geometry says "no"
@@ -289,7 +289,7 @@ public class IndexTests
         var search = Box(10, 10, 20, 20);
 
         var bruteForce = shapes.Where(g => g.Intersects(search)).ToHashSet();
-        var viaIndex = IndexNodes.Query(index, search, out var candidateCount).Where(g => g.Intersects(search)).ToHashSet();
+        var viaIndex = IndexNodes.Query(index, search, SpatialPredicate.None, out var candidateCount).Where(g => g.Intersects(search)).ToHashSet();
 
         Assert.True(candidateCount >= viaIndex.Count);              // the broad phase over-approximates ...
         Assert.Equal(bruteForce, viaIndex);                         // ... and never loses anything
@@ -301,9 +301,9 @@ public class IndexTests
     {
         var index = new SpatialIndexNode().Update(Grid(), out _, out _);
 
-        Assert.Empty(IndexNodes.Query(null, Box(0, 0, 1, 1), out var a));
-        Assert.Empty(IndexNodes.Query(index, null, out var b));
-        Assert.Empty(IndexNodes.Query(index, GeometryNodes.Point(null), out var c));
+        Assert.Empty(IndexNodes.Query(null, Box(0, 0, 1, 1), SpatialPredicate.None, out var a));
+        Assert.Empty(IndexNodes.Query(index, null, SpatialPredicate.None, out var b));
+        Assert.Empty(IndexNodes.Query(index, GeometryNodes.Point(null), SpatialPredicate.None, out var c));
         Assert.Equal(0, a + b + c);
     }
 

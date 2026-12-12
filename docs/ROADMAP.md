@@ -108,7 +108,8 @@ the shape in and uses our `Union` / `Buffer`.
      internally.
    - The hard half is `SKPath` → `Geometry`: flatten curves with a tolerance, find holes by the
      fill rule, flip y. It opens text outlines and SVG to every node here.
-2. **Spatial queries**, the request nobody answers.
+2. **Spatial queries**, the request nobody answers. Built 2026-12-12 (`Nearest`, Query's`n   `Predicate`, the predicates preparing a repeated area; docs/DESIGN-SPATIAL-QUERIES.md). Measured
+   first: a prepared geometry costs 0.19 ms, so it needed no process node.
    - `Nearest` on `SpatialIndex`: STRtree has `NearestNeighbour`.
    - A prepared geometry as a process node for many points in one area, on `SpatialIndex`'s
      template.

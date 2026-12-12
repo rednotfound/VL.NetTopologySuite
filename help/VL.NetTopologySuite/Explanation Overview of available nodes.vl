@@ -568,7 +568,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="640,1926,70,19" Id="V5w9aUOewHAqldp0jiQy31">
+          <Node Bounds="640,1961,70,19" Id="V5w9aUOewHAqldp0jiQy31">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Network" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Network" />
@@ -580,7 +580,7 @@
             <Pin Id="TQ76sxcb39kmIWEclZ4235" Name="Edge Count" Kind="OutputPin" />
             <Pin Id="UdN1MULJESrvFstijCVbfI" Name="Networks Built" Kind="OutputPin" />
           </Node>
-          <Pad Id="HTmzlRYxMwLDl17whjISk2" Bounds="830,1928,440,26" ShowValueBox="true" isIOBox="true" Value="&lt; A graph from LineStrings sharing endpoints exactly.">
+          <Pad Id="HTmzlRYxMwLDl17whjISk2" Bounds="830,1963,440,26" ShowValueBox="true" isIOBox="true" Value="&lt; A graph from LineStrings sharing endpoints exactly.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -589,7 +589,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="640,1961,90,19" Id="VlXuy9vSgdcsHmzgUeKr0f">
+          <Node Bounds="640,1996,90,19" Id="VlXuy9vSgdcsHmzgUeKr0f">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Network" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ShortestPath" />
@@ -605,7 +605,7 @@
             <Pin Id="Od5S5p8M1iLsGnSGdKdet6" Name="From Snap Distance" Kind="OutputPin" />
             <Pin Id="VbRWTQSphzqX0rnuEgqXP8" Name="To Snap Distance" Kind="OutputPin" />
           </Node>
-          <Pad Id="HTz7wp5hIfikWxQMTy3wgg" Bounds="830,1963,440,26" ShowValueBox="true" isIOBox="true" Value="&lt; Dijkstra between two Points. Found can be False.">
+          <Pad Id="HTz7wp5hIfikWxQMTy3wgg" Bounds="830,1998,440,26" ShowValueBox="true" isIOBox="true" Value="&lt; Dijkstra between two Points. Found can be False.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -614,7 +614,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PLosEUYbNoy31VeN2SJo6y" Bounds="640,2031,300,30" ShowValueBox="true" isIOBox="true" Value="Not here, on purpose">
+          <Pad Id="PLosEUYbNoy31VeN2SJo6y" Bounds="640,2066,300,30" ShowValueBox="true" isIOBox="true" Value="Not here, on purpose">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -623,7 +623,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OzMvtiP0mKvVoJ1znWpy4o" Bounds="640,2071,520,110" ShowValueBox="true" isIOBox="true" Value="A map: VL.Mapsui draws NTS geometry, this package does not know maps exist.&#xD;&#xA;Reprojection: SetSRID only labels; VL.PROJ's Reproject moves the coordinates.&#xD;&#xA;Disjoint, Count, ForEach: build them from nodes you already have.&#xD;&#xA;The rest of NetTopologySuite: reachable through vvvv's raw .NET nodes.&#xD;&#xA;Units follow the coordinates. Mixing SRIDs never throws - it quietly answers wrong.">
+          <Pad Id="OzMvtiP0mKvVoJ1znWpy4o" Bounds="640,2106,520,110" ShowValueBox="true" isIOBox="true" Value="A map: VL.Mapsui draws NTS geometry, this package does not know maps exist.&#xD;&#xA;Reprojection: SetSRID only labels; VL.PROJ's Reproject moves the coordinates.&#xD;&#xA;Disjoint, Count, ForEach: build them from nodes you already have.&#xD;&#xA;The rest of NetTopologySuite: reachable through vvvv's raw .NET nodes.&#xD;&#xA;Units follow the coordinates. Mixing SRIDs never throws - it quietly answers wrong.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -1848,7 +1848,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OdzhtXn5TZVSQQ9GN9DcPj" Bounds="640,1886,560,30" ShowValueBox="true" isIOBox="true" Value="NetTopologySuite.Network">
+          <Pad Id="OdzhtXn5TZVSQQ9GN9DcPj" Bounds="640,1921,560,30" ShowValueBox="true" isIOBox="true" Value="NetTopologySuite.Network">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -1936,6 +1936,25 @@
             <Pin Id="FcHqA4nID63yLAuqPTd7a5" Name="Geometry" Kind="OutputPin" />
           </Node>
           <Pad Id="L0plJiaGZIK4R3myvnxW1W" Bounds="250,2227,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Rings of Vector2 in; nested rings are holes.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,1871,70,19" Id="GZoYlyLBFdih6VGX162o20">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Index" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Nearest" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="SwZF9wTwEeqCE94KlHYQ6Y" Name="Index" Kind="InputPin" />
+            <Pin Id="FbNau427unRL7AndCic3JA" Name="Search Geometry" Kind="InputPin" />
+            <Pin Id="AFiMzgcjRQbowSAHvu72R7" Name="Nearest" Kind="OutputPin" />
+          </Node>
+          <Pad Id="GD9DABK1aldAjyhlt9TQeJ" Bounds="830,1873,440,26" ShowValueBox="true" isIOBox="true" Value="&lt; The closest geometries, nearest first, with their distances.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

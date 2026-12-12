@@ -306,6 +306,10 @@ public static partial class OperationNodes
 
     // ── Predicates ────────────────────────────────────────────────────────────
 
+    // Intersects, Contains, Within, Covers and CoveredBy go through Prepared: asked a second time about
+    // the same area (a ForEach over many points), they prepare it and answer about 24 times faster
+    // (docs/DESIGN-SPATIAL-QUERIES.md). The answer is NTS's either way; PreparedTests compares them.
+
     // The broadest of the predicates and usually the one to reach for first, since it is also the
     // cheapest.
 
@@ -316,7 +320,7 @@ public static partial class OperationNodes
     /// True when they share any point, even only a boundary.
     /// </remarks>
     public static bool Intersects(Geometry? a, Geometry? b)
-        => a is not null && b is not null && a.Intersects(b);
+        => a is not null && b is not null && Prepared.Ask(SpatialPredicate.Intersects, a, b);
 
     // The exact rule has an edge case worth knowing: a geometry lying entirely ON A's boundary is
     // not contained by it. Covers is the version without that exception, below.
@@ -328,7 +332,7 @@ public static partial class OperationNodes
     /// A geometry lying only on A's boundary is not contained by A.
     /// </remarks>
     public static bool Contains(Geometry? a, Geometry? b)
-        => a is not null && b is not null && a.Contains(b);
+        => a is not null && b is not null && Prepared.Ask(SpatialPredicate.Contains, a, b);
 
     // Contains with the inputs the other way round. Both exist because a patch reads better when the
     // geometry being asked about is on the first pin, and swapping two links to change the question
@@ -341,7 +345,7 @@ public static partial class OperationNodes
     /// Contains with the inputs the other way round.
     /// </remarks>
     public static bool Within(Geometry? a, Geometry? b)
-        => a is not null && b is not null && a.Within(b);
+        => a is not null && b is not null && Prepared.Ask(SpatialPredicate.Within, a, b);
 
     // The remaining named predicates, tier 1 (2026-11-07). Each is one DE-9IM pattern with a name
     // the OGC Simple Features spec gave it; Relate below is the pattern itself, for the questions
@@ -393,7 +397,7 @@ public static partial class OperationNodes
     /// Like Contains, but a geometry lying on A's boundary counts as covered.
     /// </remarks>
     public static bool Covers(Geometry? a, Geometry? b)
-        => a is not null && b is not null && a.Covers(b);
+        => a is not null && b is not null && Prepared.Ask(SpatialPredicate.Covers, a, b);
 
     // Covers with the inputs the other way round, for the same reason Within exists beside Contains.
 
@@ -404,7 +408,7 @@ public static partial class OperationNodes
     /// Covers with the inputs the other way round.
     /// </remarks>
     public static bool CoveredBy(Geometry? a, Geometry? b)
-        => a is not null && b is not null && a.CoveredBy(b);
+        => a is not null && b is not null && Prepared.Ask(SpatialPredicate.CoveredBy, a, b);
 
     // The DE-9IM intersection matrix as its nine-character string, for the relationship questions
     // that have no named predicate. Each character says what the intersection of one part of A
