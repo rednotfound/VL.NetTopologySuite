@@ -8,6 +8,127 @@ comment; the work is deciding whether they earn a node, not writing them.
 
 ---
 
+## Position and direction — measured 2026-12-12
+
+The maintainer asked how much of NetTopologySuite (the nuget package, 2.6.0) the 84 nodes cover,
+then added two questions: what is worth a node at all, when VL can call NTS directly; and which of
+these algorithms the community already has in other packages. This section is the answer and the
+order that follows from it. It supersedes the tier 3 list further down.
+
+### What this package is
+
+**NetTopologySuite for vvvv: the geometry engine GIS software is built on, in VL's shape.** What it
+gives a patch that VL's raw .NET nodes over NTS, and the other VL geometry packages, do not:
+
+- **Double precision.** Map coordinates need it: Float32 is about a metre coarse on them (measured
+  2026-11-08). Every other VL geometry package works in Float32 `Vector2` or `SKPath`.
+- **Shapes as GIS data.** Holes, multi-part shapes and validity are explicit; an SRID says what the
+  numbers are in; WKT and WKB here, GeoJSON in the sibling package.
+- **Values that behave.** Coordinates are copied in and out, and no node throws, returns null or runs
+  unbounded (the review of 2026-11-14). Raw NTS gives none of this.
+- **A family around it.** VL.Mapsui draws it, VL.PROJ reprojects it, VL.Globe puts it on a globe.
+
+**What it is not:** a general 2D toolkit for screen-space shapes. VL.Skia's paths and VL.PolyTools
+already serve that, and well.
+
+**The name still fits, and this is the condition.** In this community `VL.<Library>` is a way into
+that library (VL.OpenCV, VL.Mapsui), and the name obliges the library's real capabilities (the
+maintainer's rule, 2026-10-18). It holds while every node either calls NTS or is the glue that brings
+VL's own data into NTS and back out. It would stop holding if the package grew algorithms of its own
+until it became a general geometry kit; `ShortestPath` is the one such algorithm so far, and its scope
+is written down in `NETWORK-SCOPE-PROPOSAL.md`. An earlier NTS wrapper, VL.Geo (mathrioshka,
+0.0.10, 2021, 5,613 downloads), is unmaintained and uses another name.
+
+### Coverage, four ways (84 nodes)
+
+| denominator | covered | share | 2026-10-18 |
+|---|---|---|---|
+| NTS `Geometry` class, 65 public members | 42 | 65% | 31% of 64 |
+| the same without 12 machinery members (`GetHashCode`, `Apply`, `Factory`, `UserData`, `GeometryChanged` …) | 42 + `Disjoint` by design | **81%** of 53 | |
+| 24 user-facing capability areas | 18 touched, 14 complete | **67%** weighted (complete 1, partial ½) | 10 touched, 4 complete |
+| the whole NTS assembly | 151 members referenced in our IL, 16 of 66 namespaces | ~5%, meaningless: half is machinery | |
+| Shapely 2.2's public functions, 169, minus numpy helpers, plotting, enums, M and duplicates = 132 | 73 full, 11 partial | **55%** full, 64% with partial | |
+| the same 132 minus what raw NTS serves well (15) and what we never want (10) = **107 worth a node** | 73 full, 11 partial | **68%** full, 79% with partial | |
+
+Still missing from `Geometry`: `EqualsExact`, `EqualsTopologically`, `EqualsNormalized`, `Normalize`,
+`Normalized`, `Dimension`, `BoundaryDimension`, `HasDimension`, `IsRectangle`, `PrecisionModel`.
+Areas with nothing yet: GML/KML, precision, polygonize/line merge/dissolve, triangulation, coverage,
+prepared geometry. Partial: inspection, buffer (no cap/join styles), spatial index (STRtree only),
+shape generators.
+
+How the 48 missing Shapely functions sort, and why:
+
+| group | n | functions | why |
+|---|---|---|---|
+| raw NTS is awkward, and wanted | 9 | Voronoi, Delaunay, constrained Delaunay, offset curve, polygonize, split, affine matrix, set coordinates, prepare | builder classes (`new`, `SetSites`/`Add`, `Get…`), no NTS one-call, or state needed |
+| raw NTS is awkward, wanted less | 14 | force 2D/3D, set precision, build area, node, max inscribed circle, minimum width, oriented envelope, orient, remove repeated points, snap, line merge, Hausdorff, Fréchet | the same, without a user yet |
+| **raw NTS is fine** | 15 | coordinate dimension, dimensions, segments, normalize (`Normalized` is pure; `Normalize()` writes in place), minimum clearance (+ line), contains properly and relate pattern (`Relate(g, "T**FF*FF*")`), equals, equals exact, has Z, is CCW, is closed, is ring, skew | one pure member call; a help patch teaches the way in |
+| never | 10 | coverage union ×2, disjoint-subset union ×2, `transform` with a function, polygonize_full's diagnostics, shared paths, equals identical, get precision | performance variants of `Union (Spread)`, or not VL-shaped |
+
+### What the community already has (survey 2026-12-12)
+
+Measured over the packages installed here, nuget.org's 335 `VL.*` ids, the vvvv forum and vvvv
+beta 42. Forum counts are rough (Discourse search stems and matches anywhere) and only relative.
+
+| need | already in | reach |
+|---|---|---|
+| polygon booleans, offset, cut by a line, tessellation into Stride meshes, contains point, winding | **VL.PolyTools** 1.4.3 (Clipper, LibTessDotNet, geometry3Sharp; its own Polygon record of `Spread<Vector2>` + holes) | 30,316 downloads; the busiest gamma geometry thread (2,478 views) |
+| `SKPath` booleans (`Op`), stroke to outline (`GetFillPath`), contains, transform | VL.Skia, shipped with vvvv | everyone |
+| Voronoi, Delaunay, convex hull, Douglas-Peucker, minimum circle and rectangle | VL.OpenCV, VL.Triangle, VL.2D.Voronoi (last 2022), VL.2D.Simplify, VL.SmallestCircle | 1,500-4,000 downloads each; Delaunay/Voronoi had ~50 threads each in beta, single digits in gamma |
+| **spatial index, nearest neighbour at scale, many points in one area** | **nobody** (beta had QuadTree, NearestNeighbour) | asked repeatedly: "Are there any Spatial Data Structures suited for VL?" (2021, 1,325 views) |
+| **concave hull, polygonize, line merge, largest inscribed circle, random points in a polygon, Hausdorff, snapping** | **nobody** (we have concave hull and random points) | |
+
+**No package shares a type with NTS.** The community's shapes are Float32 `Spread<Vector2>`, rings as
+`Spread<Spread<Vector2>>`, and `SKPath`. `Outlines` takes our geometry out to them; nothing brings
+theirs in.
+
+### When to wrap something another package already has
+
+The maintainer's rule: a user should be able to finish the job inside this one package, so a node
+that exists elsewhere is still wrapped when **any** of these holds. `ConvexHull`, `Simplify` and
+`MinimumBoundingCircle` already passed it (OpenCV and VL.2D.Simplify have them too).
+
+1. **It is one step of a map workflow**, and without it the user would leave `Geometry` for Float32
+   `Vector2`, losing SRID, holes and precision, and come back.
+2. **The other package's version loses what we keep**: double precision, holes, multi-part, validity.
+3. **NTS already has it**, so the node is one call plus the copy.
+4. **Our own family needs it**: VL.Globe, VL.Mapsui, the VL.Overworld course.
+
+Not wrapped: `SKPath` booleans and Clipper's offset styles. Once the bridge below exists, a user brings
+the shape in and uses our `Union` / `Buffer`.
+
+### Next, in order
+
+1. **The bridge.**
+   - Rings in: `Spread<Spread<Vector2>>` → `Polygon` / `MultiPolygon` with holes. Rings out is
+     `Outlines`, which exists.
+   - `SKPath` ↔ `Geometry`. No new dependency: the main assembly already compiles against
+     `VL.Core.Skia`, and vvvv ships Skia. `GeometryFill` already makes a path from a geometry
+     internally.
+   - The hard half is `SKPath` → `Geometry`: flatten curves with a tolerance, find holes by the
+     fill rule, flip y. It opens text outlines and SVG to every node here.
+2. **Spatial queries**, the request nobody answers.
+   - `Nearest` on `SpatialIndex`: STRtree has `NearestNeighbour`.
+   - A prepared geometry as a process node for many points in one area, on `SpatialIndex`'s
+     template.
+3. **What only a GIS does.**
+   - `Polygonize`, `LineMerge` and `Split` for line networks (OSM streets, `Network`).
+   - The largest inscribed circle, for label placement.
+   - `Voronoi` clipped to a boundary (Thiessen polygons).
+4. **Self-sufficiency** (the four rules above).
+   - `Triangulate`: `PolygonTriangulator` is already used inside `RandomPoints`, and VL.Globe fills
+     areas.
+   - `Delaunay`, `Transform (Matrix)` (VL's `Matrix`, not six doubles), `SetCoordinates` (move
+     each vertex: noise, animation), `OffsetCurve`.
+5. **One help patch for the raw path**, `HowTo Use NetTopologySuite's own nodes`: how to show the
+   library's own nodes, then `Relate` with a pattern, `EqualsTopologically` and `IsCCW`. It covers
+   the 15 "raw NTS is fine" functions at once. It must be tried in vvvv first.
+
+Each item is designed against the `vvvv-node-design` skill before any code. Its tests and help patch
+follow the usual ladder.
+
+---
+
 ## Now: 0.0.7-alpha on nuget.org (2026-11-14), 0.0.8-alpha in the tree
 
 **2026-11-12: the editor redesigned, and CRS steps 1 and 2.** All merged (PRs #3, #4 and #5,
@@ -289,6 +410,10 @@ One bug it caught: `Segments` had a `Float64` IOBox against an `int` pin, which 
 
 ## What the name obliges — coverage, measured 2026-10-18
 
+> **Re-measured 2026-12-12** with 84 nodes, in four ways and against the community's packages:
+> see "Position and direction" at the top. The tables below are the 2026-10-18 state, with the
+> area table updated as tiers 1 and 2 landed.
+
 The maintainer asked how much of NetTopologySuite the 39 nodes cover, because a package that takes
 the library's name owes its users the library's real capabilities. Measured by reflection over
 NetTopologySuite 2.6.0 (`deps\NetTopologySuite.2.6.0`):
@@ -407,6 +532,9 @@ Simplify a geometry`), ConcaveHull and MinimumBoundingCircle in `HowTo Wrap poin
 the maintainer arranged all four. **Next:** tier 3, each when something asks for it.
 
 ### Tier 3 — stateful or advanced
+
+> **Reordered 2026-12-12** by "Position and direction" at the top: the bridge to VL's own shapes
+> first, then spatial queries, then what only a GIS does. The list below is kept as written.
 
 `PreparedGeometry` (a process node, on `SpatialIndex`'s template), `Quadtree` / `KdTree`,
 `Polygonize`, `LineMerge`, `Delaunay` / `Voronoi`, `Coverage`, `GeometryPrecisionReducer`,

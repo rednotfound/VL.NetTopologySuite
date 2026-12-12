@@ -51,6 +51,26 @@ nodes; tier 2: union of many, simplify, WKB, affine transforms, linear referenci
 tier 1 is done (commits `4df2255`, `a990d44`, every node with tests and a High flag, six patches seen in
 the GUI); tier 2 is under way: its first five nodes (`Simplify`, `Union (Spread)`, `Translate`, `Rotate`, `Scale`) on 2026-11-14 (PR #6), then WKB (`FromWKB`, `ToWKB`, `FromWKB (Hex)`, `ToWKB (Hex)`, PR #7) and linear referencing (`Interpolate`, `Substring`, `Locate`: places on a line as a fraction 0..1, PR #8) the same day, then the rest of tier 2 (`Densify`, `MakeValid`, `ConcaveHull`, `MinimumBoundingCircle`, `RandomPoints` with a Seed, and `Vertices` to see them).
 
+**Position, decided 2026-12-12** ([docs/ROADMAP.md](docs/ROADMAP.md#position-and-direction--measured-2026-12-12)).
+This package is NetTopologySuite for vvvv: double precision, holes, multi-part shapes, validity and
+SRID on map data, in VL's shape. It is not a general 2D toolkit for screen-space shapes: VL.Skia's
+`SKPath` and VL.PolyTools (Clipper, LibTess, 30k downloads) serve that.
+
+Coverage with 84 nodes:
+- the `Geometry` class: 81% of its user-facing members
+- Shapely 2.2's functions: 55%, or 68% of the 107 that are worth a node
+
+No VL package shares a type with NTS, so the next steps are, in order:
+1. the bridge: rings as `Spread<Spread<Vector2>>`, and `SKPath` ↔ `Geometry`
+2. spatial queries: `Nearest`, prepared geometry. The forum asks for these and no package has them.
+3. what only a GIS does: `Polygonize`, `LineMerge`, `Split`, the largest inscribed circle, clipped
+   `Voronoi`
+4. self-sufficiency
+
+The maintainer's rule: wrap a node another package already has when a map workflow would otherwise
+leave `Geometry`. Pure `Geometry` members stay raw, with one help patch showing the way in. The name
+holds while every node calls NTS or brings VL's data into it and back.
+
 **`NetTopologySuite.Index` is this package's first `[ProcessNode]`.** `SpatialIndex` holds an `STRtree` and
 rebuilds it only when the geometries' *content* changes (type, SRID, every ordinate; references until
 2026-12-12, when the review's B1-B4 were decided: `NearestPoints` renamed, `ShortestPath` From/To

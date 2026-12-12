@@ -1,6 +1,6 @@
 # VL.NetTopologySuite
 
-Geometry for vvvv gamma, built on [NetTopologySuite](https://github.com/NetTopologySuite/NetTopologySuite):
+Geometry for vvvv gamma, built on [NetTopologySuite](https://github.com/NetTopologySuite/NetTopologySuite), the .NET port of the geometry engine much GIS software is built on:
 
 * Points, lines and polygons from coordinates, from shapes by position and size, or drawn by hand in an editor window
 * Measuring: area, length, distance, bounds, validity
@@ -10,7 +10,7 @@ Geometry for vvvv gamma, built on [NetTopologySuite](https://github.com/NetTopol
 * Attributes on a geometry, a spatial index over many geometries, shortest paths through a network
 * A geometry draws itself in IOBoxes and tooltips, the way a GIS draws it
 
-Coordinates are just numbers: nothing here knows about maps or projections. For those, see the related packages below.
+It works in double precision and keeps holes, multi-part shapes and validity explicit, so map and survey data come through every step intact. Coordinates are just numbers: nothing here knows about maps or projections. For those, see the related packages below.
 
 For use with vvvv gamma 8.0 or newer, the visual live-programming environment for .NET: http://vvvv.org
 
