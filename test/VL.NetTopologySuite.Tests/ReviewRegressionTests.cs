@@ -11,7 +11,7 @@ namespace VL.NetTopologySuite.Tests;
 /// </summary>
 public class ReviewRegressionTests
 {
-    private static Geometry W(string wkt) => IONodes.FromWKT(wkt, null, out _);
+    private static Geometry W(string wkt) => IONodes.FromWKT(wkt, null, out _, out _);
 
     private const string Bowtie = "POLYGON ((0 0, 2 2, 2 0, 0 2, 0 0))";   // crosses itself at (1 1)
     private const string Square = "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))";

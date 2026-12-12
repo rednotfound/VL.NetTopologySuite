@@ -31,7 +31,7 @@ namespace VL.NetTopologySuite;
 // produced by something that has never heard of a map and consumed by something that draws one.
 
 /// <summary>
-/// Builds features from geometry and attributes, opens them again, and turns a table into attributes.
+/// Builds features from geometry and attributes, and opens them again.
 /// </summary>
 [Name("Feature")]
 public static class FeatureNodes

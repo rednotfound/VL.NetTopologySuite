@@ -13,7 +13,7 @@ public class WkbTests
     private const string PointZEwkbHex = "01010000A0E6100000000000000000F03F00000000000000400000000000000840"; // SRID=4326;POINT Z (1 2 3)
 
     private static global::NetTopologySuite.Geometries.Geometry W(string wkt)
-        => IONodes.FromWKT(wkt, null, out _);
+        => IONodes.FromWKT(wkt, null, out _, out _);
 
     [Theory]
     [InlineData("POINT (13.4 52.5)")]
@@ -25,8 +25,8 @@ public class WkbTests
     {
         var geometry = W(wkt);
 
-        var fromBytes = IONodes.FromWKB(IONodes.ToWKB(geometry), null, out var ok1);
-        var fromHex = IONodes.FromWKBHex(IONodes.ToWKBHex(geometry), null, out var ok2);
+        var fromBytes = IONodes.FromWKB(IONodes.ToWKB(geometry), null, out var ok1, out _);
+        var fromHex = IONodes.FromWKBHex(IONodes.ToWKBHex(geometry), null, out var ok2, out _);
 
         Assert.True(ok1);
         Assert.True(ok2);
@@ -45,14 +45,14 @@ public class WkbTests
     public void Plain_WKB_gets_the_Factory_SRID_and_0_when_unconnected_not_minus_1()
     {
         // NTS's own reader stamps -1 (measured), as its WKT reader does.
-        Assert.Equal(0, IONodes.FromWKBHex(PointHex, null, out _).SRID);
-        Assert.Equal(3857, IONodes.FromWKBHex(PointHex, GeometryNodes.GeometryFactory(3857), out _).SRID);
+        Assert.Equal(0, IONodes.FromWKBHex(PointHex, null, out _, out _).SRID);
+        Assert.Equal(3857, IONodes.FromWKBHex(PointHex, GeometryNodes.GeometryFactory(3857), out _, out _).SRID);
     }
 
     [Fact]
     public void The_SRID_inside_EWKB_wins_over_the_Factory()
     {
-        var g = IONodes.FromWKBHex(PointEwkbHex, GeometryNodes.GeometryFactory(3857), out var ok);
+        var g = IONodes.FromWKBHex(PointEwkbHex, GeometryNodes.GeometryFactory(3857), out var ok, out _);
         Assert.True(ok);
         Assert.Equal(4326, g.SRID);
     }
@@ -61,7 +61,7 @@ public class WkbTests
     public void Include_SRID_off_writes_no_SRID()
     {
         var bytes = IONodes.ToWKB(SetSrid(W("POINT (1 2)"), 4326));
-        Assert.Equal(0, IONodes.FromWKB(bytes, null, out _).SRID);
+        Assert.Equal(0, IONodes.FromWKB(bytes, null, out _, out _).SRID);
     }
 
     [Fact]
@@ -69,14 +69,14 @@ public class WkbTests
     {
         var pz = W("POINT Z (1 2 3)");
 
-        Assert.True(double.IsNaN(IONodes.FromWKB(IONodes.ToWKB(pz), null, out _).Coordinate.Z));
-        Assert.Equal(3.0, IONodes.FromWKB(IONodes.ToWKB(pz, includeZ: true), null, out _).Coordinate.Z);
+        Assert.True(double.IsNaN(IONodes.FromWKB(IONodes.ToWKB(pz), null, out _, out _).Coordinate.Z));
+        Assert.Equal(3.0, IONodes.FromWKB(IONodes.ToWKB(pz, includeZ: true), null, out _, out _).Coordinate.Z);
     }
 
     [Fact]
     public void PostGIS_EWKB_with_Z_reads_with_its_SRID_and_Z()
     {
-        var g = IONodes.FromWKBHex(PointZEwkbHex, null, out var ok);
+        var g = IONodes.FromWKBHex(PointZEwkbHex, null, out var ok, out _);
         Assert.True(ok);
         Assert.Equal(4326, g.SRID);
         Assert.Equal(3.0, g.Coordinate.Z);
@@ -90,7 +90,7 @@ public class WkbTests
     [InlineData("00000000013FF00000000000004000000000000000")]        // big-endian (XDR)
     public void Hex_is_read_in_the_forms_people_paste(string hex)
     {
-        var g = IONodes.FromWKBHex(hex, null, out var ok);
+        var g = IONodes.FromWKBHex(hex, null, out var ok, out _);
         Assert.True(ok);
         Assert.Equal("POINT (1 2)", IONodes.ToWKT(g));
     }
@@ -105,7 +105,7 @@ public class WkbTests
     [InlineData("01010000")]  // truncated
     public void Bad_hex_reports_failure_instead_of_throwing(string? hex)
     {
-        var g = IONodes.FromWKBHex(hex, null, out var ok);
+        var g = IONodes.FromWKBHex(hex, null, out var ok, out _);
         Assert.False(ok);
         Assert.True(GeometryNodes.IsEmpty(g));
     }
@@ -113,14 +113,14 @@ public class WkbTests
     [Fact]
     public void Bad_or_missing_bytes_report_failure_and_the_reader_still_works_after()
     {
-        Assert.True(GeometryNodes.IsEmpty(IONodes.FromWKB(null, null, out var a)));
-        IONodes.FromWKB([], null, out var b);
-        IONodes.FromWKB([1, 1, 0, 0], null, out var c);
+        Assert.True(GeometryNodes.IsEmpty(IONodes.FromWKB(null, null, out var a, out _)));
+        IONodes.FromWKB([], null, out var b, out _);
+        IONodes.FromWKB([1, 1, 0, 0], null, out var c, out _);
         Assert.False(a);
         Assert.False(b);
         Assert.False(c);
 
-        Assert.Equal("POINT (1 2)", IONodes.ToWKT(IONodes.FromWKBHex(PointHex, null, out var ok)));
+        Assert.Equal("POINT (1 2)", IONodes.ToWKT(IONodes.FromWKBHex(PointHex, null, out var ok, out _)));
         Assert.True(ok);
     }
 
@@ -129,7 +129,7 @@ public class WkbTests
     {
         // FromWKB takes IEnumerable<byte> as CoreLib's FromBytes does, so a Spread<Byte> links in.
         var spread = VL.Lib.Collections.Spread.Create(IONodes.ToWKB(W("POINT (1 2)")));
-        var g = IONodes.FromWKB(spread, null, out var ok);
+        var g = IONodes.FromWKB(spread, null, out var ok, out _);
         Assert.True(ok);
         Assert.Equal("POINT (1 2)", IONodes.ToWKT(g));
     }
@@ -138,7 +138,7 @@ public class WkbTests
     public void Changing_the_input_bytes_afterwards_moves_nothing()
     {
         var bytes = IONodes.ToWKB(W("POINT (1 2)"));
-        var g = IONodes.FromWKB(bytes, null, out _);
+        var g = IONodes.FromWKB(bytes, null, out _, out _);
         bytes[5] = 0xFF;
         Assert.Equal("POINT (1 2)", IONodes.ToWKT(g));
     }

@@ -75,6 +75,14 @@ public sealed class GeometryEditorNode : IDisposable
         lock (Gate) Live.Add(this);
     }
 
+    // A node in no document, for the tests (PinSensitivityTests): a NodeContext needs vvvv's app
+    // host. It reads its pins like any other; it has nowhere to write the drawing back.
+    internal GeometryEditorNode()
+    {
+        _context = null!;
+        lock (Gate) Live.Add(this);
+    }
+
     internal UniqueId Id { get; }
 
     // The document this node sits in, without its extension, for the window's title and status bar.
@@ -138,7 +146,7 @@ public sealed class GeometryEditorNode : IDisposable
         {
             _editable = false;
             _sketch = GeometrySketch.Empty;
-            _geometry = IONodes.FromWKT(wkt, Factory, out _);
+            _geometry = IONodes.FromWKT(wkt, Factory, out _, out _);
         }
     }
 
@@ -182,7 +190,7 @@ public sealed class GeometryEditorNode : IDisposable
     private void WriteBack(string wkt)
     {
         var session = IDevSession.Current;
-        if (session is null || _context.Path.Stack.IsEmpty) return;
+        if (session is null || _context is null || _context.Path.Stack.IsEmpty) return;
         try
         {
             session.CurrentSolution

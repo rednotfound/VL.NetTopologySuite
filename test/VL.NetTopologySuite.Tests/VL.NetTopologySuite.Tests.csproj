@@ -22,6 +22,9 @@
       without it every test fails on a missing assembly before reaching an assertion.
     -->
     <PackageReference Include="VL.Core" Version="2026.8.0" />
+    <!-- The viewer nodes name VL.Core.Skia types (ILayer) in their signatures, so reading their pins
+         (NodeScan, 2026-12-12) needs the assembly at run time; the src project excludes it. -->
+    <PackageReference Include="VL.Core.Skia" Version="2026.8.0" />
     <ProjectReference Include="..\..\src\VL.NetTopologySuite\VL.NetTopologySuite.csproj" />
   </ItemGroup>
 

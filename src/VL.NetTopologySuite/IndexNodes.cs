@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Index.Strtree;
 using VL.Core.Import;
+using VL.Lib.Collections;
 
 namespace VL.NetTopologySuite;
 
@@ -40,7 +41,7 @@ public static class IndexNodes
     /// <param name="index">The index from SpatialIndex.</param>
     /// <param name="searchGeometry">Anything with an extent. Its bounding box is what is searched.</param>
     /// <param name="candidateCount">How many candidates came back, before any exact test.</param>
-    public static IReadOnlyList<Geometry> Query(
+    public static Spread<Geometry> Query(
         STRtree<Geometry>? index,
         Geometry? searchGeometry,
         out int candidateCount)
@@ -48,11 +49,11 @@ public static class IndexNodes
         if (index is null || searchGeometry is null || searchGeometry.IsEmpty)
         {
             candidateCount = 0;
-            return [];
+            return Spread<Geometry>.Empty;
         }
 
         var candidates = index.Query(searchGeometry.EnvelopeInternal);   // an IList; List<T> underneath
         candidateCount = candidates.Count;
-        return candidates as IReadOnlyList<Geometry> ?? new List<Geometry>(candidates);
+        return candidates.ToSpread();
     }
 }

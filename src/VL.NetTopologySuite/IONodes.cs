@@ -1,4 +1,5 @@
-﻿using NetTopologySuite.Geometries;
+﻿using System;
+using NetTopologySuite.Geometries;
 using NetTopologySuite.IO;
 using VL.Core.Import;
 
@@ -63,17 +64,21 @@ public static partial class IONodes
     /// <param name="wkt">The text to parse.</param>
     /// <param name="factory">Sets the SRID, 0 when unconnected. An SRID=4326; prefix in the text wins.</param>
     /// <param name="success">False until the text parses; the result is then an empty geometry.</param>
+    /// <param name="errorMessage">Why the text did not parse. Empty when it did, or when there is no text.</param>
     [Name("FromWKT")]
     public static Geometry FromWKT(
         [Pin(Name = "WKT")] string? wkt,
         GeometryFactory? factory,
-        out bool success)
+        out bool success,
+        [Pin(Name = "Error Message")] out string errorMessage)
     {
         var f = Defaults.Or(factory);
+        errorMessage = "";
 
         if (string.IsNullOrWhiteSpace(wkt))
         {
-            // Nothing typed yet is not a failure worth flagging - it is the starting state.
+            // Nothing typed yet is not a failure worth flagging - it is the starting state. Success
+            // stays false (there is no geometry), the message empty (nothing went wrong).
             success = false;
             return f.CreatePoint();
         }
@@ -84,12 +89,14 @@ public static partial class IONodes
             success = geometry is not null;
             return geometry ?? f.CreatePoint();
         }
-        catch
+        catch (Exception e)
         {
             // Deliberately catching everything. NTS throws ParseException for malformed text but
             // also ArgumentException for text that parses and then describes something illegal -
             // an unclosed ring, most often - and from a patch author's side those are one problem.
+            // The message is the reader's own, one line (the vvvv-node-design skill, section 6).
             success = false;
+            errorMessage = Defaults.OneLine(e);
             return f.CreatePoint();
         }
     }

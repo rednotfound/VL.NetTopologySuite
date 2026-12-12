@@ -178,6 +178,18 @@ internal static class Defaults
     /// <para>An empty input stays empty: an empty ring is legal, and inventing a point for it
     /// would not be.</para>
     /// </remarks>
+    /// <summary>
+    /// An exception as one short fact for an Error Message pin: its message's first line, without
+    /// a trailing full stop. The vvvv-node-design skill, section 6: one fact, no advice (2026-12-12).
+    /// </summary>
+    internal static string OneLine(System.Exception e)
+    {
+        var text = (e.Message ?? "").Trim();
+        var end = text.IndexOfAny(['\r', '\n']);
+        if (end >= 0) text = text[..end].Trim();
+        return text.TrimEnd('.');
+    }
+
     internal static Coordinate[] CopyAndClose(IEnumerable<Coordinate>? coordinates)
     {
         var copy = CopyOf(coordinates);
