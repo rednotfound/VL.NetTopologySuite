@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Operation.Valid;
 using VL.Core.Import;
@@ -311,6 +312,80 @@ public static partial class GeometryNodes
     // town worked around that). A Spread is an IReadOnlyList, so every link that took the list takes it.
     public static Spread<Coordinate> Coordinates(Geometry? geometry)
         => geometry is null ? Spread<Coordinate>.Empty : Spread.Create(Defaults.CopyOf(geometry.Coordinates));
+
+    // Coordinates' counterpart (step 4, 2026-12-12, docs/DESIGN-SELF-SUFFICIENCY.md D2): the same
+    // geometry with each vertex moved, for noise and animation - Coordinates -> ForEach -> here.
+    // Counts that differ follow VL's own rule, the maintainer's question answered from the Gray Book
+    // ("the number of its iterations is ... the lowest of the slice-counts", ForEach; CoreLib's Zip
+    // too): as many vertices move as there are coordinates, and the geometry's structure, which
+    // cannot shrink, keeps the rest where they were. A null item leaves its vertex too.
+    // The order is Coordinates' order, which is the order Apply visits the sequences in (a polygon's
+    // shell then its holes, a collection's parts in turn). A ring's closing coordinate follows its
+    // first, so a ring moved by noise that gave its two copies different values stays closed.
+    // The input is copied first and the values are read out of the given coordinates, so nothing
+    // here shares a Coordinate object with the patch (the package's copying rule).
+
+    /// <summary>
+    /// Moves every vertex of a geometry to a new place, keeping its parts and rings.
+    /// </summary>
+    /// <remarks>
+    /// The coordinates come in the order Coordinates gives them.
+    /// With fewer coordinates only the first vertices move; extra ones are ignored, as in a ForEach.
+    /// A ring's last vertex follows its first, so the ring stays closed.
+    /// </remarks>
+    /// <param name="geometry">The geometry whose shape to keep.</param>
+    /// <param name="coordinates">The new places, one per vertex.</param>
+    public static Geometry SetCoordinates(Geometry? geometry, IEnumerable<Coordinate?>? coordinates)
+    {
+        if (geometry is null) return Overlays.Nothing();
+        var result = geometry.Copy();
+        if (coordinates is null) return result;
+        var places = coordinates as IReadOnlyList<Coordinate?> ?? coordinates.Take(Defaults.MaxVertices).ToList();
+        var filter = new MoveVertices(places);
+        result.Apply(filter);
+        result.GeometryChanged();
+        return result;
+    }
+
+    private sealed class MoveVertices(IReadOnlyList<Coordinate?> places) : ICoordinateSequenceFilter
+    {
+        int _next;
+
+        // Every vertex is visited even after the coordinates run out: a ring whose first vertex moved
+        // must still have its closing one follow.
+        public bool Done => false;
+        public bool GeometryChanged => true;
+
+        public void Filter(CoordinateSequence seq, int i)
+        {
+            if (i == 0) Remember(seq);
+            // A ring's last coordinate is not one of the user's: it copies the first.
+            bool closing = i == seq.Count - 1 && seq.Count > 3 && IsClosedRing(seq);
+            if (closing)
+            {
+                seq.SetX(i, seq.GetX(0));
+                seq.SetY(i, seq.GetY(0));
+                if (seq.HasZ) seq.SetZ(i, seq.GetZ(0));
+            }
+            var c = _next < places.Count ? places[_next] : null;
+            _next++;
+            if (closing || c is null) return;
+            seq.SetX(i, c.X);
+            seq.SetY(i, c.Y);
+            if (seq.HasZ && !double.IsNaN(c.Z)) seq.SetZ(i, c.Z);
+        }
+
+        // Whether the sequence was a closed ring before anything moved: its first index is already
+        // rewritten by the time the last one is visited, so the test reads the remembered values.
+        readonly Dictionary<CoordinateSequence, bool> _closed = new(ReferenceEqualityComparer.Instance);
+        bool IsClosedRing(CoordinateSequence seq) => _closed.TryGetValue(seq, out var v) && v;
+
+        public void Remember(CoordinateSequence seq)
+        {
+            if (!_closed.ContainsKey(seq))
+                _closed[seq] = seq.Count > 3 && seq.GetCoordinate(0).Equals2D(seq.GetCoordinate(seq.Count - 1));
+        }
+    }
 
     // The counterpart to MultiPoint, MultiPolygon and GeometryCollection. A single geometry returns
     // itself, one item - not empty - so this is safe to apply to anything, including the output of

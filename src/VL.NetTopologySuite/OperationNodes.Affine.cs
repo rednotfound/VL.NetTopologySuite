@@ -1,6 +1,7 @@
 using System;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Geometries.Utilities;
+using VL.Core.Import;
 
 namespace VL.NetTopologySuite;
 
@@ -76,6 +77,32 @@ public static partial class OperationNodes
         var c = center ?? CenterOf(geometry);
         if (c is null) return geometry.Copy();
         return AffineTransformation.ScaleInstance(x, y, c.X, c.Y).Transform(geometry);
+    }
+
+    // Step 4 (2026-12-12, docs/DESIGN-SELF-SUFFICIENCY.md D1, the maintainer's choice): VL's own
+    // Matrix in, so a transformation built with Skia's or Stride's nodes applies to a geometry. VL
+    // uses row vectors, translation in M41/M42: x' = M11 x + M21 y + M41, y' = M12 x + M22 y + M42
+    // (checked against Stride's Vector3.TransformCoordinate in the probe). Z is left as it is.
+    // The Matrix is Float32: measured, a UTM northing of 5,700,456.81 is held as 5,700,457.0 (0.2 m),
+    // lon/lat about 1e-5 degrees (~1 m). The tooltip says so and points to Translate/Rotate/Scale.
+    // An unconnected Matrix pin arrives as all zeros, which would crush every geometry to (0, 0);
+    // that matrix is no transformation anybody means, so it is taken as the identity.
+
+    /// <summary>
+    /// Moves, turns and resizes a geometry with a transformation matrix.
+    /// </summary>
+    /// <remarks>
+    /// The matrix is Float32, about 7 digits: on map coordinates that is up to a metre off.
+    /// For map data prefer Translate, Rotate and Scale, which keep double precision. Z is unchanged.
+    /// </remarks>
+    /// <param name="geometry">The geometry to transform.</param>
+    /// <param name="transformation">The matrix, as built by VL's Transform nodes. Only x and y are used.</param>
+    [Name("Transform (Matrix)")]
+    public static Geometry TransformMatrix(Geometry? geometry, Stride.Core.Mathematics.Matrix transformation)
+    {
+        if (geometry is null) return Overlays.Nothing();
+        var m = transformation == default ? Stride.Core.Mathematics.Matrix.Identity : transformation;
+        return new AffineTransformation(m.M11, m.M21, m.M41, m.M12, m.M22, m.M42).Transform(geometry);
     }
 
     // The middle of the bounding box; null for an empty geometry, which then comes back as a copy.

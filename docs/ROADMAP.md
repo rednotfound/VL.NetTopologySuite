@@ -121,7 +121,9 @@ the shape in and uses our `Union` / `Buffer`.
    - `Polygonize`, `LineMerge` and `Split` for line networks (OSM streets, `Network`).
    - The largest inscribed circle, for label placement.
    - `Voronoi` clipped to a boundary (Thiessen polygons).
-4. **Self-sufficiency** (the four rules above).
+4. **Self-sufficiency** (the four rules above). Built 2026-12-12: `Triangulate`, `Delaunay`,
+   `Transform (Matrix)`, `SetCoordinates`, `OffsetCurve` (docs/DESIGN-SELF-SUFFICIENCY.md). Help:
+   `HowTo Fill an area with triangles` and `HowTo Move the vertices of a geometry`.
    - `Triangulate`: `PolygonTriangulator` is already used inside `RandomPoints`, and VL.Globe fills
      areas.
    - `Delaunay`, `Transform (Matrix)` (VL's `Matrix`, not six doubles), `SetCoordinates` (move
@@ -453,7 +455,7 @@ The 24 areas and their state:
 | union of many (`Operation.Union`) | ✅ 2026-11-14 (`Union (Spread)`) |
 | precision (`Precision`) | ❌ |
 | polygonize / line merge / dissolve | ❌ |
-| triangulation (`Triangulate.*`) | ❌ |
+| triangulation (`Triangulate.*`) | ✅ Triangulate, Delaunay (2026-12-12) |
 | densify (`Densify`) | ✅ 2026-11-14 (`Densify`) |
 | coverage (`Coverage`) | ❌ |
 | shape generators (`Shape.*`) | ◐ the shape nodes (0.0.6), `RandomPoints` with a seed (2026-11-14) |

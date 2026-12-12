@@ -236,3 +236,39 @@ public static partial class OperationNodes
             : kept.OrderBy(k => k.Component).ThenBy(k => k.At).Select(k => k.Piece).ToSpread();
     }
 }
+
+// Step 4 (2026-12-12, docs/DESIGN-SELF-SUFFICIENCY.md): a line shifted sideways - the two edges of a
+// road, a cycle lane beside the kerb. Buffer gives the area around a line; this gives one side of
+// it as a line. NTS's OffsetCurve, measured: positive goes left of the line's direction, negative
+// right with the outer corners rounded, 0 returns the line, a point gives an empty line, and a
+// polygon gives its shell only (its holes are dropped) - the tooltip says so; Outlines then a
+// ForEach offsets every ring.
+public static partial class OperationNodes
+{
+    /// <summary>
+    /// Shifts a line sideways by a distance.
+    /// </summary>
+    /// <remarks>
+    /// Positive goes to the left of the line's direction, negative to the right.
+    /// A polygon gives its outline only, without its holes. The distance is in the geometry's units.
+    /// </remarks>
+    /// <param name="geometry">The line to shift.</param>
+    /// <param name="distance">How far to the left; negative goes right.</param>
+    public static Geometry OffsetCurve(Geometry? geometry, double distance = 0)
+    {
+        if (geometry is null) return Overlays.Nothing();
+        if (geometry.IsEmpty || double.IsNaN(distance) || geometry.NumPoints > Defaults.MaxVertices)
+            return geometry.Factory.CreateLineString();
+        Geometry curve;
+        try
+        {
+            curve = global::NetTopologySuite.Operation.Buffer.OffsetCurve.GetCurve(geometry, distance);
+        }
+        catch (Exception e) when (e is TopologyException or ArgumentException or InvalidOperationException or NullReferenceException)
+        {
+            curve = geometry.Factory.CreateLineString();
+        }
+        curve.SRID = geometry.SRID;
+        return curve;
+    }
+}

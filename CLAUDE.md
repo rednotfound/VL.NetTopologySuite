@@ -65,7 +65,7 @@ No VL package shares a type with NTS, so the next steps are, in order:
 2. spatial queries: `Nearest`, prepared geometry. The forum asks for these and no package has them. **Built 2026-12-12**: `Nearest` (89 nodes), Query's `Predicate`, which prepares the search area once per call (24x on 100,000 points); the predicate nodes stay plain, many points against one area is `SpatialIndex` + `Query` outside the loop, the vvvv team's advice (direction B, the maintainer's choice). Query and Nearest also output `Indices`, the way back to the user's own data (`IndexedTree.cs`). Help `HowTo Find the nearest geometry`, and `Example Ask a world map what is under the mouse` on Natural Earth's countries and cities ([docs/DESIGN-SPATIAL-QUERIES.md](docs/DESIGN-SPATIAL-QUERIES.md))
 3. what only a GIS does: `Polygonize`, `LineMerge`, `Split`, the largest inscribed circle, clipped
    `Voronoi`. **Built 2026-12-12** (98 nodes, [docs/DESIGN-GIS-OPERATIONS.md](docs/DESIGN-GIS-OPERATIONS.md)): `Polygonize` (splits crossing lines first), `LineMerge` (`Pieces` in, `Lines` out), `Split (Geometry)` (the maintainer's name; exact at a point), `MaximumInscribedCircle`, `Voronoi` (cells in the points' order, clipped to any area). Help `HowTo Turn lines into areas`, `HowTo Divide an area among points`, and the world example names every country at its inscribed centre. `HelpPatchGen`'s ForEach now writes extra control points (their links were dropped in silence)
-4. self-sufficiency
+4. self-sufficiency. **Built 2026-12-12** (103 nodes, [docs/DESIGN-SELF-SUFFICIENCY.md](docs/DESIGN-SELF-SUFFICIENCY.md)): `Triangulate` (constrained Delaunay, holes left empty), `Delaunay` (Triangles + Edges), `Transform (Matrix)` (VL's Float32 matrix, said in the tooltip), `SetCoordinates` (`Coordinates`' counterpart; counts that differ follow ForEach's shortest-wins rule), `OffsetCurve`. Help `HowTo Fill an area with triangles`, `HowTo Move the vertices of a geometry`
 
 The maintainer's rule: wrap a node another package already has when a map workflow would otherwise
 leave `Geometry`. Pure `Geometry` members stay raw, with one help patch showing the way in. The name
@@ -242,13 +242,13 @@ captured (`PrintWindow`) before it is handed over.
 
 | | proves | state |
 |---|---|---|
-| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 867 tests, ~4 s, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (204 input pins), `NodeShapeTests` (returned pins too), `RobustnessTests` (every static node, every geometry pin, 15 awkward geometries: no throw, no null, no slow frame) |
-| `tools\Test-Patches.ps1` | every help patch compiles in vvvv 8's own compiler and runs one frame in its runtime (VL.TestFramework) | ✅ 57 + 3 negatives, 2026-12-12 |
-| `tools\Test-HelpPictures.ps1` | every help patch shows in vvvv what it showed before (values, drawn IOBoxes) | ✅ 31 pictures, 2026-12-12, vvvv 8.0, fail above 0.002 % (a wrong readout moves ~0.01 %; negative-tested on Buffer's Distance) |
-| `tools\Test-VLPatch.ps1` | the `.vl` documents are well formed, annotation boxes typed, labels not colliding | ✅ 30 documents (28 help patches, the package, the HDE companion), 94 of 94 nodes flagged for F1; layout warnings (upward links, a drawn result far from its node) measured from the maintainer's hand edits |
+| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 900 tests, ~4 s, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (212 input pins), `NodeShapeTests` (returned pins too), `RobustnessTests` (every static node, every geometry pin, 15 awkward geometries: no throw, no null, no slow frame) |
+| `tools\Test-Patches.ps1` | every help patch compiles in vvvv 8's own compiler and runs one frame in its runtime (VL.TestFramework) | ✅ 61 + 3 negatives, 2026-12-12 |
+| `tools\Test-HelpPictures.ps1` | every help patch shows in vvvv what it showed before (values, drawn IOBoxes) | ✅ 33 pictures, 2026-12-12, vvvv 8.0, fail above 0.002 % (a wrong readout moves ~0.01 %; negative-tested on Buffer's Distance) |
+| `tools\Test-VLPatch.ps1` | the `.vl` documents are well formed, annotation boxes typed, labels not colliding | ✅ 32 documents (30 help patches, the package, the HDE companion), 99 of 99 nodes flagged for F1; layout warnings (upward links, a drawn result far from its node) measured from the maintainer's hand edits |
 | `tools\Test-VLPackage.ps1` | the package can structurally contribute nodes | ✅ passes |
 | `tools\Compile-HelpPatches.ps1` (`vvvvc`) | every node in a patch **resolved**, read from the generated C# | ✅ all 23 help patches with vvvv 8.0's `vvvvc`, 2026-12-12; `HowTo Turn a path into a geometry` and `HowTo Find the nearest geometry` the same day |
-| `tools\Test-Install.ps1` | the **packed** package installs from `dist\feed` with its dependencies, and every help patch inside the install compiles with that install as the only repository | ✅ 28 of 28, vvvv 8.0, 2026-12-12 |
+| `tools\Test-Install.ps1` | the **packed** package installs from `dist\feed` with its dependencies, and every help patch inside the install compiles with that install as the only repository | ✅ 30 of 30, vvvv 8.0, 2026-12-12 |
 | the vvvv **NodeBrowser** | **which category a node is in** | ✅ 2026-10-17: typing `NetTopologySuite` lists the category folder `NetTopologySuite` and the package; its nodes sit under `NetTopologySuite.Geometry` … `.Network` (was `NTS` until that day) |
 | the vvvv **GUI, running** | the patch computes the right value | ✅ 2026-08-14, vvvv 7.4; all 15 help patches 2026-09-24, reviewed by the maintainer 2026-09-25; the six tier-1 patches 2026-11-07 |
 | **F1 on a node** | the node carries a High help flag in a patch vvvv has indexed | ✅ 2026-09-24, all 39 nodes then; the 17 since (`GetAttribute`, tier 1, `Outlines`) are flagged and audited by `Test-VLPatch`, F1 not yet pressed on them |
@@ -369,6 +369,7 @@ vl-nettopologysuite/
 │   ├── OperationNodes.Construct.cs    # NetTopologySuite.Operation - MinimumBoundingCircle, ConcaveHull, RandomPoints (seeded)
 │   ├── OperationNodes.Lines.cs        # NetTopologySuite.Operation - Polygonize, LineMerge, Split (Geometry): lines into areas, pieces into lines, a cut
 │   ├── OperationNodes.Areas.cs        # NetTopologySuite.Operation - MaximumInscribedCircle (a label point), Voronoi (cells in the points' order)
+│   ├── OperationNodes.Triangles.cs    # NetTopologySuite.Operation - Triangulate (holes left empty), Delaunay (Triangles + Edges)
 │   ├── OperationNodes.Linear.cs       # NetTopologySuite.Operation - Interpolate, Substring, Locate (a fraction 0..1 along a line)
 │   ├── OperationNodes.cs              # NetTopologySuite.Operation - Buffer, ConvexHull, Reverse, four overlays, eight predicates + Relate, Distance, NearestPoints, IsWithinDistance
 │   ├── IONodes.cs                     # NetTopologySuite.IO - FromWKT, ToWKT (Read WKT, Write WKT until 0.0.6)
