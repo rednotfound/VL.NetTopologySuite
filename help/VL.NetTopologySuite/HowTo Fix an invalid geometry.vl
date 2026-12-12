@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="Q26ziMrsmW5p6rhoz00ZzS" LanguageVersion="2025.7.4" Version="0.128">
-  <NugetDependency Id="DMsQ3XMspCmPsey5aWdlTC" Location="VL.CoreLib" Version="2025.7.4" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="Q26ziMrsmW5p6rhoz00ZzS" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="DMsQ3XMspCmPsey5aWdlTC" Location="VL.CoreLib" Version="2026.8.0" />
   <Patch Id="E2gLp3bR22d7tXjTfBYBM2">
     <Canvas Id="PizM01iqI15XU3tjAfxnOZ" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--

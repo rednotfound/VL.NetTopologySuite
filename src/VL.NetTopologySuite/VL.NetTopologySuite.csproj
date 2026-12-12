@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <LangVersion>12.0</LangVersion>
+    <LangVersion>14.0</LangVersion>
     <AssemblyName>VL.NetTopologySuite</AssemblyName>
     <!--
       The VL node category is derived from the NAMESPACE minus the "VL" prefix (see
@@ -40,8 +40,9 @@
     <!--
       VL.Core supplies [ImportAsIs], [Name] and [SkipCategory] (see AssemblyInfo.cs).
 
-      2025.7.2 is the floor, not a preference: [Name] and [SkipCategory] arrived in gamma 7.2,
-      and this package needs [Name] to put a class called GeometryNodes into the category
+      2026.8.0 is vvvv gamma 8.0 (2026-12-08, .NET 10): the family stopped releasing for 7.x on
+      2026-12-09 (the maintainer), so the minimum vvvv is 8.0. Before that the floor was 2025.7.2,
+      where [Name] and [SkipCategory] arrived; this package needs [Name] to put a class called GeometryNodes into the category
       "Geometry" - a C# class literally named Geometry would shadow NetTopologySuite's own
       Geometry in every signature in this assembly.
 
@@ -49,7 +50,7 @@
       note in both sibling repositories warns against. Deliberately absent from the nuspec for
       the same reason.
     -->
-    <PackageReference Include="VL.Core" Version="2025.7.4" ExcludeAssets="runtime" />
+    <PackageReference Include="VL.Core" Version="2026.8.0" ExcludeAssets="runtime" />
 
     <!--
       VL.Core.Skia supplies ILayer and CallerInfo, for GeometryEditor's window (2026-11-11): the
@@ -61,7 +62,7 @@
       libSkiaSharp / libHarfBuzzSharp / libEGL for every platform still landed in bin\runtimes
       (measured 2026-11-11), a second copy of what vvvv already loads. Hence "native" too.
     -->
-    <PackageReference Include="VL.Core.Skia" Version="2025.7.4" ExcludeAssets="runtime;native" />
+    <PackageReference Include="VL.Core.Skia" Version="2026.8.0" ExcludeAssets="runtime;native" />
 
     <!--
       2.6.0 is the current latest stable on nuget.org, verified 2026-08-14 with

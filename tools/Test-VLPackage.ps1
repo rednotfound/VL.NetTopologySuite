@@ -21,7 +21,7 @@
      11. no stray map tiles              a cache once wrote {z}\{x}\{y}.png into the repository
 
     Run .\build.ps1 first, or pass -FromBuildOutput to read assemblies straight out of
-    src\*\bin\<Configuration>\net8.0 (what CI does).
+    src\*\bin\<Configuration>\net10.0 (what CI does).
 
 .EXAMPLE
     .\tools\Test-VLPackage.ps1
@@ -130,7 +130,7 @@ foreach ($package in $Packages) {
         }
 
         $dll = if ($FromBuildOutput) {
-            Join-Path $RepoRoot "src\$([IO.Path]::GetFileNameWithoutExtension($rel))\bin\$Configuration\net8.0\$name"
+            Join-Path $RepoRoot "src\$([IO.Path]::GetFileNameWithoutExtension($rel))\bin\$Configuration\net10.0\$name"
         } else {
             Join-Path $RepoRoot "dist\$pkgName\$rel"
         }

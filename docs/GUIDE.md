@@ -38,9 +38,9 @@ built. The short one is the [README](../README.md).
 ## Install and your first geometry
 
 VL.NetTopologySuite is listed at [vvvv.org/packs](https://vvvv.org/packs) and on
-[nuget.org](https://www.nuget.org/packages/VL.NetTopologySuite). Verified in vvvv gamma **7.4**.
+[nuget.org](https://www.nuget.org/packages/VL.NetTopologySuite). Needs vvvv gamma **8.0** or newer since 0.0.11-alpha (.NET 10); 0.0.10-alpha and earlier are for 7.x.
 
-**1. Install.** In vvvv gamma 7.x: Quad menu → **Manage Nugets → Commandline**, then
+**1. Install.** With **Packman** (Ctrl+F3), or on the command line: Quad menu → **Manage Nugets → Commandline**, then
 
 ```
 nuget install VL.NetTopologySuite -pre
@@ -398,7 +398,7 @@ for every patch on disk and names none that is missing.
 
 ## Building it
 
-Needs the .NET 8 SDK and **vvvv gamma 7.2 or newer** (7.4 is what this was built against).
+Needs the .NET 10 SDK and **vvvv gamma 8.0 or newer** (moved from 7.4 on 2026-12-12, as VL.Mapsui on 2026-12-09).
 Everything else — `NuGet.exe`, `vvvvc.exe` — ships inside vvvv.
 
 ```powershell

@@ -12,10 +12,10 @@ Geometry for vvvv gamma, built on [NetTopologySuite](https://github.com/NetTopol
 
 Coordinates are just numbers: nothing here knows about maps or projections. For those, see the related packages below.
 
-For use with vvvv, the visual live-programming environment for .NET: http://vvvv.org
+For use with vvvv gamma 8.0 or newer, the visual live-programming environment for .NET: http://vvvv.org
 
 ## Getting started
-- Install as [described here](https://thegraybook.vvvv.org/reference/hde/managing-nugets.html) via commandline:
+- Install with vvvv's [package manager](https://thegraybook.vvvv.org/reference/hde/packman.html), or as [described here](https://thegraybook.vvvv.org/reference/hde/managing-nugets.html) via commandline:
 
     `nuget install VL.NetTopologySuite -pre`
 
