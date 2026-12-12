@@ -242,13 +242,13 @@ captured (`PrintWindow`) before it is handed over.
 
 | | proves | state |
 |---|---|---|
-| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 780 tests, ~4 s, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (204 input pins), `NodeShapeTests` (returned pins too) |
+| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 867 tests, ~4 s, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (204 input pins), `NodeShapeTests` (returned pins too), `RobustnessTests` (every static node, every geometry pin, 15 awkward geometries: no throw, no null, no slow frame) |
 | `tools\Test-Patches.ps1` | every help patch compiles in vvvv 8's own compiler and runs one frame in its runtime (VL.TestFramework) | ✅ 57 + 3 negatives, 2026-12-12 |
 | `tools\Test-HelpPictures.ps1` | every help patch shows in vvvv what it showed before (values, drawn IOBoxes) | ✅ 31 pictures, 2026-12-12, vvvv 8.0, fail above 0.002 % (a wrong readout moves ~0.01 %; negative-tested on Buffer's Distance) |
 | `tools\Test-VLPatch.ps1` | the `.vl` documents are well formed, annotation boxes typed, labels not colliding | ✅ 30 documents (28 help patches, the package, the HDE companion), 94 of 94 nodes flagged for F1; layout warnings (upward links, a drawn result far from its node) measured from the maintainer's hand edits |
 | `tools\Test-VLPackage.ps1` | the package can structurally contribute nodes | ✅ passes |
 | `tools\Compile-HelpPatches.ps1` (`vvvvc`) | every node in a patch **resolved**, read from the generated C# | ✅ all 23 help patches with vvvv 8.0's `vvvvc`, 2026-12-12; `HowTo Turn a path into a geometry` and `HowTo Find the nearest geometry` the same day |
-| `tools\Test-Install.ps1` | the **packed** package installs from `dist\feed` with its dependencies, and every help patch inside the install compiles with that install as the only repository | ✅ 23 of 23, vvvv 8.0, 2026-12-12 |
+| `tools\Test-Install.ps1` | the **packed** package installs from `dist\feed` with its dependencies, and every help patch inside the install compiles with that install as the only repository | ✅ 28 of 28, vvvv 8.0, 2026-12-12 |
 | the vvvv **NodeBrowser** | **which category a node is in** | ✅ 2026-10-17: typing `NetTopologySuite` lists the category folder `NetTopologySuite` and the package; its nodes sit under `NetTopologySuite.Geometry` … `.Network` (was `NTS` until that day) |
 | the vvvv **GUI, running** | the patch computes the right value | ✅ 2026-08-14, vvvv 7.4; all 15 help patches 2026-09-24, reviewed by the maintainer 2026-09-25; the six tier-1 patches 2026-11-07 |
 | **F1 on a node** | the node carries a High help flag in a patch vvvv has indexed | ✅ 2026-09-24, all 39 nodes then; the 17 since (`GetAttribute`, tier 1, `Outlines`) are flagged and audited by `Test-VLPatch`, F1 not yet pressed on them |
@@ -695,7 +695,9 @@ Answer these before writing it. If any answer is thin, it is a help patch rather
   creation nodes on one coordinate or a missing item, half the nodes returned null, a Circle with
   Resolution ten million froze a frame). A missing input gives an empty geometry; "no answer" is
   NaN or a null coordinate, never a plausible number; overlays go through `Overlays.cs`; a count
-  stops at `Defaults.MaxVertices`. `ReviewRegressionTests` holds every case.
+  stops at `Defaults.MaxVertices`. `ReviewRegressionTests` holds every case, and `RobustnessTests`
+  finds a new node by reflection the day it is written (its first run, 2026-12-12, caught five
+  throwing nodes, four of them months old).
 - **Are the units documented?** Distances follow the coordinates. On lon/lat, `Buffer(g, 0.001)` is
   a thousandth of a degree, and `Area` is in square degrees. Nothing warns; the doc comment must.
 

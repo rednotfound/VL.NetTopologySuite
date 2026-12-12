@@ -19,7 +19,8 @@ namespace VL.NetTopologySuite;
 // polylabel). It mirrors MinimumBoundingCircle: Circle, Center, Radius, the circle with 32 corners.
 // The algorithm refines a grid down to Tolerance: 177 countries at 1/1000 of each one's size took
 // 349 ms, ~2 ms each. Tolerance 0 means that 1/1000; a smaller one is held at 1/1,000,000 of the
-// size so a typed 0.0000001 cannot freeze a frame (the review's "never unbounded" rule).
+// size so a typed 0.0000001 cannot freeze a frame (the review's "never unbounded" rule). The pin is
+// Optional, as Circle's Resolution: precision most patches never set (node review, 2026-12-12).
 //
 // Voronoi - measured: VoronoiDiagramBuilder's cells come back in its own order, not the points'
 // (the cell holding point i was [1,4,0,5,2,3,6]), with each cell's point in UserData. D3: the cells
@@ -44,7 +45,7 @@ public static partial class OperationNodes
     /// <param name="radius">The radius, in the geometry's own units.</param>
     public static Polygon MaximumInscribedCircle(
         Geometry? geometry,
-        [Optional, DefaultParameterValue(0.0)] double tolerance,
+        [Optional, DefaultParameterValue(0.0), Pin(Visibility = VL.Model.PinVisibility.Optional)] double tolerance,
         out Coordinate? center,
         out double radius)
     {
@@ -113,7 +114,7 @@ public static partial class OperationNodes
             builder.ClipEnvelope = clip;
             Geometry diagram;
             try { diagram = builder.GetDiagram(factory); }
-            catch (Exception ex) when (ex is TopologyException or ArgumentException or InvalidOperationException) { return Spread<Geometry>.Empty; }
+            catch (Exception ex) when (ex is TopologyException or ArgumentException or InvalidOperationException or global::NetTopologySuite.Triangulate.QuadEdge.LocateFailureException) { return Spread<Geometry>.Empty; }
             for (var i = 0; i < diagram.NumGeometries; i++)
             {
                 var cell = diagram.GetGeometryN(i);

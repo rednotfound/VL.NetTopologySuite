@@ -106,6 +106,9 @@ public class NodeShapeTests
             var pin = NodeScan.Nodes().Single(n => n.Name == name).Inputs.Single(p => p.Name == "resolution");
             Assert.Equal(VL.Model.PinVisibility.Optional, pin.GetCustomAttribute<PinAttribute>()?.Visibility);
         }
+        // The same for a precision most patches never set (2026-12-12).
+        var tolerance = NodeScan.Nodes().Single(n => n.Name == "MaximumInscribedCircle").Inputs.Single(p => p.Name == "tolerance");
+        Assert.Equal(VL.Model.PinVisibility.Optional, tolerance.GetCustomAttribute<PinAttribute>()?.Visibility);
     }
 
     [Fact]

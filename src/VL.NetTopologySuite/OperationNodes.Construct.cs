@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using NetTopologySuite.Algorithm;
 using NetTopologySuite.Algorithm.Hull;
 using System.Collections.Generic;
@@ -49,10 +50,30 @@ public static partial class OperationNodes
             return (geometry?.Factory ?? Defaults.Factory).CreatePolygon();
         }
 
-        var mbc = new MinimumBoundingCircle(geometry);
-        center = mbc.GetCentre().Copy();
-        radius = mbc.GetRadius();
-        var circle = GeometryNodes.Circle(center, radius, 32, geometry.Factory);
+        // Points all at one place made NTS throw a NullReferenceException, and a NaN or a huge
+        // coordinate an ArgumentException (RobustnessTests, 2026-12-12). One place is a circle of
+        // radius 0 there: an empty polygon and that centre (Circle's rule). A failure is no answer.
+        var first = geometry.Coordinate;
+        if (geometry.Coordinates.All(c => c.Equals2D(first)))
+        {
+            center = first.Copy();
+            radius = 0;
+            return geometry.Factory.CreatePolygon();
+        }
+        Polygon circle;
+        try
+        {
+            var mbc = new MinimumBoundingCircle(geometry);
+            center = mbc.GetCentre().Copy();
+            radius = mbc.GetRadius();
+            circle = GeometryNodes.Circle(center, radius, 32, geometry.Factory);
+        }
+        catch (Exception e) when (e is NullReferenceException or ArgumentException or InvalidOperationException)
+        {
+            center = null;
+            radius = 0;
+            return geometry.Factory.CreatePolygon();
+        }
         circle.SRID = geometry.SRID;
         return circle;
     }
@@ -70,7 +91,17 @@ public static partial class OperationNodes
     {
         if (geometry is null) return Overlays.Nothing();
         var r = double.IsNaN(ratio) ? 0.3 : Math.Clamp(ratio, 0, 1);
-        var hull = new ConcaveHull(geometry) { MaximumEdgeLengthRatio = r, HolesAllowed = allowHoles }.GetHull();
+        // A NaN or a huge coordinate made the triangulation inside throw LocateFailureException
+        // (RobustnessTests, 2026-12-12): no hull is an empty polygon.
+        Geometry hull;
+        try
+        {
+            hull = new ConcaveHull(geometry) { MaximumEdgeLengthRatio = r, HolesAllowed = allowHoles }.GetHull();
+        }
+        catch (Exception e) when (e is global::NetTopologySuite.Triangulate.QuadEdge.LocateFailureException or ArgumentException or InvalidOperationException or NullReferenceException)
+        {
+            hull = geometry.Factory.CreatePolygon();
+        }
         hull.SRID = geometry.SRID;
         return hull;
     }

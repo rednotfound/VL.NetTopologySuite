@@ -282,9 +282,19 @@ public static partial class OperationNodes
             return;
         }
 
-        var points = global::NetTopologySuite.Operation.Distance.DistanceOp.NearestPoints(a, b);
-        onA = points[0].Copy();
-        onB = points[1].Copy();
+        // A NaN coordinate made DistanceOp throw a NullReferenceException (RobustnessTests,
+        // 2026-12-12): no answer is a null coordinate, as for an empty input.
+        try
+        {
+            var points = global::NetTopologySuite.Operation.Distance.DistanceOp.NearestPoints(a, b);
+            onA = points[0].Copy();
+            onB = points[1].Copy();
+        }
+        catch (Exception e) when (e is NullReferenceException or ArgumentException or InvalidOperationException or IndexOutOfRangeException)
+        {
+            onA = null;
+            onB = null;
+        }
     }
 
     // Distance followed by a comparison, but NTS can answer it without computing the full distance
@@ -374,8 +384,11 @@ public static partial class OperationNodes
     /// <remarks>
     /// Meant for a line against a polygon, or two lines. Two polygons never cross; use Overlaps.
     /// </remarks>
+    // RelateNG, as Relate: the classic Crosses threw on a mixed GeometryCollection (found by
+    // RobustnessTests, 2026-12-12; the other predicates already took one).
     public static bool Crosses(Geometry? a, Geometry? b)
-        => a is not null && b is not null && a.Crosses(b);
+        => a is not null && b is not null
+           && global::NetTopologySuite.Operation.RelateNG.RelateNG.Relate(a, b, global::NetTopologySuite.Operation.RelateNG.RelatePredicate.Crosses());
 
     // Same dimension, partial overlap, neither inside the other. Two polygons that share some area
     // but not all of it; two lines that run together for a stretch.
