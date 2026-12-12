@@ -1963,6 +1963,108 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
+          <Pad Id="Fuk2WHaZ8OOWDd2Q4L1E3h" Bounds="640,2070,560,30" ShowValueBox="true" isIOBox="true" Value="NetTopologySuite.Operation - what a GIS does">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">14</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2120,80,19" Id="QLlCBq334ipPFll7UNWc1R">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Polygonize" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="C7B95WCXhOjJg2fcvckZnp" Name="Lines" Kind="InputPin" />
+            <Pin Id="Jky3DF6e6yWIlA1ExSCHbx" Name="Polygons" Kind="OutputPin" />
+          </Node>
+          <Pad Id="U3SbpVinLqWJwb1TaR5Odm" Bounds="830,2122,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Lines into the areas they enclose: streets into blocks.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2155,75,19" Id="KZBoaJbI5cG8N92CdQld8r">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="LineMerge" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="IT0qs8nmxkyUvpJlJakxhE" Name="Pieces" Kind="InputPin" />
+            <Pin Id="Qx8N8FOZweQ6YmuTwyZyib" Name="Lines" Kind="OutputPin" />
+          </Node>
+          <Pad Id="EmuEPH7PXHf2b2rnHA2FVg" Bounds="830,2157,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Line pieces joined end to end into longer lines.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2190,105,19" Id="TuERd75L7PvykhgebPpORm">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Split (Geometry)" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="TKiHJ1sb8ZQh6AknXEdxpt" Name="Geometry" Kind="InputPin" />
+            <Pin Id="JzAXCBczDOhfsMcPCRwOny" Name="Blade" Kind="InputPin" />
+            <Pin Id="HTRwqBvq8MJr76pZTjsa2p" Name="Parts" Kind="OutputPin" />
+          </Node>
+          <Pad Id="AUZhBSgeMZRYwMg76rhfdx" Bounds="830,2192,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; A polygon cut by a line, a line by points or a line.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2225,140,19" Id="C93RNBZZI00FZ8AVIImsIM">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="MaximumInscribedCircle" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="DX9W7Nbddq7gqJe4iKTMjH" Name="Geometry" Kind="InputPin" />
+            <Pin Id="HtZ77XAJMmz4BT4fRSDZUg" Name="Tolerance" Kind="InputPin" />
+            <Pin Id="QdWQBUadErgRfSYCKyQ6SW" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="DgrHluLoF7jvrdh1CrJDrG" Bounds="830,2227,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; The largest circle inside: where a label goes.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2260,60,19" Id="JT7NBCGENd7tYut7zt0zBb">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Voronoi" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="U5Y6rexBQHD95iHId2SA6x" Name="Points" Kind="InputPin" />
+            <Pin Id="U44zhUdvPggqHvFyIBRtJN" Name="Area" Kind="InputPin" />
+            <Pin Id="GZckDrBui3uyxoP8AD0vw0" Name="Cells" Kind="OutputPin" />
+          </Node>
+          <Pad Id="Ugc0mPp36jQ4PbXS2ieejo" Bounds="830,2262,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Each point's cell: the places nearest to it.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
         </Canvas>
         <Patch Id="QOXrUnHDAbnOxiNgCfIC4c" Name="Create" />
         <Patch Id="LshNVEcTy7TgmBOYa4DXLq" Name="Update" />

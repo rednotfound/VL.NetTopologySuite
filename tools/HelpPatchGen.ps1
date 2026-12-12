@@ -225,8 +225,9 @@ function Region($d, [string]$Bounds, [string]$TopAt, [string]$BottomAt, $Region 
 # compares geometry by value. Geometries hands the new objects straight through.) Shape copied
 # from shipped help: ProcessStatefulRegion Cache, pins Force / Dispose Cached Outputs / Has
 # Changed, inner patches Create and Then. Same wiring rules as ForEach.
-# One more control point on a region, beyond its first Top and Bottom: a Cache with several inputs
-# or outputs. -At is canvas coordinates on the region's border. Returns its id.
+# One more control point on a region, beyond its first Top and Bottom: a Cache or a ForEach with several
+# inputs or outputs (on a ForEach each is a splicer, like the first; the ForEach render ignored them until
+# 2026-12-12, and vvvvc dropped their links in silence). -At is canvas coordinates on the region's border. Returns its id.
 function ControlPoint($r, [ValidateSet('Top', 'Bottom')][string]$Alignment, [string]$At) {
     $id = New-Id
     $r.More.Add("            <ControlPoint Id=`"$id`" Bounds=`"$At`" Alignment=`"$Alignment`" />")
@@ -278,6 +279,7 @@ function Render-Element($e) {
         '            </Patch>',
         "            <ControlPoint Id=`"$($e.Top)`" Bounds=`"$($e.TopAt)`" Alignment=`"Top`" />",
         "            <ControlPoint Id=`"$($e.Bottom)`" Bounds=`"$($e.BottomAt)`" Alignment=`"Bottom`" />",
+        $(if ($e.More.Count) { $e.More -join "`r`n" } else { $null }),
         '          </Node>'
     ) -join "`r`n"
 }

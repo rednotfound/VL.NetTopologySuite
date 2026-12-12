@@ -114,7 +114,10 @@ the shape in and uses our `Union` / `Buffer`.
    - `Nearest` on `SpatialIndex`: STRtree has `NearestNeighbour`.
    - A prepared geometry as a process node for many points in one area, on `SpatialIndex`'s
      template.
-3. **What only a GIS does.**
+3. **What only a GIS does.** Built 2026-12-12: `Polygonize`, `LineMerge`, `Split (Geometry)`,
+   `MaximumInscribedCircle`, `Voronoi` (docs/DESIGN-GIS-OPERATIONS.md, measured on NTS first).
+   Help: `HowTo Turn lines into areas`, `HowTo Divide an area among points`, and the world example
+   names every country at its inscribed centre. Not yet: `LargestEmptyCircle`, `LineSequencer`.
    - `Polygonize`, `LineMerge` and `Split` for line networks (OSM streets, `Network`).
    - The largest inscribed circle, for label placement.
    - `Voronoi` clipped to a boundary (Thiessen polygons).

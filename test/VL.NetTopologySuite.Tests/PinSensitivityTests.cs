@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -83,6 +83,13 @@ public class PinSensitivityTests
         ["Buffer.geometry"] = () => Line,
         ["Buffer.distance"] = () => 1.0,
         ["ConcaveHull.geometry"] = () => G("MULTIPOINT ((0 0), (10 0), (10 10), (0 10), (5 5), (5 1), (1 5), (9 5), (5 9), (2 2), (8 8))"),
+        ["Polygonize.lines"] = () => new[] { G("LINESTRING (0 1, 3 1)"), G("LINESTRING (0 2, 3 2)"), G("LINESTRING (1 0, 1 3)"), G("LINESTRING (2 0, 2 3)") },
+        ["LineMerge.pieces"] = () => new[] { G("LINESTRING (0 0, 1 0)"), G("LINESTRING (2 0, 1 0)") },
+        ["Split (Geometry).geometry"] = () => SquareA,
+        ["Split (Geometry).blade"] = () => Crossing,
+        ["MaximumInscribedCircle.geometry"] = () => G("POLYGON ((0 0, 10 0, 10 2, 2 2, 2 8, 10 8, 10 10, 0 10, 0 0))"),
+        ["MaximumInscribedCircle.tolerance"] = () => 0.0,
+        ["Voronoi.points"] = () => G("MULTIPOINT ((1 1), (4 2), (2 5))"),
         ["Query.index"] = () => Index(SquareA, FarSquare),
         ["Query.searchGeometry"] = () => Inside,
         ["Query.predicate"] = () => SpatialPredicate.None,
@@ -294,6 +301,14 @@ public class PinSensitivityTests
         ["ConcaveHull.ratio"] = () => 1.0,
         ["ConcaveHull.allowHoles"] = () => true,
         ["MinimumBoundingCircle.geometry"] = () => SquareB,
+        ["Polygonize.lines"] = () => new[] { G("LINESTRING (0 0, 4 0)"), G("LINESTRING (4 0, 4 3)"), G("LINESTRING (4 3, 0 3)"), G("LINESTRING (0 3, 0 0)") },
+        ["LineMerge.pieces"] = () => new[] { G("LINESTRING (0 0, 1 0)"), G("LINESTRING (2 0, 1 0)"), G("LINESTRING (2 0, 3 1)") },
+        ["Split (Geometry).geometry"] = () => BigSquare,
+        ["Split (Geometry).blade"] = () => G("LINESTRING (1 -1, 1 5)"),
+        ["MaximumInscribedCircle.geometry"] = () => SquareB,
+        ["MaximumInscribedCircle.tolerance"] = () => 3.0,
+        ["Voronoi.points"] = () => G("MULTIPOINT ((1 1), (4 2), (2 6))"),
+        ["Voronoi.area"] = () => SquareB,
         ["RandomPoints.area"] = () => FarSquare,
         ["RandomPoints.count"] = () => 3,
         ["RandomPoints.seed"] = () => 7,
