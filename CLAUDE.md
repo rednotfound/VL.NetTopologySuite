@@ -18,7 +18,7 @@ whole-package review) both on 2026-11-14, `0.0.9-alpha` (no node changed: a Feat
 inside a collection, and the package page) on 2026-11-15, all by the
 maintainer's browser upload, all installed back
 from nuget.org alone with `Test-Install -FromNuGetOrg`. **`0.0.10-alpha` (the editor's basemap) is on nuget.org since 2026-11-18; the working version is now `0.0.11-alpha`**,
-always one ahead of the published one. **Every version is a prerelease** (`-alpha` suffix, installed with
+always one ahead of the published one. **From `0.0.11-alpha` on the package targets vvvv gamma 8.0 (net10.0, VL 2026.8.0; branch `feature/vvvv8`, 2026-12-12)**, as VL.Mapsui since 2026-12-09; the family no longer releases for 7.x. The node review against the `vvvv-node-design` skill is [docs/REVIEW-NODES.md](docs/REVIEW-NODES.md). **Every version is a prerelease** (`-alpha` suffix, installed with
 `-pre`), managed in step with VL.Mapsui and the family — the maintainer's rule, 2026-09-25. The
 process and its rules are in [docs/RELEASE.md](docs/RELEASE.md): the maintainer performs the
 irreversible step, and nuget.org's 2026 policy (API keys 30 days at most, Trusted Publishing for CI,
@@ -220,11 +220,13 @@ captured (`PrintWindow`) before it is handed over.
 
 | | proves | state |
 |---|---|---|
-| `dotnet test` | the arithmetic is right | ✅ 469 tests, ~400 ms, no network (2026-11-15) |
+| `dotnet test` | the arithmetic is right, and every input pin is wired | ✅ 677 tests, ~300 ms, no network (2026-12-12, net10.0): `PinCoverageTests` + `PinSensitivityTests` (182 input pins), `NodeShapeTests` |
+| `tools\Test-Patches.ps1` | every help patch compiles in vvvv 8's own compiler and runs one frame in its runtime (VL.TestFramework) | ✅ 47 + 3 negatives, 2026-12-12 |
+| `tools\Test-HelpPictures.ps1` | every help patch shows in vvvv what it showed before (values, drawn IOBoxes) | ✅ 24 pictures, 2026-12-12, vvvv 8.0, fail above 0.002 % (a wrong readout moves ~0.01 %; negative-tested on Buffer's Distance) |
 | `tools\Test-VLPatch.ps1` | the `.vl` documents are well formed, annotation boxes typed, labels not colliding | ✅ 25 documents (23 help patches, the package, the HDE companion), 84 of 84 nodes flagged for F1; layout warnings (upward links, a drawn result far from its node) measured from the maintainer's hand edits |
 | `tools\Test-VLPackage.ps1` | the package can structurally contribute nodes | ✅ passes |
-| `tools\Compile-HelpPatches.ps1` (`vvvvc`) | every node in a patch **resolved**, read from the generated C# | ✅ all 17 help patches, 2026-11-08; `HowTo Draw a geometry` 2026-11-11 |
-| `tools\Test-Install.ps1` | the **packed** package installs from `dist\feed` with its dependencies, and every help patch inside the install compiles with that install as the only repository | ✅ 2026-09-25, first pass |
+| `tools\Compile-HelpPatches.ps1` (`vvvvc`) | every node in a patch **resolved**, read from the generated C# | ✅ all 23 help patches with vvvv 8.0's `vvvvc`, 2026-12-12 |
+| `tools\Test-Install.ps1` | the **packed** package installs from `dist\feed` with its dependencies, and every help patch inside the install compiles with that install as the only repository | ✅ 23 of 23, vvvv 8.0, 2026-12-12 |
 | the vvvv **NodeBrowser** | **which category a node is in** | ✅ 2026-10-17: typing `NetTopologySuite` lists the category folder `NetTopologySuite` and the package; its nodes sit under `NetTopologySuite.Geometry` … `.Network` (was `NTS` until that day) |
 | the vvvv **GUI, running** | the patch computes the right value | ✅ 2026-08-14, vvvv 7.4; all 15 help patches 2026-09-24, reviewed by the maintainer 2026-09-25; the six tier-1 patches 2026-11-07 |
 | **F1 on a node** | the node carries a High help flag in a patch vvvv has indexed | ✅ 2026-09-24, all 39 nodes then; the 17 since (`GetAttribute`, tier 1, `Outlines`) are flagged and audited by `Test-VLPatch`, F1 not yet pressed on them |
