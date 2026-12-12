@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns:p="property" xmlns:r="reflection" Id="AkglaNocBT7AEA7TS1CxAY" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="EJXNsAoezvrznGl0VdQR2W" Location="VL.CoreLib" Version="2026.8.0" />
+  <Patch Id="VoMh2majKQIs4FThBnADPy">
+    <Canvas Id="N8zJieuydM0rzf4RCvj2bh" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
+    <!--
+
+    ************************ Application ************************
+
+-->
+    <Node Name="Application" Bounds="100,100" Id="NTEJgvBFcooLqpVZ7cNbd7">
+      <p:NodeReference>
+        <Choice Kind="ContainerDefinition" Name="Process" />
+        <CategoryReference Kind="Category" Name="Primitive" />
+      </p:NodeReference>
+      <Patch Id="L4nMY5Kpu4JeYLD7Aown0Z">
+        <Canvas Id="N5TxDST1i2jLeECU6wLZSh" CanvasType="Group">
+          <Node Bounds="100,150,45,19" Id="IbadenftpcfLq0269PVjSH">
+            <p:NodeReference LastCategoryFullName="Control" LastDependency="VL.CoreLib.Experimental.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Throw (Message)" />
+            </p:NodeReference>
+            <Pin Id="MPcPShyZIxgBDPOOp2EaWM" Name="Message" Kind="InputPin" DefaultValue="VL.NetTopologySuite negative test: thrown on purpose" />
+          </Node>
+        </Canvas>
+        <Patch Id="A068z6jW9IjMtpG04mmBh3" Name="Create" />
+        <Patch Id="P9lvbOerDcP2sy9ifska7u" Name="Update" />
+        <ProcessDefinition Id="VgXgY3o6UVsCIU5uUr44Oi">
+          <Fragment Id="RDbyFncaF1I8ULT5rEHEr7" Patch="A068z6jW9IjMtpG04mmBh3" Enabled="true" />
+          <Fragment Id="THXza75qPcjJNBo2wBI4f4" Patch="P9lvbOerDcP2sy9ifska7u" Enabled="true" />
+        </ProcessDefinition>
+      </Patch>
+    </Node>
+  </Patch>
+</Document>
