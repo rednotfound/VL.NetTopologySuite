@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Xunit;
@@ -39,5 +39,5 @@ public class PinCoverageTests
         Assert.Equal(PinCountAt20261212, Pins().ToList().Count);
     }
 
-    const int PinCountAt20261212 = 196;   // 182, then the bridge's 9, then Nearest's 4 and Query's Predicate
+    const int PinCountAt20261212 = 204;   // 182, then the bridge's 9, then Nearest's 4 and Query's Predicate, then step 3's 8
 }

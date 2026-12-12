@@ -14,6 +14,8 @@ namespace VL.NetTopologySuite.Tests;
 /// </summary>
 public class WorldHelpDataTests
 {
+    internal static string AssetsFolder() => Assets();
+
     static string Assets()
     {
         var dir = AppContext.BaseDirectory;
