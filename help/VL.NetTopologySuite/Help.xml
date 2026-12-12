@@ -26,6 +26,7 @@
 	<Topic title="Formats">
 		<VLDocument link="HowTo Read and write WKT.vl" tags="wkt,fromwkt,towkt,wellknowntext,read,write,parse,text,srid,io,roundtrip" />
 		<VLDocument link="HowTo Read and write WKB.vl" tags="wkb,ewkb,fromwkb,towkb,wellknownbinary,hex,bytes,binary,postgis,database,blob,bytea,srid,io,roundtrip" />
+		<VLDocument link="HowTo Turn a path into a geometry.vl" tags="skia,skpath,path,fromskpath,toskpath,text,gettextpath,svg,font,letters,outline,vector2,rings,opencv,contours,polytools,fromvector2,holes,winding,evenodd,draw,renderer" />
 	</Topic>
 	<Topic title="Combining and testing">
 		<VLDocument link="HowTo Buffer a geometry.vl" tags="buffer,grow,shrink,offset,intersection,operation,units,segments" />

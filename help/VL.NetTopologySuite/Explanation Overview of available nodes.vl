@@ -1858,6 +1858,92 @@
             </p:ValueBoxSettings>
           </Pad>
         
+          <Pad Id="Ejs5Cs1EVV0fZHZeOcCLin" Bounds="60,2070,560,30" ShowValueBox="true" isIOBox="true" Value="NetTopologySuite.Geometry - VL's own shapes">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">14</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2120,90,19" Id="QQYs3Jc706ReVvcd0WEU63">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="FromSKPath" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="SkuCvFiM5zQrwVGsPWhRzO" Name="Path" Kind="InputPin" />
+            <Pin Id="D0PbrbEmvVzTusaPen3srM" Name="Tolerance" Kind="InputPin" />
+            <Pin Id="PjW3RkN1BMYz6QhW2kujvO" Name="Factory" Kind="InputPin" />
+            <Pin Id="IQpRGDBOFYuhOGRJyamNpc" Name="Geometry" Kind="OutputPin" />
+          </Node>
+          <Pad Id="J5xkov8WKn7TI4L02B6WX4" Bounds="250,2122,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; A Skia path in as areas with holes: text, SVG.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2155,120,19" Id="N9BcOMcsevaPexGDARUm8w">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="FromSKPath (Lines)" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="Dzd59VpgYXIvo3GqvQ0Yjk" Name="Path" Kind="InputPin" />
+            <Pin Id="ONl8dq5tHeAkTMcl5t6ErT" Name="Tolerance" Kind="InputPin" />
+            <Pin Id="Ea1IG0rH6woUHncfF4IpRw" Name="Factory" Kind="InputPin" />
+            <Pin Id="JLUziV9hhvIx8FRs1zPpRp" Name="Geometry" Kind="OutputPin" />
+          </Node>
+          <Pad Id="HiYXZi37E66oM46So3PL5B" Bounds="250,2157,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Every contour of a path as a line.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2190,80,19" Id="LRkA4qJkqu6Vut3qymTXUF">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="ToSKPath" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="JUDpmIVwvWBZre7T43A4pC" Name="Geometry" Kind="InputPin" />
+            <Pin Id="He6YvzGweoNbAfU0Ju8rWy" Name="Path" Kind="OutputPin" />
+          </Node>
+          <Pad Id="NG2pMD8T5ijwPasg84tRfW" Bounds="250,2192,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; A geometry out as a path, for DrawPath.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2225,130,19" Id="BMQUGow78UlsPHZMF4H2xq">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Polygon (FromVector2)" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="RFVzUWtjTcbYx2x3jt6k8Y" Name="Rings" Kind="InputPin" />
+            <Pin Id="VFt7iJI6Y33GQXkatYmif2" Name="Factory" Kind="InputPin" />
+            <Pin Id="FcHqA4nID63yLAuqPTd7a5" Name="Geometry" Kind="OutputPin" />
+          </Node>
+          <Pad Id="L0plJiaGZIK4R3myvnxW1W" Bounds="250,2227,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Rings of Vector2 in; nested rings are holes.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
         </Canvas>
         <Patch Id="QOXrUnHDAbnOxiNgCfIC4c" Name="Create" />
         <Patch Id="LshNVEcTy7TgmBOYa4DXLq" Name="Update" />

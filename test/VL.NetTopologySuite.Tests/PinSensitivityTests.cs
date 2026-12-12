@@ -50,6 +50,11 @@ public class PinSensitivityTests
 
     static readonly GeometryFactory Srid4326 = GeometryNodes.GeometryFactory(4326);
 
+    static SkiaSharp.SKPath CirclePath(float r) { var p = new SkiaSharp.SKPath(); p.AddCircle(0, 0, r); return p; }
+    static SkiaSharp.SKPath SquarePath(float s) { var p = new SkiaSharp.SKPath(); p.AddRect(new SkiaSharp.SKRect(0, 0, s, s)); return p; }
+    static VL.Lib.Collections.Spread<VL.Lib.Collections.Spread<Vector2>> Rings(float x, float y, float s) =>
+        VL.Lib.Collections.Spread.Create(VL.Lib.Collections.Spread.Create(new Vector2(x, y), new Vector2(x + s, y), new Vector2(x + s, y + s), new Vector2(x, y + s)));
+
     static Network Streets(params string[] wkts)
     {
         var node = new NetworkNode();
@@ -124,6 +129,10 @@ public class PinSensitivityTests
         ["NearestPoints.b"] = () => FarSquare,
         ["Distance.b"] = () => FarSquare,
         ["IsWithinDistance.b"] = () => FarSquare,
+        // The bridge: a circle, so Tolerance shows; rings for Polygon (FromVector2).
+        ["FromSKPath.path"] = () => CirclePath(10),
+        ["FromSKPath (Lines).path"] = () => CirclePath(10),
+        ["Polygon (FromVector2).rings"] = () => Rings(0, 0, 4),
     };
 
     // The value each pin is changed to.
@@ -164,6 +173,15 @@ public class PinSensitivityTests
         ["GeometryCollection.factory"] = () => Srid4326,
         ["GeometryEditor.wkt"] = () => "POINT (3 4)",
         ["GeometryEditor.srid"] = () => 4326,
+        ["FromSKPath.path"] = () => SquarePath(5),
+        ["FromSKPath.tolerance"] = () => 2.0,
+        ["FromSKPath.factory"] = () => Srid4326,
+        ["FromSKPath (Lines).path"] = () => SquarePath(5),
+        ["FromSKPath (Lines).tolerance"] = () => 2.0,
+        ["FromSKPath (Lines).factory"] = () => Srid4326,
+        ["ToSKPath.geometry"] = () => SquareB,
+        ["Polygon (FromVector2).rings"] = () => Rings(1, 1, 6),
+        ["Polygon (FromVector2).factory"] = () => Srid4326,
 
         // NetTopologySuite.Geometry: shapes
         ["Rectangle.position"] = () => C(9, 9),
@@ -382,6 +400,7 @@ public class PinSensitivityTests
         NtsCoordinate c => string.Create(CultureInfo.InvariantCulture, $"({c.X:R} {c.Y:R} {c.Z:R})"),
         string s => s,
         byte[] bytes => Convert.ToHexString(bytes),
+        SkiaSharp.SKPath path => path.ToSvgPathData(),
         IFeature f => $"{Print(f.Geometry)} {string.Join(",", f.Attributes.GetNames().Select(n => $"{n}={f.Attributes[n]}"))}",
         STRtree<Geometry> tree => $"tree:{tree.Count}:{Print(tree.Query(new Envelope(-1e9, 1e9, -1e9, 1e9)))}",
         Network => "network",
