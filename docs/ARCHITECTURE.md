@@ -1009,6 +1009,24 @@ them in three tiers by user expectation; **tier 1 landed on 2026-11-07** (55 nod
 `Geometry` members, 55%). What stays raw after that is the machinery (`Noding`,
 `GeometriesGraph`, `Planargraph`, `Mathematics`) and the configuration objects behind pins.
 
+**Re-drawn 2026-12-12, with a second question: is raw NTS actually awkward in VL?** A pure member
+of `Geometry` that returns a value is fine raw. Its only cost is showing the library's own nodes.
+These stay raw, and one help patch teaches the way in:
+- `Dimension`, `IsCCW`, `IsClosed`, `IsRing`
+- `EqualsTopologically`, `Normalized`
+- `Relate(g, pattern)`, `MinimumClearance`
+
+Raw is awkward in four cases, and these earn a node:
+- **A builder class:** `new`, then `SetSites` / `Add`, then `Get…`. Voronoi, Delaunay, Polygonizer,
+  LineMerger and OffsetCurve all work this way.
+- **An in-place write:** `Normalize()` returns `void`.
+- **No one-call in NTS:** orient, force 2D/3D, remove repeated points on a geometry.
+- **State:** prepared geometry.
+
+A node that another VL package already has is still wrapped when the user would otherwise leave
+`Geometry` to finish a map workflow. The four rules and the community survey behind them are in
+[ROADMAP.md](ROADMAP.md#position-and-direction--measured-2026-12-12).
+
 ---
 
 ## The package boundary
