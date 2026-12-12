@@ -4,7 +4,7 @@ Step 3 of ROADMAP's "Next, in order" (2026-12-12). The community survey
 (docs/ROADMAP.md, "Position and direction") found no VL package that turns lines into areas, joins
 line pieces, cuts a shape with a line, finds a label point or draws Thiessen polygons. This document
 measures NTS 2.6 first, compares the reference libraries, and proposes nodes against the
-`vvvv-node-design` skill. Status: **decided 2026-12-12**: D1 `Split (Geometry)` (the maintainer's choice, against the recommendation `Cut`: the name the GIS world uses), D2 Polygonize nodes its input, D3 Voronoi cells in the order of the points, D4 two HowTos and country labels in the world example.
+`vvvv-node-design` skill. Status: **decided 2026-12-12**: D1 `Split (Geometry)` (the maintainer's choice, against the recommendation `Cut`: the name the GIS world uses), D2 Polygonize nodes its input, D3 Voronoi cells in the order of the points, D4 two HowTos and country labels in the world example. **Built the same day**, section 6.
 
 ## 1. What was measured first
 
@@ -49,7 +49,7 @@ a Cache region, said in the tooltip, as `FromWKT` does (direction B, docs/DESIGN
 
 ```
 Polygonize (Lines)                       -> Polygons (Spread<Geometry>), Leftovers (Geometry)
-LineMerge  (Lines)                       -> Lines (Spread<Geometry>)
+LineMerge  (Pieces)                      -> Lines (Spread<Geometry>)
 Split (Geometry) (Geometry, Blade)       -> Parts (Spread<Geometry>)
 MaximumInscribedCircle (Geometry, Tolerance) -> Circle, Center, Radius
 Voronoi    (Points, Area)                -> Cells (Spread<Geometry>), in the order of the points
@@ -88,3 +88,29 @@ Not now: `LargestEmptyCircle` (easy to add later, one call), `LineSequencer`, Vo
   Polygonize of crossing lines, Cut of a line at a point exact to the coordinate.
 - Pin coverage and sensitivity for the new pins; node shape counts.
 - Help per D4, F1 flags, pictures, seen in vvvv.
+
+## 6. Built (2026-12-12)
+
+- `OperationNodes.Lines.cs` (Polygonize, LineMerge, Split (Geometry)) and `OperationNodes.Areas.cs`
+  (MaximumInscribedCircle, Voronoi). 98 nodes scanned, 204 input pins, 780 tests.
+- `GisOperationTests`: the measurements of section 1 as facts, plus empty, null, SRID and a 1e-300
+  tolerance. Negative-tested: without the noding in Polygonize or the reorder in Voronoi, 8 of its
+  23 tests go red.
+- Two changes from the proposal, both found while building:
+  - LineMerge's input is `Pieces`. `Lines` in and `Lines` out is what the editor wires wrongly, and
+    `NodeShapeTests` missed it because it read only the `out` parameters. It now reads the returned
+    pin too, and went red on exactly this node first.
+  - Split (Geometry) gives a line's pieces in the line's own order and direction. The union that
+    nodes them gives neither.
+- Help:
+  - `HowTo Turn lines into areas`: a street grid into nine blocks with its dead ends, five pieces
+    into three lines, a field with a pond cut by a river.
+  - `HowTo Divide an area among points`: twelve random stations in a town, and a lake whose bulge
+    is the one roomiest spot. A plain C had a whole strip of equal circles, and NTS picked a corner.
+  - The world example names every country at its inscribed centre. The text is half the radius
+    tall and hidden under 1.5 degrees. 177 circles take about 350 ms once, in their own Cache.
+  - All three were seen in vvvv 8.0, and their pictures were recorded.
+- `HelpPatchGen`'s ForEach did not write extra control points. vvvvc then dropped their links
+  without an error: the labels read `[text]`. The ForEach now writes them as splicers. A value the
+  whole loop shares is linked straight in, without a control point (`SkiaPaint is no
+  Sequence<SkiaPaint>` otherwise).
