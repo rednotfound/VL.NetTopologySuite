@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <LangVersion>12.0</LangVersion>
+    <LangVersion>14.0</LangVersion>
     <IsPackable>false</IsPackable>
     <AssemblyName>VL.NetTopologySuite.Tests</AssemblyName>
     <RootNamespace>VL.NetTopologySuite.Tests</RootNamespace>
@@ -21,7 +21,10 @@
       excludes VL.Core because vvvv supplies its own copy; a test host supplies nothing, and
       without it every test fails on a missing assembly before reaching an assertion.
     -->
-    <PackageReference Include="VL.Core" Version="2025.7.4" />
+    <PackageReference Include="VL.Core" Version="2026.8.0" />
+    <!-- The viewer nodes name VL.Core.Skia types (ILayer) in their signatures, so reading their pins
+         (NodeScan, 2026-12-12) needs the assembly at run time; the src project excludes it. -->
+    <PackageReference Include="VL.Core.Skia" Version="2026.8.0" />
     <ProjectReference Include="..\..\src\VL.NetTopologySuite\VL.NetTopologySuite.csproj" />
   </ItemGroup>
 

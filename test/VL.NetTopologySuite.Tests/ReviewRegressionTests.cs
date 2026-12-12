@@ -11,7 +11,7 @@ namespace VL.NetTopologySuite.Tests;
 /// </summary>
 public class ReviewRegressionTests
 {
-    private static Geometry W(string wkt) => IONodes.FromWKT(wkt, null, out _);
+    private static Geometry W(string wkt) => IONodes.FromWKT(wkt, null, out _, out _);
 
     private const string Bowtie = "POLYGON ((0 0, 2 2, 2 0, 0 2, 0 0))";   // crosses itself at (1 1)
     private const string Square = "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))";
@@ -107,7 +107,7 @@ public class ReviewRegressionTests
             f.CreateLineString(new[] { new Coordinate(1, 0), new Coordinate(1, 1) }),
         };
         var network = new NetworkNode().Update(streets, out _, out _, out _);
-        var path = NetworkNodes.ShortestPath(network, f.CreatePoint(new Coordinate(0, 0)), f.CreatePoint(new Coordinate(1, 1)),
+        var path = NetworkNodes.ShortestPath(network, new Coordinate(0, 0), new Coordinate(1, 1),
             out _, out var found, out _, out _);
         Assert.True(found);
         Assert.Equal(4326, path.SRID);

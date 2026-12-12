@@ -9,7 +9,7 @@ namespace VL.NetTopologySuite.Tests;
 public class Tier2ShapeTests
 {
     private static global::NetTopologySuite.Geometries.Geometry W(string wkt)
-        => IONodes.FromWKT(wkt, null, out _);
+        => IONodes.FromWKT(wkt, null, out _, out _);
 
     // ── Densify ──────────────────────────────────────────────────────────────
 
@@ -210,7 +210,7 @@ public class Tier2ShapeTests
 public class VerticesTests
 {
     private static global::NetTopologySuite.Geometries.Geometry W(string wkt)
-        => IONodes.FromWKT(wkt, null, out _);
+        => IONodes.FromWKT(wkt, null, out _, out _);
 
     [Fact]
     public void A_polygon_gives_each_corner_once_holes_included()

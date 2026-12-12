@@ -37,9 +37,15 @@ public static class NetworkNodes
     // because a refusal that cannot be measured would break the rule above. The default is infinity:
     // unbounded snapping, the behaviour every existing chapter was built against. Edges still connect
     // only by exact shared endpoints; this is not tolerance snapping.
+    //
+    // From and To are Coordinates since 2026-12-12 (docs/REVIEW-NODES.md B2): a position is one
+    // Coordinate across the family, as Rotate's and Scale's Center. Point until then. A Coordinate
+    // with NaN in X or Y is no position, like a missing one.
+
+    static bool IsPosition(Coordinate? c) => c is not null && !double.IsNaN(c.X) && !double.IsNaN(c.Y);
 
     /// <summary>
-    /// Finds the shortest route through the network between two points.
+    /// Finds the shortest route through the network between two coordinates.
     /// </summary>
     /// <remarks>
     /// From and To snap to the nearest network node; the snap distances show how far.
@@ -56,8 +62,8 @@ public static class NetworkNodes
     /// <returns>The route as one line. Empty when not found.</returns>
     public static LineString ShortestPath(
         Network? network,
-        Point? from,
-        Point? to,
+        Coordinate? from,
+        Coordinate? to,
         out double length,
         out bool found,
         out double fromSnapDistance,
@@ -74,11 +80,11 @@ public static class NetworkNodes
         var empty = factory.CreateLineString();
         if (like is not null) empty.SRID = like.SRID;
 
-        if (network is null || network.Nodes.Count == 0 || from is null || from.IsEmpty || to is null || to.IsEmpty)
+        if (network is null || network.Nodes.Count == 0 || !IsPosition(from) || !IsPosition(to))
             return empty;
 
-        var start = network.Nearest(from.Coordinate, out fromSnapDistance);
-        var goal = network.Nearest(to.Coordinate, out toSnapDistance);
+        var start = network.Nearest(from!, out fromSnapDistance);
+        var goal = network.Nearest(to!, out toSnapDistance);
 
         // The refusal is measurable: found stays false, the distances above stay reported.
         if (fromSnapDistance > maxSnapDistance || toSnapDistance > maxSnapDistance)

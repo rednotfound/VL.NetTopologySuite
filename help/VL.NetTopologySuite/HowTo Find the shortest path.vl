@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="NPseAqEYtXhVHtOx3VEdvV" LanguageVersion="2025.7.4" Version="0.128">
-  <NugetDependency Id="CH49X48n3Yn0m8PhQ4bZee" Location="VL.CoreLib" Version="2025.7.4" />
-  <NugetDependency Id="KjMxFhskla3SRnAU0KoghJ" Location="VL.Skia" Version="2025.7.4" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="NPseAqEYtXhVHtOx3VEdvV" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="CH49X48n3Yn0m8PhQ4bZee" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="KjMxFhskla3SRnAU0KoghJ" Location="VL.Skia" Version="2026.8.0" />
   <Patch Id="SJKQadoP77BV7BMxpX4ODC">
     <Canvas Id="RQxbxq6gsL3ovkYTPkrlz5" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -84,7 +84,7 @@
               </Node>
             </Patch>
           </Node>
-          <Pad Id="RmGKxpSefaOUokc1VHG2w0" Bounds="579,402,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; FromWKT parses the text every frame, making new geometries every frame. The Cache runs it only when the text changes, so Network sees the same objects and builds once.">
+          <Pad Id="RmGKxpSefaOUokc1VHG2w0" Bounds="579,402,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; FromWKT parses the text every frame. The Cache runs it only when the text changes. Network builds once either way: it rebuilds only when the streets change.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -790,8 +790,8 @@
         <Link Id="HdBnYXlhkBJWrT1BkVQ26S" Ids="Gn9MgFVHFLPZzZglGlb16l,BelhOKLdqfP1cigRC8IDWg" />
         <Link Id="FC8kSbgO4rhpk3mzmDBAQu" Ids="PtzVdAq4d57Rto8PriRbU5,LaUIRm8dVEqdBDS0T5KJvB" />
         <Link Id="S0h2tH9m8hwLeHh6uxGUiX" Ids="NjneOwen2VYPqarno1OITT,KTuSZ522Ifm4oTc6XJUybQ" />
-        <Link Id="F6buSl5B8CekpH2yRdvHW3" Ids="JMf31qXoJR5gWB4h63C6Yd,E3dWwlIbMo66W66ZrgWzOa" />
-        <Link Id="VlKqh0UWg8HeWtswEIKtkl" Ids="OGfTDd0Q7Fh150YgQcia9a,B2UzVpLy8CZvCITB8ieeZL" />
+        <Link Id="F6buSl5B8CekpH2yRdvHW3" Ids="JQ1xUiPqsl1Fa8wmgu0ijR,E3dWwlIbMo66W66ZrgWzOa" />
+        <Link Id="VlKqh0UWg8HeWtswEIKtkl" Ids="PtzVdAq4d57Rto8PriRbU5,B2UzVpLy8CZvCITB8ieeZL" />
         <Link Id="Iob0FBpQJQlOodnVkU1Hfw" Ids="VcpXnQakSYEFTTrSbrgafH,TbkIyE14xfXGQW7cbrW4sZ" />
         <Link Id="SuXLX6tvWXtvodNhqaQ0Fd" Ids="TBuCm9fU1s5O30ImVHj9vJ,Ca3Pt0fndbM7WgI0IHLOtx" />
         <Link Id="PGzCiNDtwXx9f2JJWCv7qN" Ids="JMf31qXoJR5gWB4h63C6Yd,VXiwqi3EzzldAUk3J87a7S" />

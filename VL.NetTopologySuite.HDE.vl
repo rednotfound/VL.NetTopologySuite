@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="RIgXJnVIhnPyVOciQtpbNZ" LanguageVersion="2025.7.4" Version="0.128">
-  <NugetDependency Id="Gw7hgS5IZ9KHUciJgwOy3C" Location="VL.CoreLib" Version="2025.7.4" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="RIgXJnVIhnPyVOciQtpbNZ" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="Gw7hgS5IZ9KHUciJgwOy3C" Location="VL.CoreLib" Version="2026.8.0" />
   <Patch Id="N5LTHS9zPDaDI12M6aOUGl">
     <Canvas Id="FQpHS2JKOAJZ5MnfsuKK1w" DefaultCategory="NetTopologySuite.HDE" CanvasType="FullCategory">
       <!--
@@ -1740,8 +1740,8 @@
         </Patch>
       </Node>
   </Patch>
-  <NugetDependency Id="PsJbJLnkEapWBjO4aZupNO" Location="VL.Skia" Version="2025.7.4" />
-  <NugetDependency Id="FHWgBgab88TpJTmb38xXbY" Location="VL.HDE" Version="2025.7.4" />
+  <NugetDependency Id="PsJbJLnkEapWBjO4aZupNO" Location="VL.Skia" Version="2026.8.0" />
+  <NugetDependency Id="FHWgBgab88TpJTmb38xXbY" Location="VL.HDE" Version="2026.8.0" />
   <NugetDependency Id="LaGi0WAq3ozORfJURV9gDq" Location="NetTopologySuite" Version="2.6.0" />
   <NugetDependency Id="Ny4kU9xj3SKw2HL2osBBIU" Location="NetTopologySuite.Features" Version="2.1.0" />
   <NugetDependency Id="L1l1Gln53cL7GtmOU2KWoM" Location="VL.NetTopologySuite" Version="0.0.0" />

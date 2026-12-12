@@ -43,7 +43,7 @@ public static partial class OperationNodes
     {
         if (geometry is null || geometry.IsEmpty)
         {
-            // No centre is null, as Nearest Points gives it (review 2026-11-14; was NaN, NaN).
+            // No centre is null, as NearestPoints gives it (review 2026-11-14; was NaN, NaN).
             center = null;
             radius = 0;
             return (geometry?.Factory ?? Defaults.Factory).CreatePolygon();

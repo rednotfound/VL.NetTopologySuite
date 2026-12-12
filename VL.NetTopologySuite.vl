@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="NLEC6QpD0VBPxnYz2mdPUW" LanguageVersion="2024.6.7-0009-ga0a8422da0" Version="0.128">
-  <NugetDependency Id="Ho5icQ0RUm4ZmxnVWsrpDP" Location="VL.CoreLib" Version="2025.7.2" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="NLEC6QpD0VBPxnYz2mdPUW" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="Ho5icQ0RUm4ZmxnVWsrpDP" Location="VL.CoreLib" Version="2026.8.0" />
   <NugetDependency Id="DTy7iE5eFsRzoeh2zgEo7e" Location="NetTopologySuite" Version="2.6.0" />
   <NugetDependency Id="UXPtslUbwd2WFuU1UkiXOs" Location="NetTopologySuite.Features" Version="2.1.0" />
   <Patch Id="IPZaBDODCgGXecbuoymjVe">
@@ -26,5 +26,5 @@
       </Patch>
     </Node>
   </Patch>
-  <PlatformDependency Id="NUwnLLN2FrNidZGx1fcXXo" Location="./lib/net8.0/VL.NetTopologySuite.dll" IsForward="true" />
+  <PlatformDependency Id="NUwnLLN2FrNidZGx1fcXXo" Location="./lib/net10.0/VL.NetTopologySuite.dll" IsForward="true" />
 </Document>

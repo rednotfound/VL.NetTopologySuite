@@ -19,13 +19,13 @@
 
     The real payload is one line per forwarded DLL:
 
-        <PlatformDependency Id="..." Location="./lib/net8.0/X.dll" IsForward="true" />
+        <PlatformDependency Id="..." Location="./lib/net10.0/X.dll" IsForward="true" />
 
     IsForward="true" is what exposes every public static method in that assembly as a
     node to documents that reference this package.
 
 .PARAMETER ForwardDll
-    Paths to forward, relative to the .vl file, e.g. './lib/net8.0/VL.GIS.Core.dll'.
+    Paths to forward, relative to the .vl file, e.g. './lib/net10.0/VL.GIS.Core.dll'.
     Emitted as <PlatformDependency ... IsForward="true" />.
 
 .PARAMETER ProjectReference
@@ -43,7 +43,7 @@
 .EXAMPLE
     .\tools\New-VLDocument.ps1 -OutFile .\VL.GIS.vl -DefaultCategory GIS `
         -NugetDependency ([ordered]@{ 'VL.CoreLib' = '2025.7.0' }) `
-        -ForwardDll './lib/net8.0/VL.GIS.Core.dll'
+        -ForwardDll './lib/net10.0/VL.GIS.Core.dll'
 #>
 param(
     [Parameter(Mandatory)][string]$OutFile,

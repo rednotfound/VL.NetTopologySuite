@@ -45,8 +45,8 @@ namespace VL.NetTopologySuite;
 /// Builds a spatial index over geometries, once, and holds it for Query.
 /// </summary>
 /// <remarks>
-/// It rebuilds when a different set of geometries arrives.
-/// If Indexes Built climbs every frame, the geometries are made every frame: build them once, for example in a Cache region.
+/// It rebuilds only when the geometries change: new objects with the same coordinates keep the index.
+/// Indexes Built counts the builds; a Cache region upstream also saves making the geometries every frame.
 /// </remarks>
 [ProcessNode(Name = "SpatialIndex", Category = "NetTopologySuite.Index")]
 public class SpatialIndexNode
@@ -63,7 +63,7 @@ public class SpatialIndexNode
     /// Builds the index when the geometries change.
     /// </summary>
     /// <returns>The index, for Query.</returns>
-    /// <param name="geometries">The geometries to index. Rebuilt when the set of references changes.</param>
+    /// <param name="geometries">The geometries to index. Rebuilt when any of them changes.</param>
     /// <param name="count">How many geometries are in the index (nulls and empties excluded).</param>
     /// <param name="indexesBuilt">How many times this node has built an index. Should stay at 1.</param>
     public STRtree<Geometry>? Update(
@@ -83,7 +83,7 @@ public class SpatialIndexNode
 
         var incoming = InputSets.ToArray(geometries);
 
-        if (!_hasInput || !InputSets.SameReferences(incoming, _indexed))
+        if (!_hasInput || !InputSets.SameGeometries(incoming, _indexed))
         {
             _tree = Build(incoming, out var indexed);
             _indexed = incoming;

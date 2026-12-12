@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="Ff4XMVvrVB0seSU71RT81z" LanguageVersion="2025.7.4" Version="0.128">
-  <NugetDependency Id="R0E5z9y8IWuAAEkHtdsxuC" Location="VL.CoreLib" Version="2025.7.4" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="Ff4XMVvrVB0seSU71RT81z" LanguageVersion="2026.8.0" Version="0.128">
+  <NugetDependency Id="R0E5z9y8IWuAAEkHtdsxuC" Location="VL.CoreLib" Version="2026.8.0" />
   <Patch Id="Uw2zsTXqfV5itEhEJBHy4q">
     <Canvas Id="PsBBFIqoYMwWAVimUbtuf0" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -15,7 +15,7 @@
       </p:NodeReference>
       <Patch Id="RSja6GeY1Jqttlpsx3KhNX">
         <Canvas Id="A120dye9diErfPhXRi5HvI" CanvasType="Group">
-          <Pad Id="FxuUMWtbVzQbdfW0Uyix2c" Bounds="60,40,510,41" ShowValueBox="true" isIOBox="true" Value="Use Distance and Nearest Points!">
+          <Pad Id="FxuUMWtbVzQbdfW0Uyix2c" Bounds="60,40,510,41" ShowValueBox="true" isIOBox="true" Value="Use Distance and NearestPoints!">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -97,7 +97,7 @@
           <Node Bounds="230,330,100,19" Id="JWn9lSc9gwlK3vsHR0mUPI">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Nearest Points" />
+              <Choice Kind="OperationCallFlag" Name="NearestPoints" />
             </p:NodeReference>
             <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
             <Pin Id="TAw6l5F2JyBKPSjoG6sCdL" Name="A" Kind="InputPin" />
@@ -105,7 +105,7 @@
             <Pin Id="Ka1gQ9wzn5Iywt6Te75rjA" Name="On A" Kind="OutputPin" />
             <Pin Id="I8DCBWRk0mrR2U2FqlkkY7" Name="On B" Kind="OutputPin" />
           </Node>
-          <Pad Id="GC5lIuHYbyOkwpRIXx7BzU" Bounds="580,418,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Nearest Points gives one coordinate on each geometry: the two ends of the line you would draw. Point turns them into geometry again.">
+          <Pad Id="GC5lIuHYbyOkwpRIXx7BzU" Bounds="580,418,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; NearestPoints gives one coordinate on each geometry: the two ends of the line you would draw. Point turns them into geometry again.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>

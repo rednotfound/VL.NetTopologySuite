@@ -11,7 +11,7 @@ public class LinearReferencingTests
     private const string L = "LINESTRING (0 0, 10 0, 10 5)";
 
     private static global::NetTopologySuite.Geometries.Geometry W(string wkt)
-        => IONodes.FromWKT(wkt, null, out _);
+        => IONodes.FromWKT(wkt, null, out _, out _);
 
     [Theory]
     [InlineData(0, "POINT (0 0)")]

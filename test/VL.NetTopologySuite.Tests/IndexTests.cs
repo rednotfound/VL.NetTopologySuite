@@ -87,18 +87,81 @@ public class IndexTests
         Assert.Equal(1, built);
     }
 
+    // Until 2026-12-12 this test said the opposite: new objects of equal content rebuilt every
+    // time. That was the reference-only contract, and FromWKT straight into SpatialIndex rebuilt
+    // sixty times a second. Content is compared now (docs/REVIEW-NODES.md B3).
     [Fact]
-    public void A_different_collection_rebuilds_exactly_once()
+    public void New_objects_of_equal_content_do_not_rebuild()
     {
         var node = new SpatialIndexNode();
 
         var first = node.Update(Grid(), out _, out _);
-        var second = node.Update(Grid(), out _, out var built);   // new Point objects
+        var second = node.Update(Grid(), out _, out var built);   // new Point objects, same coordinates
         node.Update(Grid(), out _, out var builtAgain);            // and again
 
-        Assert.NotSame(first, second);
+        Assert.Same(first, second);
+        Assert.Equal(1, built);
+        Assert.Equal(1, builtAgain);
+    }
+
+    [Fact]
+    public void Different_content_rebuilds_exactly_once()
+    {
+        var node = new SpatialIndexNode();
+        node.Update(Grid(), out _, out _);
+
+        var moved = Grid();
+        moved[3] = Pt(500, 500);
+        var second = node.Update(moved, out _, out var built);
+        var third = node.Update(moved.Select(g => g.Copy()).ToList(), out _, out var builtAgain);
+
         Assert.Equal(2, built);
-        Assert.Equal(3, builtAgain);
+        Assert.Equal(2, builtAgain);
+        Assert.Same(second, third);
+    }
+
+    [Fact]
+    public void A_changed_Z_or_SRID_is_a_change()
+    {
+        // NTS's EqualsExact compares X and Y only; the rule compares every ordinate and the SRID.
+        var node = new SpatialIndexNode();
+        node.Update([GeometryNodes.Point(GeometryNodes.CoordinateZ(1, 2, 3))], out _, out _);
+
+        node.Update([GeometryNodes.Point(GeometryNodes.CoordinateZ(1, 2, 4))], out _, out var afterZ);
+        node.Update([GeometryNodes.SetSRID(GeometryNodes.Point(GeometryNodes.CoordinateZ(1, 2, 4)), 4326)], out _, out var afterSrid);
+
+        Assert.Equal(2, afterZ);
+        Assert.Equal(3, afterSrid);
+    }
+
+    [Fact]
+    public void Query_keeps_handing_out_the_objects_the_index_was_built_with()
+    {
+        // Equal content keeps the old index, so the candidates are the first frame's objects:
+        // downstream, Cache and Changed see no change either.
+        var node = new SpatialIndexNode();
+        var grid = Grid();
+        node.Update(grid, out _, out _);
+        var index = node.Update(Grid(), out _, out _);
+
+        var candidates = IndexNodes.Query(index, Pt(0, 0), out _);
+        Assert.Contains(candidates, c => grid.Any(g => ReferenceEquals(g, c)));
+    }
+
+    [Fact]
+    public void Comparing_content_costs_less_than_the_rebuild_it_saves()
+    {
+        // The reference-only rule said (2026-08) that comparing 100,000 geometries would cost more
+        // than the index. Measured here instead of assumed: best of five, so a cold JIT or a GC
+        // does not decide it.
+        var points = Enumerable.Range(0, 100_000).Select(i => Pt(i % 317, i / 317)).ToArray();
+        var copy = points.Select(g => g.Copy()).ToArray();
+        long Best(System.Action a) { long best = long.MaxValue; for (var i = 0; i < 5; i++) { var w = System.Diagnostics.Stopwatch.StartNew(); a(); best = System.Math.Min(best, w.ElapsedTicks); } return best; }
+
+        var compare = Best(() => Assert.True(InputSets.SameGeometries(points, copy)));
+        var build = Best(() => new SpatialIndexNode().Update(copy, out _, out _));
+
+        Assert.True(compare < build, $"compare {compare} ticks, build {build} ticks");
     }
 
     [Fact]

@@ -10,7 +10,7 @@
         dist\VL.NetTopologySuite\
           VL.NetTopologySuite.vl           <- entry point (nodes appear in the NodeBrowser)
           VL.NetTopologySuite.nuspec       <- required for vvvv to recognise a source package
-          lib\net8.0\*.dll|.xml
+          lib\net10.0\*.dll|.xml
           help\**
 
     That is the same shape a published package has once installed under
@@ -173,7 +173,7 @@ foreach ($pkg in $Packages) {
         $rel       = $fwd.Location -replace '^\./', ''
         $asmName   = [IO.Path]::GetFileNameWithoutExtension($rel)
         $targetDir = Join-Path $pkg.PkgDir (Split-Path $rel -Parent)
-        $sourceDir = Join-Path $RepoRoot "src\$asmName\bin\$Configuration\net8.0"
+        $sourceDir = Join-Path $RepoRoot "src\$asmName\bin\$Configuration\net10.0"
 
         if (-not (Test-Path $sourceDir)) { throw "Build output not found: $sourceDir" }
         New-Item -ItemType Directory -Force -Path $targetDir | Out-Null

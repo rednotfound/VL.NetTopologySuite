@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NetTopologySuite.Geometries;
 using NetTopologySuite.Operation.Valid;
 using VL.Core.Import;
+using VL.Lib.Collections;
 
 namespace VL.NetTopologySuite;
 
@@ -305,8 +306,11 @@ public static partial class GeometryNodes
     /// A closed ring repeats its first coordinate at the end.
     /// A polygon gives its outline and then its holes with nothing in between; use Geometries to keep the parts apart.
     /// </remarks>
-    public static IReadOnlyList<Coordinate> Coordinates(Geometry? geometry)
-        => geometry is null ? [] : Defaults.CopyOf(geometry.Coordinates);
+    // A Spread, VL's own list, since 2026-12-12 (docs/REVIEW-NODES.md A2): as an IReadOnlyList an
+    // IOBox printed the .NET type name, and GetSlice would not take it (VL.Overworld's Prompt Grow a
+    // town worked around that). A Spread is an IReadOnlyList, so every link that took the list takes it.
+    public static Spread<Coordinate> Coordinates(Geometry? geometry)
+        => geometry is null ? Spread<Coordinate>.Empty : Spread.Create(Defaults.CopyOf(geometry.Coordinates));
 
     // The counterpart to MultiPoint, MultiPolygon and GeometryCollection. A single geometry returns
     // itself, one item - not empty - so this is safe to apply to anything, including the output of
@@ -318,15 +322,15 @@ public static partial class GeometryNodes
     /// <remarks>
     /// A single geometry gives itself as the only part, so this works on anything.
     /// </remarks>
-    public static IReadOnlyList<Geometry> Geometries(Geometry? geometry)
+    public static Spread<Geometry> Geometries(Geometry? geometry)
     {
         if (geometry is null)
-            return [];
+            return Spread<Geometry>.Empty;
 
-        var parts = new List<Geometry>(geometry.NumGeometries);
+        var parts = new SpreadBuilder<Geometry>(geometry.NumGeometries);
         for (var i = 0; i < geometry.NumGeometries; i++)
             parts.Add(geometry.GetGeometryN(i));
-        return parts;
+        return parts.ToSpread();
     }
 
     // What drawing needs, sorted the way every GIS draws: rings to fill (a polygon's shell and each
@@ -351,24 +355,24 @@ public static partial class GeometryNodes
     /// <param name="points">Every point's coordinate.</param>
     public static void Outlines(
         Geometry? geometry,
-        out IReadOnlyList<IReadOnlyList<Coordinate>> rings,
-        out IReadOnlyList<IReadOnlyList<Coordinate>> lines,
-        out IReadOnlyList<Coordinate> points)
+        out Spread<Spread<Coordinate>> rings,
+        out Spread<Spread<Coordinate>> lines,
+        out Spread<Coordinate> points)
     {
-        var r = new List<IReadOnlyList<Coordinate>>();
-        var l = new List<IReadOnlyList<Coordinate>>();
-        var p = new List<Coordinate>();
+        var r = new SpreadBuilder<Spread<Coordinate>>();
+        var l = new SpreadBuilder<Spread<Coordinate>>();
+        var p = new SpreadBuilder<Coordinate>();
         CollectOutlines(geometry, r, l, p);
-        rings = r;
-        lines = l;
-        points = p;
+        rings = r.ToSpread();
+        lines = l.ToSpread();
+        points = p.ToSpread();
     }
 
     static void CollectOutlines(
         Geometry? geometry,
-        List<IReadOnlyList<Coordinate>> rings,
-        List<IReadOnlyList<Coordinate>> lines,
-        List<Coordinate> points)
+        SpreadBuilder<Spread<Coordinate>> rings,
+        SpreadBuilder<Spread<Coordinate>> lines,
+        SpreadBuilder<Coordinate> points)
     {
         switch (geometry)
         {
@@ -377,9 +381,9 @@ public static partial class GeometryNodes
             case Polygon polygon:
                 if (polygon.IsEmpty)
                     return;
-                rings.Add(Defaults.CopyOf(polygon.ExteriorRing.Coordinates));
+                rings.Add(Spread.Create(Defaults.CopyOf(polygon.ExteriorRing.Coordinates)));
                 for (var i = 0; i < polygon.NumInteriorRings; i++)
-                    rings.Add(Defaults.CopyOf(polygon.GetInteriorRingN(i).Coordinates));
+                    rings.Add(Spread.Create(Defaults.CopyOf(polygon.GetInteriorRingN(i).Coordinates)));
                 return;
             case Point point:
                 if (!point.IsEmpty)
@@ -391,7 +395,7 @@ public static partial class GeometryNodes
                 return;
             default:
                 if (!geometry.IsEmpty)
-                    lines.Add(Defaults.CopyOf(geometry.Coordinates));
+                    lines.Add(Spread.Create(Defaults.CopyOf(geometry.Coordinates)));
                 return;
         }
     }

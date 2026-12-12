@@ -44,3 +44,6 @@ deps/
 .claude/settings.local.json
 # Throwaway probe documents (never committed)
 scratch/
+
+# Test-HelpPictures writes what differed here; never committed
+test/VL.NetTopologySuite.PatchTests/Pictures-failed/

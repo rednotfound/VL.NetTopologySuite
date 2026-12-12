@@ -10,7 +10,10 @@ namespace VL.NetTopologySuite;
 // the map's":
 //
 // - Angles in cycles, counter-clockwise from east, as the shape nodes take them: 0.25 is a quarter
-//   turn to the left on a y-north map.
+//   turn to the left on a y-north map. Kept on 2026-12-12 (docs/REVIEW-NODES.md B4, the
+//   maintainer's decision): NTS, PostGIS ST_Rotate and Shapely turn geometry this way. VL.Mapsui's
+//   SymbolStyle (Image) turns a symbol CLOCKWISE, because that is a heading (a compass), not a
+//   rotation of coordinates; the same number turns the two opposite ways, and both tooltips say so.
 // - X and Y as two numbers, not a Vector2 pin, for the reason the shape nodes take Width and Height:
 //   Vector2 is Float32, and the package keeps map numbers in double.
 // - Rotate and Scale work around a Center. Unconnected, it is the centre of the geometry's bounding
@@ -41,7 +44,8 @@ public static partial class OperationNodes
     /// Turns a geometry around a center.
     /// </summary>
     /// <remarks>
-    /// The rotation is in cycles: 0.25 is a quarter turn counter-clockwise.
+    /// The rotation is in cycles: 0.25 is a quarter turn counter-clockwise, as GIS libraries turn geometry.
+    /// A symbol's heading in VL.Mapsui turns clockwise.
     /// Without a Center it turns around the middle of its bounding box.
     /// </remarks>
     /// <param name="geometry">The geometry to turn.</param>

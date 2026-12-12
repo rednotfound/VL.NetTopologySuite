@@ -38,9 +38,9 @@ built. The short one is the [README](../README.md).
 ## Install and your first geometry
 
 VL.NetTopologySuite is listed at [vvvv.org/packs](https://vvvv.org/packs) and on
-[nuget.org](https://www.nuget.org/packages/VL.NetTopologySuite). Verified in vvvv gamma **7.4**.
+[nuget.org](https://www.nuget.org/packages/VL.NetTopologySuite). Needs vvvv gamma **8.0** or newer since 0.0.11-alpha (.NET 10); 0.0.10-alpha and earlier are for 7.x.
 
-**1. Install.** In vvvv gamma 7.x: Quad menu → **Manage Nugets → Commandline**, then
+**1. Install.** With **Packman** (Ctrl+F3), or on the command line: Quad menu → **Manage Nugets → Commandline**, then
 
 ```
 nuget install VL.NetTopologySuite -pre
@@ -157,7 +157,7 @@ What the GUI showed, category by category:
   which draws its town with VL.Skia): `Networks Built` stays at 1 while From and To move, `Found`
   turns False on an island, the teal path follows the streets.
 - **`[Name]` on a *method* is honoured**, so the nodes render as `FromWKT`, `ToWKT`,
-  `Nearest Points`. Fluent operations get an `Output` pin, the rest get `Result` — confirmed in
+  `NearestPoints`. Fluent operations get an `Output` pin, the rest get `Result` — confirmed in
   the generated C#.
 
 Two things the tooling caught that the eye would not:
@@ -272,7 +272,7 @@ draws and picks them, and a patch can make one by hand. The reasoning and the fi
 
 ### `NetTopologySuite.Operation`
 
-`Buffer` · `ConvexHull` · `Reverse` · `Intersection` · `Union` · `Difference` · `SymmetricDifference` · `Distance` · `Nearest Points` · `IsWithinDistance` · `Intersects` · `Contains` · `Within` · `Touches` · `Crosses` · `Overlaps` · `Covers` · `CoveredBy` · `Relate`
+`Buffer` · `ConvexHull` · `Reverse` · `Intersection` · `Union` · `Difference` · `SymmetricDifference` · `Distance` · `NearestPoints` · `IsWithinDistance` · `Intersects` · `Contains` · `Within` · `Touches` · `Crosses` · `Overlaps` · `Covers` · `CoveredBy` · `Relate`
 
 Every predicate is false when either input is missing. `Covers` is `Contains` without the boundary
 exception, `Relate` is the nine-character DE-9IM string behind all of them, and `Disjoint` is still
@@ -398,7 +398,7 @@ for every patch on disk and names none that is missing.
 
 ## Building it
 
-Needs the .NET 8 SDK and **vvvv gamma 7.2 or newer** (7.4 is what this was built against).
+Needs the .NET 10 SDK and **vvvv gamma 8.0 or newer** (moved from 7.4 on 2026-12-12, as VL.Mapsui on 2026-12-09).
 Everything else — `NuGet.exe`, `vvvvc.exe` — ships inside vvvv.
 
 ```powershell
@@ -423,6 +423,24 @@ To use the working tree instead of the published package, point vvvv at the stag
 `vvvv.exe MyPatch.vl --package-repositories <repo>\dist;<repo>\deps`. The working version is
 always one ahead of the published one (`0.0.10-alpha` while `0.0.9-alpha` is on nuget.org), so the
 two can never be mistaken for each other in a NuGet cache.
+
+---
+
+## Testing
+
+Four layers, each catching what the one before cannot (carried from VL.Mapsui on 2026-12-12, with
+the move to vvvv 8.0):
+
+| | what it proves | how |
+|---|---|---|
+| `dotnet test` | a node computes the right thing, and **every input pin is wired** | xunit, no vvvv. `PinCoverageTests` reads all 182 input pins from the assembly and fails for one without a case; `PinSensitivityTests` changes each from a base value and requires an output to change; `NodeShapeTests` holds the node rules (Success then Error Message last, Spread outputs, angles in cycles) |
+| `tools\Test-Patches.ps1` | every help patch **starts** in vvvv 8 without an error | VL.TestFramework (vvvv's own NUnit harness): its compiler, then one frame of its runtime. Three negative tests must fail with their own message |
+| `tools\Test-HelpPictures.ps1` | every help patch **shows** what it showed before: the values, the drawn Geometry IOBoxes | vvvv opened, its editor photographed, compared with `test\VL.NetTopologySuite.PatchTests\Pictures` (fail above 0.002 % of pixels: a wrong readout moves about 0.01 %). About a minute a patch; needs the screen and no other vvvv |
+| a person in vvvv | the Geometry Editor window, the mouse, F1 | the help patches |
+
+Every check was negative-tested: something broken on purpose, and the check went red for it. A
+change meant to show on screen updates its picture: `Test-HelpPictures.ps1 -Name <patch> -Update`,
+look at it, commit it with the change.
 
 ---
 

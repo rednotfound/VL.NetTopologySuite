@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Patch tests: help patches and test patches loaded, compiled and run by vvvv's OWN compiler and
+    runtime, through VL.TestFramework (vvvv's NUnit harness, 2026-12-09). The xunit project beside
+    this one tests the C# without vvvv; this one tests what a user opens.
+
+    VL.TestFramework loads vvvv.dll and every assembly beside it from the installed vvvv at run
+    time (TestEnvironmentLoader.Load), so nothing of VL is referenced here: a VL.Core of our own
+    would be a second copy of a type vvvv already loaded.
+
+    NUnit stays on 3.14: VL.TestFramework 2026.8.0 is compiled against it and calls Assert.IsFalse,
+    which NUnit 4 moved to ClassicAssert. The frameworks are vvvv.runtimeconfig.json's three.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="VL.TestFramework" Version="2026.8.0" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+  </ItemGroup>
+
+</Project>

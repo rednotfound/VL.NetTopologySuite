@@ -125,7 +125,7 @@ public static partial class GeometryNodes
     public static Polygon Circle(
         Coordinate? position = null,
         double radius = 0.5,
-        int resolution = 32,
+        [Pin(Visibility = VL.Model.PinVisibility.Optional)] int resolution = 32,
         GeometryFactory? factory = null)
         => position is null || radius <= 0
             ? Defaults.Or(factory).CreatePolygon()
@@ -147,7 +147,7 @@ public static partial class GeometryNodes
         Coordinate? position = null,
         double width = 1,
         double height = 1,
-        int resolution = 32,
+        [Pin(Visibility = VL.Model.PinVisibility.Optional)] int resolution = 32,
         GeometryFactory? factory = null)
     {
         var f = Defaults.Or(factory);
@@ -223,7 +223,7 @@ public static partial class GeometryNodes
         double radius = 0.5,
         double start = 0,
         double sweep = 0.25,
-        int resolution = 32,
+        [Pin(Visibility = VL.Model.PinVisibility.Optional)] int resolution = 32,
         GeometryFactory? factory = null)
     {
         var f = Defaults.Or(factory);
@@ -256,7 +256,7 @@ public static partial class GeometryNodes
         double radius = 0.5,
         double start = 0,
         double sweep = 0.25,
-        int resolution = 32,
+        [Pin(Visibility = VL.Model.PinVisibility.Optional)] int resolution = 32,
         GeometryFactory? factory = null)
     {
         var f = Defaults.Or(factory);

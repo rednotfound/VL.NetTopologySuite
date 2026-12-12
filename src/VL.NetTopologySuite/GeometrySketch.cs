@@ -383,7 +383,7 @@ internal sealed class GeometrySketch
     {
         sketch = Empty;
         if (string.IsNullOrWhiteSpace(wkt)) return true;
-        var geometry = IONodes.FromWKT(wkt, null, out var success);
+        var geometry = IONodes.FromWKT(wkt, null, out var success, out _);
         return success && TryFromGeometry(geometry, out sketch);
     }
 

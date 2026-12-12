@@ -54,12 +54,14 @@ public static partial class IONodes
     /// <param name="wkb">The bytes to read.</param>
     /// <param name="factory">Sets the SRID, 0 when unconnected.</param>
     /// <param name="success">False until the bytes read; the result is then an empty geometry.</param>
+    /// <param name="errorMessage">Why the bytes did not read. Empty when they did, or when there are none.</param>
     [Name("FromWKB")]
     public static Geometry FromWKB(
         [Pin(Name = "WKB")] IEnumerable<byte>? wkb,
         GeometryFactory? factory,
-        out bool success)
-        => Read(wkb as byte[] ?? wkb?.ToArray(), factory, out success);
+        out bool success,
+        [Pin(Name = "Error Message")] out string errorMessage)
+        => Read(wkb as byte[] ?? wkb?.ToArray(), factory, out success, out errorMessage);
 
     /// <summary>
     /// Makes a geometry from Well-Known Binary written as hex text, as PostGIS prints it.
@@ -70,17 +72,29 @@ public static partial class IONodes
     /// <param name="hex">The hex text to read, such as 0101000000000000000000F03F0000000000000040.</param>
     /// <param name="factory">Sets the SRID, 0 when unconnected.</param>
     /// <param name="success">False until the text reads; the result is then an empty geometry.</param>
+    /// <param name="errorMessage">Why the text did not read. Empty when it did, or when there is none.</param>
     [Name("FromWKB (Hex)")]
     public static Geometry FromWKBHex(
         [Pin(Name = "Hex")] string? hex,
         GeometryFactory? factory,
-        out bool success)
-        => Read(BytesOfHex(hex), factory, out success);
+        out bool success,
+        [Pin(Name = "Error Message")] out string errorMessage)
+    {
+        var bytes = BytesOfHex(hex);
+        if (bytes is null && !string.IsNullOrWhiteSpace(hex))
+        {
+            success = false;
+            errorMessage = "not hex text";
+            return Defaults.Or(factory).CreatePoint();
+        }
+        return Read(bytes, factory, out success, out errorMessage);
+    }
 
     // Failure is a pin, as in FromWKT: half-typed hex in an IOBox is the normal state, not an error.
-    private static Geometry Read(byte[]? bytes, GeometryFactory? factory, out bool success)
+    private static Geometry Read(byte[]? bytes, GeometryFactory? factory, out bool success, out string errorMessage)
     {
         var f = Defaults.Or(factory);
+        errorMessage = "";
         if (bytes is null || bytes.Length == 0)
         {
             success = false;
@@ -93,11 +107,12 @@ public static partial class IONodes
             success = geometry is not null;
             return geometry ?? f.CreatePoint();
         }
-        catch
+        catch (Exception e)
         {
             // ParseException for truncated input, ArgumentException for a geometry that reads and is
             // then illegal; from the patch's side one problem.
             success = false;
+            errorMessage = Defaults.OneLine(e);
             return f.CreatePoint();
         }
     }
