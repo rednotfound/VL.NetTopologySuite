@@ -11,8 +11,8 @@ using Xunit;
 namespace VL.NetTopologySuite.Tests;
 
 /// <summary>
-/// Step 2 of the ROADMAP, docs/DESIGN-SPATIAL-QUERIES.md: Nearest, Query's Predicate, and the
-/// predicate nodes preparing an area they are asked about twice.
+/// Step 2 of the ROADMAP, docs/DESIGN-SPATIAL-QUERIES.md: Nearest, and Query's Predicate with the
+/// search geometry prepared once per call.
 /// </summary>
 public class SpatialQueryTests
 {
@@ -170,80 +170,41 @@ public class SpatialQueryTests
         Assert.Equal(SpatialPredicate.None, default(SpatialPredicate));
     }
 
-    // ---- the predicate nodes prepare a repeated area ------------------------------------------
+    // ---- many points against one area: direction B ------------------------------------------
 
     [Fact]
-    public void Every_predicate_node_answers_exactly_as_NTS_asked_twice_in_a_row()
+    public void Many_points_in_one_area_through_SpatialIndex_and_Query_is_fast_and_exact()
     {
-        // Each pair is asked three times: the first plainly, the second and third prepared. All three
-        // must be NTS's plain answer, on points, lines and polygons, inside, outside and on edges.
-        var random = new Random(11);
-        var areas = new[]
-        {
-            G("POLYGON ((20 20, 60 25, 70 60, 40 75, 15 55, 20 20), (35 40, 45 40, 45 50, 35 50, 35 40))"),
-            G("MULTIPOLYGON (((0 0, 30 0, 30 30, 0 30, 0 0)), ((50 50, 90 50, 90 90, 50 90, 50 50)))"),
-            G("LINESTRING (0 0, 40 40, 80 0, 100 50)"),
-            G("MULTILINESTRING ((0 50, 100 50), (50 0, 50 100))"),
-        };
-        var others = Corpus(random, 300);
-        var checks = new (string Name, Func<Geometry, Geometry, bool> Node, SpatialPredicate P)[]
-        {
-            ("Intersects", OperationNodes.Intersects, SpatialPredicate.Intersects),
-            ("Contains", OperationNodes.Contains, SpatialPredicate.Contains),
-            ("Within", OperationNodes.Within, SpatialPredicate.Within),
-            ("Covers", OperationNodes.Covers, SpatialPredicate.Covers),
-            ("CoveredBy", OperationNodes.CoveredBy, SpatialPredicate.CoveredBy),
-        };
-
-        var disagreements = new List<string>();
-        foreach (var area in areas)
-            foreach (var other in others)
-                foreach (var (name, node, p) in checks)
-                    for (int round = 0; round < 3; round++)
-                    {
-                        // A as the area, and B as the area: both sides repeat in some patch.
-                        if (node(area, other) != Prepared.Plainly(p, area, other))
-                            disagreements.Add($"{name}({area.GeometryType}, {other}) round {round}");
-                        if (node(other, area) != Prepared.Plainly(p, other, area))
-                            disagreements.Add($"{name}({other}, {area.GeometryType}) round {round}");
-                    }
-
-        Assert.True(disagreements.Count == 0, string.Join("\n", disagreements.Take(20)));
-    }
-
-    [Fact]
-    public void An_area_is_prepared_on_its_second_question_not_its_first()
-    {
-        var area = G("POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))");
-
-        Assert.Null(Prepared.Of(area));
-        Assert.NotNull(Prepared.Of(area));
-        Assert.Same(Prepared.Of(area), Prepared.Of(area));
-        Assert.Null(Prepared.Of(Pt(1, 1)));           // a point is never worth it
-        Assert.Null(Prepared.Of(Pt(1, 1)));
-    }
-
-    [Fact]
-    public void A_ForEach_of_Contains_over_many_points_is_fast()
-    {
-        // Measured: 100,000 points in a 622-vertex area, 2,299 ms plain and 97 ms prepared. The budget
-        // is far above prepared and far below plain, so a machine twice as slow still passes and a
-        // node that stopped preparing does not.
+        // Direction B (docs/DESIGN-SPATIAL-QUERIES.md): the area is prepared once inside Query, and
+        // the index skips the far points. Measured: Contains of 100,000 points in this 622-vertex
+        // area takes 2,299 ms plain and 97 ms prepared. The budget is far above prepared and far
+        // below plain, so a slower machine passes and a Query that stopped preparing does not.
         var coordinates = Enumerable.Range(0, 400).Select(i => new Coordinate(i, 40 * Math.Sin(i / 15.0))).ToArray();
         var area = new GeometryFactory().CreateLineString(coordinates).Buffer(20, 8);
         var random = new Random(1);
         var points = Enumerable.Range(0, 100_000)
             .Select(_ => Pt(random.NextDouble() * 420 - 10, random.NextDouble() * 140 - 70)).ToArray();
+        var index = Index(points);
 
-        OperationNodes.Contains(area, points[0]);     // warm up, and the first (plain) call
+        IndexNodes.Query(index, area, SpatialPredicate.Contains, out _);   // warm up
         var clock = Stopwatch.StartNew();
-        var inside = points.Count(p => OperationNodes.Contains(area, p));
+        var inside = IndexNodes.Query(index, area, SpatialPredicate.Contains, out var candidates);
         clock.Stop();
 
-        Assert.Equal(points.Count(p => area.Contains(p)), inside);
+        Assert.Equal(points.Count(p => area.Contains(p)), inside.Count);
+        Assert.True(candidates > inside.Count);
         Assert.True(clock.ElapsedMilliseconds < 800, $"{clock.ElapsedMilliseconds} ms for 100,000 points");
     }
 
+    [Fact]
+    public void The_predicate_nodes_keep_no_cache()
+    {
+        // Direction B: Contains, Intersects ... are plain NTS calls. A static field in Prepared would
+        // be a hidden cache of user data, which is what was decided against.
+        var fields = typeof(Prepared).GetFields(System.Reflection.BindingFlags.Static |
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+        Assert.Empty(fields);
+    }
     // ---- helpers ------------------------------------------------------------------------------
 
     /// <summary>Points, short lines and small squares over 0..100, a quarter of them on whole numbers (edges).</summary>

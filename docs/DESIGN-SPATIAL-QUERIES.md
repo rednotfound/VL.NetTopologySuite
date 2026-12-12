@@ -2,12 +2,15 @@
 
 Step 2 of ROADMAP's "Next, in order" (2026-12-12). The community survey found nobody in VL offers
 a nearest-neighbour search or a fast "which of these many points are in this area". This document
-designs both against the `vvvv-node-design` skill. Status: **decided and built 2026-12-12.** The maintainer took the recommendation on all four
-questions in section 4. Built on branch `feature/spatial-queries`: `Nearest`, Query's `Predicate`,
-the five predicate nodes preparing a repeated area (`Prepared.cs`), 21 `SpatialQueryTests`
-(negative-tested: without preparing, 100,000 points took 2,005 ms against an 800 ms budget; without
-the sort, three Nearest tests fail). Help: `HowTo Find the nearest geometry` is new; `HowTo Query
-many geometries fast` sets Predicate to Intersects. Seen in vvvv 8.0 and photographed.
+designs both against the `vvvv-node-design` skill.
+
+**Status: decided and built 2026-12-12.** D2-D4 as recommended. **D1 went the other way after a
+survey (section 3.2): direction B.** The predicate nodes stay plain NTS calls; many points against
+one area is `SpatialIndex` + `Query` with a `Predicate`, which prepares the area once per call.
+Built on branch `feature/spatial-queries`: `Nearest`, Query's `Predicate` (`Prepared.cs`), 20
+`SpatialQueryTests` (negative-tested: Query without preparing took 2,372 ms for 100,000 points
+against an 800 ms budget; without the sort, three Nearest tests fail). Help: `HowTo Find the nearest
+geometry` is new; `HowTo Query many geometries fast` sets Predicate to Intersects. Seen in vvvv 8.0.
 
 ## 1. What was measured first
 
@@ -61,20 +64,34 @@ Nearest (Index, Search Geometry, Count = 1, Max Distance = 0)  ->  Nearest, Dist
 - No index, no search geometry, an empty one: empty outputs, never an error.
 - Static: 1 ms a call. Its output is a new spread each frame; content, not identity, as `Query`.
 
-### 3.2 The predicates prepare their A themselves (existing nodes, no new node)
+### 3.2 The predicate nodes: direction A built, direction B chosen
 
-`Intersects`, `Contains`, `Within`, `Covers` and `CoveredBy` keep their pins (NTS 2.6 prepares only
-Intersects, Contains and Covers; its prepared Touches, Crosses and Overlaps hand the question back to
-the plain geometry, so those three stay plain). Inside, when the **same A object** comes a second time, it is prepared and kept, weakly
-(`ConditionalWeakTable`, gone with the geometry) - PostGIS's rule. A ForEach testing 100,000 points
-against one area becomes 24 times faster with no change in the patch, VL.Overworld's six `Contains`
-included. One call per frame pays nothing extra (the second-call rule).
+**A, built first and taken out.** `Intersects`, `Contains`, `Within`, `Covers` and `CoveredBy`
+prepared an area asked about a second time and kept it weakly (`ConditionalWeakTable`), PostGIS's
+`PrepGeomCache` rule. A ForEach of `Contains` over 100,000 points went from 2.3 s to 0.1 s with
+no change in the patch, and the answers matched NTS's on every predicate.
 
-Safe because this package's geometries do not change after they are made (every node copies), the
-answer is identical (a test compares plain and prepared on every predicate), and the prepared
-geometry answered the same from 8 threads.
+**B, chosen by the maintainer the same day.** The predicate nodes stay plain NTS calls with no
+hidden state. Many points against one area goes outside the loop: `SpatialIndex` over the points,
+then `Query` with `Predicate` = `Contains`, which prepares the area once per call (3.3) and skips
+the far points. The tooltips of `Intersects`, `Contains`, `Within` and `Covers` say so.
 
-`Within` and `CoveredBy` prepare B, the side that repeats in "is this point within that area".
+What decided it, surveyed in vvvv 8.0's packs and the Gray Book:
+
+| source | what it says or does |
+|---|---|
+| 43 VL assemblies (vvvv 8.0 packs and community) | `ConditionalWeakTable` only for infrastructure (types, app hosts, bitmaps); **no package keeps a hidden cache of user data** |
+| VL.CoreLib's `IsMatch`, `Replace`, `Split`, `Matches` | the prepare step (`Regex (Create)`) in a **Cache region inside a process node**: state per node instance. 43 such process definitions in CoreLib and Skia |
+| VL.Skia, `Explanation Caching paths` | "put all the path construction nodes into a Cache region": the user caches, explicitly |
+| CoreLib's `Regex` type | the explicit handle: `Create` once, link to many `IsMatch (Regex)`; `SpatialIndex` is the same shape |
+| Gray Book, design guidelines | a section "Caching outputs - When to do it and when not" **with no text** |
+| Gray Book, writing nodes | a static method is replaceable "without any side-effects"; a process node is "one instance per node" |
+| Elias (vvvv), forum 2021 | "always much better to place the cache around a loop and not inside (if possible)"; change checks are reference equality for complex objects |
+| tonfilm, gregsn (vvvv), forum 2024 | no automatic cache for C# process nodes; per-input fragments or hand-written change checks |
+
+A process node with an inner Cache, CoreLib's shape, would not have helped either: inside a ForEach
+each slice gets its own instance, so 100,000 slices would each prepare the same area. The usual
+answer is the one in the table: take the work out of the loop.
 
 ### 3.3 `Query` takes an optional predicate (existing node)
 
@@ -89,10 +106,8 @@ of the help patch becomes one node. An enum pin, as VL's own choice pins.
 
 ## 4. Decisions for the maintainer
 
-- **D1, the prepared plan.** 3.2 implicit (recommended: no new concept, every patch faster), or the
-  ROADMAP's process node `PreparedGeometry` with `(Prepared)` versions of the predicates (explicit,
-  eight more nodes, the user must know to use it).
-- **D2, `Query`'s predicate (3.3).** Add it now (recommended), or keep Query as candidates only.
+- **D1, the prepared plan.** Decided: **B** (3.2). First chosen: A, implicit in the predicate
+  nodes; reversed after the survey, the maintainer wanting the community's way.- **D2, `Query`'s predicate (3.3).** Add it now (recommended), or keep Query as candidates only.
 - **D3, `Nearest`'s Max Distance.** Keep it as a pin (recommended: "nearest shop within 500 m" is
   the common question), or drop it to three inputs.
 - **D4, the search geometry found in the index.** Return it, at distance 0 (recommended: JTS and
@@ -103,7 +118,7 @@ of the help patch becomes one node. An enum pin, as VL's own choice pins.
 
 - `NearestTests`: order nearest first, Count beyond the index, Max Distance, empty, null, self at 0,
   exact distance over box distance (the long line).
-- `PreparedTests`: every predicate plain vs prepared on random sets, identical; the second-call rule;
-  a timing test that 100,000 points through `Contains` in a loop stay under a budget.
-- Pin coverage and sensitivity for the new pins.
-- Help: `HowTo Query many geometries fast` gains a `Nearest` cell and the predicate on `Query`.
+- Query with a Predicate: the same answers as the plain predicate on every predicate and 400 mixed
+  geometries; 100,000 points in one area through `SpatialIndex` + `Query` under 800 ms; `Prepared`
+  holds no static field (no hidden cache).- Pin coverage and sensitivity for the new pins.
+- Help: `HowTo Find the nearest geometry` (new); `HowTo Query many geometries fast` gains the predicate on `Query`.

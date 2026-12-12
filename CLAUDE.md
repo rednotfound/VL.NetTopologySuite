@@ -62,7 +62,7 @@ Coverage with 84 nodes:
 
 No VL package shares a type with NTS, so the next steps are, in order:
 1. the bridge: rings as `Spread<Spread<Vector2>>`, and `SKPath` ↔ `Geometry`. **Built 2026-12-12**: `FromSKPath`, `FromSKPath (Lines)`, `ToSKPath`, `Polygon (FromVector2)` (88 nodes), help `HowTo Turn a path into a geometry` ([docs/DESIGN-BRIDGE.md](docs/DESIGN-BRIDGE.md))
-2. spatial queries: `Nearest`, prepared geometry. The forum asks for these and no package has them. **Built 2026-12-12**: `Nearest` (89 nodes), Query's `Predicate`, and `Intersects` / `Contains` / `Within` / `Covers` / `CoveredBy` prepare an area asked about twice (`Prepared.cs`, PostGIS's rule; 24x on 100,000 points). Help `HowTo Find the nearest geometry` ([docs/DESIGN-SPATIAL-QUERIES.md](docs/DESIGN-SPATIAL-QUERIES.md))
+2. spatial queries: `Nearest`, prepared geometry. The forum asks for these and no package has them. **Built 2026-12-12**: `Nearest` (89 nodes), Query's `Predicate`, which prepares the search area once per call (24x on 100,000 points); the predicate nodes stay plain, many points against one area is `SpatialIndex` + `Query` outside the loop, the vvvv team's advice (direction B, the maintainer's choice). Help `HowTo Find the nearest geometry` ([docs/DESIGN-SPATIAL-QUERIES.md](docs/DESIGN-SPATIAL-QUERIES.md))
 3. what only a GIS does: `Polygonize`, `LineMerge`, `Split`, the largest inscribed circle, clipped
    `Voronoi`
 4. self-sufficiency

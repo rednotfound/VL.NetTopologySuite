@@ -1021,8 +1021,8 @@ Raw is awkward in four cases, and these earn a node:
   LineMerger and OffsetCurve all work this way.
 - **An in-place write:** `Normalize()` returns `void`.
 - **No one-call in NTS:** orient, force 2D/3D, remove repeated points on a geometry.
-- **State:** prepared geometry - done without a node on 2026-12-12: the predicates prepare an area
-  asked about twice (docs/DESIGN-SPATIAL-QUERIES.md).
+- **State:** prepared geometry - done without a node on 2026-12-12: Query with a Predicate prepares
+  the search area once per call; the predicate nodes stay plain (docs/DESIGN-SPATIAL-QUERIES.md).
 
 A node that another VL package already has is still wrapped when the user would otherwise leave
 `Geometry` to finish a map workflow. The four rules and the community survey behind them are in
