@@ -50,13 +50,16 @@ public static class IndexNodes
     /// <param name="index">The index from SpatialIndex.</param>
     /// <param name="searchGeometry">Anything with an extent. Its bounding box is what is searched.</param>
     /// <param name="predicate">The exact test, search geometry first: Contains keeps what lies inside it. None keeps every candidate.</param>
+    /// <param name="indices">Where each one sat in the spread given to SpatialIndex: GetSlice your own data with it.</param>
     /// <param name="candidateCount">How many candidates the bounding boxes gave, before the exact test.</param>
     public static Spread<Geometry> Query(
         STRtree<Geometry>? index,
         Geometry? searchGeometry,
         SpatialPredicate predicate,
+        out Spread<int> indices,
         out int candidateCount)
     {
+        indices = Spread<int>.Empty;
         if (index is null || searchGeometry is null || searchGeometry.IsEmpty)
         {
             candidateCount = 0;
@@ -65,15 +68,20 @@ public static class IndexNodes
 
         var candidates = index.Query(searchGeometry.EnvelopeInternal);   // an IList; List<T> underneath
         candidateCount = candidates.Count;
+        Spread<Geometry> result;
         if (predicate == SpatialPredicate.None)
-            return candidates.ToSpread();
-
-        var prepared = candidates.Count > 1 ? Prepared.Now(searchGeometry) : null;
-        var builder = new SpreadBuilder<Geometry>(candidates.Count);
-        foreach (var candidate in candidates)
-            if (Prepared.Ask(predicate, prepared, searchGeometry, candidate))
-                builder.Add(candidate);
-        return builder.ToSpread();
+            result = candidates.ToSpread();
+        else
+        {
+            var prepared = candidates.Count > 1 ? Prepared.Now(searchGeometry) : null;
+            var builder = new SpreadBuilder<Geometry>(candidates.Count);
+            foreach (var candidate in candidates)
+                if (Prepared.Ask(predicate, prepared, searchGeometry, candidate))
+                    builder.Add(candidate);
+            result = builder.ToSpread();
+        }
+        indices = IndexedTree.IndicesOf(index, result);
+        return result;
     }
 
     // Nearest (2026-12-12, docs/DESIGN-SPATIAL-QUERIES.md): STRtree's k-nearest with NTS's
@@ -87,6 +95,10 @@ public static class IndexNodes
     //
     // Max Distance (D3) is Shapely's and GeoPandas's max_distance; 0 means no limit. It filters after
     // the k-nearest search, so Count is "at most".
+    //
+    // Indices (2026-12-12, both nodes): the position of each find in the spread SpatialIndex was
+    // given, as Shapely's STRtree answers. It is the way back to the user's own data - names, records
+    // - through GetSlice; the first real-data help patch needed it for every city it found.
     //
     // Count and Max Distance carry [Optional, DefaultParameterValue] rather than "= 1": C# allows no
     // default before the out parameter, and the attribute is what a default compiles to.
@@ -102,6 +114,7 @@ public static class IndexNodes
     /// <param name="searchGeometry">The geometry to measure from.</param>
     /// <param name="count">How many to find, at most.</param>
     /// <param name="maxDistance">Leave out anything farther, in coordinate units. 0 means no limit.</param>
+    /// <param name="indices">Where each one sat in the spread given to SpatialIndex: GetSlice your own data with it.</param>
     /// <param name="distances">The distance to each, in the same order.</param>
     [return: Pin(Name = "Nearest")]
     public static Spread<Geometry> Nearest(
@@ -109,8 +122,10 @@ public static class IndexNodes
         Geometry? searchGeometry,
         [Optional, DefaultParameterValue(1)] int count,
         [Optional, DefaultParameterValue(0.0)] double maxDistance,
+        out Spread<int> indices,
         out Spread<double> distances)
     {
+        indices = Spread<int>.Empty;
         distances = Spread<double>.Empty;
         if (index is null || searchGeometry is null || searchGeometry.IsEmpty || count < 1 || index.Count == 0)
             return Spread<Geometry>.Empty;
@@ -128,6 +143,8 @@ public static class IndexNodes
             .ToArray();
 
         distances = measured.Select(x => x.Distance).ToSpread();
-        return measured.Select(x => x.Geometry).ToSpread();
+        var nearest = measured.Select(x => x.Geometry).ToSpread();
+        indices = IndexedTree.IndicesOf(index, nearest);
+        return nearest;
     }
 }

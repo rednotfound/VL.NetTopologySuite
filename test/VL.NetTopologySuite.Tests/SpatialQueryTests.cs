@@ -34,7 +34,7 @@ public class SpatialQueryTests
         // NTS's k-nearest array is farthest first (measured); the node must turn it round.
         var index = Index(Grid().ToArray());
 
-        var found = IndexNodes.Nearest(index, Pt(3.2, 4.1), 5, 0, out var distances);
+        var found = IndexNodes.Nearest(index, Pt(3.2, 4.1), 5, 0, out _, out var distances);
 
         Assert.Equal(5, found.Count);
         Assert.Equal(5, distances.Count);
@@ -53,7 +53,7 @@ public class SpatialQueryTests
         var longLine = G("LINESTRING (0 0, 100 100)");
         var shortLine = G("LINESTRING (60 30, 61 30)");
 
-        var found = IndexNodes.Nearest(Index(longLine, shortLine), Pt(70, 20), 1, 0, out var distances);
+        var found = IndexNodes.Nearest(Index(longLine, shortLine), Pt(70, 20), 1, 0, out _, out var distances);
 
         Assert.Same(shortLine, Assert.Single(found));
         Assert.Equal(shortLine.Distance(Pt(70, 20)), distances[0], 12);
@@ -62,7 +62,7 @@ public class SpatialQueryTests
     [Fact]
     public void Nearest_gives_what_there_is_when_Count_is_more()
     {
-        var found = IndexNodes.Nearest(Index(Pt(0, 0), Pt(5, 0)), Pt(1, 0), 10, 0, out var distances);
+        var found = IndexNodes.Nearest(Index(Pt(0, 0), Pt(5, 0)), Pt(1, 0), 10, 0, out _, out var distances);
 
         Assert.Equal(2, found.Count);
         Assert.Equal(new[] { 1.0, 4.0 }, distances);
@@ -73,11 +73,11 @@ public class SpatialQueryTests
     {
         var index = Index(Grid().ToArray());
 
-        var found = IndexNodes.Nearest(index, Pt(0, 0), 10, 1.0, out var distances);
+        var found = IndexNodes.Nearest(index, Pt(0, 0), 10, 1.0, out _, out var distances);
 
         Assert.Equal(3, found.Count);                 // (0,0) at 0, (1,0) and (0,1) at 1
         Assert.All(distances, d => Assert.True(d <= 1.0));
-        Assert.Empty(IndexNodes.Nearest(index, Pt(-5, -5), 3, 1.0, out var none));
+        Assert.Empty(IndexNodes.Nearest(index, Pt(-5, -5), 3, 1.0, out _, out var none));
         Assert.Empty(none);
     }
 
@@ -88,7 +88,7 @@ public class SpatialQueryTests
         var grid = Grid();
         var self = grid[34];
 
-        var found = IndexNodes.Nearest(Index(grid.ToArray()), self, 2, 0, out var distances);
+        var found = IndexNodes.Nearest(Index(grid.ToArray()), self, 2, 0, out _, out var distances);
 
         Assert.Same(self, found[0]);
         Assert.Equal(0, distances[0]);
@@ -100,12 +100,12 @@ public class SpatialQueryTests
     {
         var index = Index(Pt(0, 0));
 
-        Assert.Empty(IndexNodes.Nearest(null, Pt(0, 0), 1, 0, out var a));
-        Assert.Empty(IndexNodes.Nearest(index, null, 1, 0, out var b));
-        Assert.Empty(IndexNodes.Nearest(index, G("POINT EMPTY"), 1, 0, out var c));
-        Assert.Empty(IndexNodes.Nearest(index, Pt(0, 0), 0, 0, out var d));
-        Assert.Empty(IndexNodes.Nearest(index, Pt(0, 0), -3, 0, out var e));
-        Assert.Empty(IndexNodes.Nearest(Index(), Pt(0, 0), 1, 0, out var f));
+        Assert.Empty(IndexNodes.Nearest(null, Pt(0, 0), 1, 0, out _, out var a));
+        Assert.Empty(IndexNodes.Nearest(index, null, 1, 0, out _, out var b));
+        Assert.Empty(IndexNodes.Nearest(index, G("POINT EMPTY"), 1, 0, out _, out var c));
+        Assert.Empty(IndexNodes.Nearest(index, Pt(0, 0), 0, 0, out _, out var d));
+        Assert.Empty(IndexNodes.Nearest(index, Pt(0, 0), -3, 0, out _, out var e));
+        Assert.Empty(IndexNodes.Nearest(Index(), Pt(0, 0), 1, 0, out _, out var f));
         Assert.All(new[] { a, b, c, d, e, f }, s => Assert.Empty(s));
     }
 
@@ -126,7 +126,7 @@ public class SpatialQueryTests
         var diagonal = G("LINESTRING (0 0, 10 10)");
         var corner = G("POLYGON ((8 0, 10 0, 10 2, 8 2, 8 0))");
 
-        var found = IndexNodes.Query(Index(diagonal), corner, SpatialPredicate.None, out var candidates);
+        var found = IndexNodes.Query(Index(diagonal), corner, SpatialPredicate.None, out _, out var candidates);
 
         Assert.Same(diagonal, Assert.Single(found));  // a candidate, though it passes nowhere near
         Assert.Equal(1, candidates);
@@ -138,7 +138,7 @@ public class SpatialQueryTests
         var diagonal = G("LINESTRING (0 0, 10 10)");
         var corner = G("POLYGON ((8 0, 10 0, 10 2, 8 2, 8 0))");
 
-        var found = IndexNodes.Query(Index(diagonal), corner, SpatialPredicate.Intersects, out var candidates);
+        var found = IndexNodes.Query(Index(diagonal), corner, SpatialPredicate.Intersects, out _, out var candidates);
 
         Assert.Empty(found);
         Assert.Equal(1, candidates);                  // still the count before the test
@@ -158,7 +158,7 @@ public class SpatialQueryTests
         var geometries = Corpus(new Random(7), 400);
         var search = G("POLYGON ((20 20, 60 25, 70 60, 40 75, 15 55, 20 20), (35 40, 45 40, 45 50, 35 50, 35 40))");
 
-        var found = IndexNodes.Query(Index(geometries.ToArray()), search, predicate, out _).ToHashSet();
+        var found = IndexNodes.Query(Index(geometries.ToArray()), search, predicate, out _, out _).ToHashSet();
         var expected = geometries.Where(g => Prepared.Plainly(predicate, search, g)).ToHashSet();
 
         Assert.True(expected.SetEquals(found), $"{predicate}: {expected.Count} expected, {found.Count} found");
@@ -168,6 +168,56 @@ public class SpatialQueryTests
     public void Query_Predicate_default_is_None()
     {
         Assert.Equal(SpatialPredicate.None, default(SpatialPredicate));
+    }
+
+    // ---- Indices: the way back to the user's own data ----------------------------------------
+
+    [Fact]
+    public void Indices_are_positions_in_the_spread_SpatialIndex_was_given_nulls_and_empties_counted()
+    {
+        var geometries = new Geometry?[] { Pt(0, 0), null, G("POINT EMPTY"), Pt(10, 0), Pt(20, 0) };
+        var index = new SpatialIndexNode().Update(geometries, out _, out _);
+
+        var near = IndexNodes.Nearest(index, Pt(11, 0), 2, 0, out var nearIndices, out _);
+        Assert.Equal(new[] { 3, 4 }, nearIndices.ToArray());
+        Assert.Same(geometries[3], near[0]);
+
+        var found = IndexNodes.Query(index, G("POLYGON ((-1 -1, 1 -1, 1 1, -1 1, -1 -1))"), SpatialPredicate.Intersects, out var queryIndices, out _);
+        Assert.Single(found);
+        Assert.Equal(new[] { 0 }, queryIndices.ToArray());
+    }
+
+    [Fact]
+    public void Indices_follow_the_results_one_for_one_for_every_predicate()
+    {
+        var geometries = Corpus(new Random(7), 400);
+        var index = Index(geometries.ToArray());
+        var search = G("POLYGON ((20 20, 70 25, 60 80, 15 60, 20 20))");
+        foreach (var predicate in Enum.GetValues<SpatialPredicate>())
+        {
+            var found = IndexNodes.Query(index, search, predicate, out var indices, out _);
+            Assert.Equal(found.Count, indices.Count);
+            for (var i = 0; i < found.Count; i++)
+                Assert.Same(geometries[indices[i]], found[i]);
+        }
+    }
+
+    [Fact]
+    public void The_same_object_given_twice_is_found_twice_with_both_positions()
+    {
+        var shared = Pt(5, 5);
+        var index = new SpatialIndexNode().Update(new Geometry?[] { shared, Pt(50, 50), shared }, out _, out _);
+        IndexNodes.Query(index, G("POLYGON ((4 4, 6 4, 6 6, 4 6, 4 4))"), SpatialPredicate.Intersects, out var indices, out _);
+        Assert.Equal(new[] { 0, 2 }, indices.OrderBy(i => i).ToArray());
+    }
+
+    [Fact]
+    public void An_index_built_elsewhere_gives_minus_one()
+    {
+        var tree = new STRtree<Geometry>();
+        tree.Insert(Pt(0, 0).EnvelopeInternal, Pt(0, 0));
+        IndexNodes.Nearest(tree, Pt(1, 1), 1, 0, out var indices, out _);
+        Assert.Equal(new[] { -1 }, indices.ToArray());
     }
 
     // ---- many points against one area: direction B ------------------------------------------
@@ -186,9 +236,9 @@ public class SpatialQueryTests
             .Select(_ => Pt(random.NextDouble() * 420 - 10, random.NextDouble() * 140 - 70)).ToArray();
         var index = Index(points);
 
-        IndexNodes.Query(index, area, SpatialPredicate.Contains, out _);   // warm up
+        IndexNodes.Query(index, area, SpatialPredicate.Contains, out _, out _);   // warm up
         var clock = Stopwatch.StartNew();
-        var inside = IndexNodes.Query(index, area, SpatialPredicate.Contains, out var candidates);
+        var inside = IndexNodes.Query(index, area, SpatialPredicate.Contains, out _, out var candidates);
         clock.Stop();
 
         Assert.Equal(points.Count(p => area.Contains(p)), inside.Count);

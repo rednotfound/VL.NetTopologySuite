@@ -99,12 +99,15 @@ public class SpatialIndexNode
 
     static STRtree<Geometry> Build(Geometry?[] geometries, out int indexed)
     {
-        var tree = new STRtree<Geometry>();
+        // An IndexedTree, so Query and Nearest can give each find's position in this spread
+        // (nulls and empties counted, so the position matches the user's own spreads).
+        var tree = new IndexedTree();
         indexed = 0;
-        foreach (var geometry in geometries)
+        for (var i = 0; i < geometries.Length; i++)
         {
+            var geometry = geometries[i];
             if (geometry is null || geometry.IsEmpty) continue;
-            tree.Insert(geometry.EnvelopeInternal, geometry);
+            tree.Add(geometry, i);
             indexed++;
         }
         // Explicit, so the work happens here and not inside the first Query. NTS permits this

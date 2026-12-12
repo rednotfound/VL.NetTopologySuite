@@ -114,6 +114,21 @@ of the help patch becomes one node. An enum pin, as VL's own choice pins.
   PostGIS do; the patch skips it with Count + 1), or leave out geometries equal to it
   (Shapely's `exclusive`), which is right for "nearest OTHER shop" and surprising otherwise.
 
+## 4a. Indices, added after the first real-data patch (2026-12-12)
+
+`Example Ask a world map what is under the mouse` (Natural Earth's 177 countries and 7342 cities)
+found the country under the mouse and the nearest cities, and then had no way to name them: Query
+and Nearest gave geometries, and the names sat in a separate spread. Shapely's `STRtree.query` and
+`query_nearest` answer with indices for exactly this reason. So both nodes gained an `Indices`
+output: where each find sat in the spread given to SpatialIndex (nulls and empties counted). In a
+patch, `GetSlice` in a ForEach turns them into the user's own data, a name or a record.
+
+An added output keeps every saved link. The index pin stays `STRtree<Geometry>`: SpatialIndex
+builds an `IndexedTree`, a subclass that keeps each geometry's position by reference; a tree built
+some other way gives -1. Tests: positions with nulls, one-for-one with every predicate, the same
+object given twice, a foreign tree (negative-tested: reversing the indices turns a test red), and
+`WorldHelpDataTests` holds the patch's data in step (names line up, Tokyo is in Japan).
+
 ## 5. Tests and help
 
 - `NearestTests`: order nearest first, Count beyond the index, Max Distance, empty, null, self at 0,
