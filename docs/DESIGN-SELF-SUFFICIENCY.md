@@ -1,6 +1,6 @@
 # Step 4: self-sufficiency — Triangulate, Delaunay, Transform (Matrix), SetCoordinates, OffsetCurve
 
-Status: **proposal** (2026-12-12). ROADMAP "Position and direction", step 4. The rule: wrap a node
+Status: **built** (2026-12-12), section 5. ROADMAP "Position and direction", step 4. The rule: wrap a node
 another package already has when a map workflow would otherwise leave `Geometry`
 (ROADMAP "When to wrap something another package already has").
 
@@ -53,3 +53,62 @@ Every one of them leaves `Geometry` (Float32, no holes or SRID). VL.Globe fills 
 - **D3 `Delaunay`'s Edges.** Keep the extra output, or give triangles only.
 - **D4 Help patches.** One patch for both triangulations and one for moving vertices, or one patch
   for all five nodes.
+
+Decided the same day:
+- **D1:** build it and state the precision in the tooltip.
+- **D3:** keep Edges.
+- **D4:** two HowTos.
+- **D2:** the maintainer asked how VL handles it ("我记得vl社区也有专门的对应方式才对，没有的话说明我们的节点设计有问题").
+  - The Gray Book, "Loops": "In case of a ForEach loop the number of its iterations is then
+    determined by the lowest of the slice-counts of all incoming spreads". CoreLib's Zip does the same.
+  - So the shortest wins. A geometry cannot shrink, so the vertices beyond the given coordinates stay
+    where they were. The node matches the convention.
+  - In the usual patch the counts are equal anyway: Coordinates, then a ForEach, then SetCoordinates.
+
+## 5. Built (2026-12-12)
+
+- Nodes:
+  - `OperationNodes.Triangles.cs`: Triangulate and Delaunay.
+  - `OperationNodes.Affine.cs`: Transform (Matrix).
+  - `GeometryNodes.Inspection.cs`: SetCoordinates, beside Coordinates.
+  - `OperationNodes.Lines.cs`: OffsetCurve.
+- Tests:
+  - `SelfSufficiencyTests` has 20 tests.
+  - Ring closure is negative-tested: switching it off turns its test red.
+  - `RobustnessTests` covered the new nodes on day one and found one more throw: a polygon with no
+    area made the triangulator throw `OverflowException`. Such a polygon is now skipped, after the
+    repair, because a bowtie's two halves cancel to area 0 before it.
+- Help:
+  - `HowTo Fill an area with triangles` shows a park with a pond, and a Delaunay mesh of random
+    points with its edges.
+  - `HowTo Move the vertices of a geometry` has three cells:
+    - a house turned a quarter by `TransformSRT` → `Transform (Matrix)`;
+    - a line bent by a ForEach (y + x·x·0.05) → `SetCoordinates`;
+    - a road and its two kerbs, at ±1.
+  - Each was seen in vvvv. The third cell was seen through a scratch copy scrolled up.
+  - The Explanation has a new section, "meshes and moving vertices".
+
+### Review against the vvvv-node-design skill
+
+| Node | Inputs | Outputs | Finding |
+|---|---|---|---|
+| Triangulate | Geometry | Triangles (spread) | Like Voronoi's Cells. Lines and points give nothing, said in the tooltip |
+| Delaunay | Points (geometry) | Triangles (spread), Edges (geometry) | Points is a Geometry, like Voronoi's and ConcaveHull's |
+| Transform (Matrix) | Geometry, Transformation | Output | The VL `Matrix` pin name, as Skia's Transform layer. Unconnected = identity |
+| SetCoordinates | Geometry, Coordinates (spread) | Output | Coordinates' counterpart, in the same category. The ForEach rule on counts |
+| OffsetCurve | Geometry, Distance | Output | Buffer's shape. Left is positive (NTS, Shapely's offset_curve) |
+
+- **One job, no hidden effects:** all five are pure. None holds state or touches anything else.
+- **Static:** none holds a resource. The heaviest is the Delaunay of 7,342 points, at 83 ms.
+  Hundreds of points fit in a frame; thousands go in a Cache region, as for Voronoi.
+- **Never throws, never null, never slow:** `RobustnessTests` holds it for every geometry pin. The
+  vertex counts stop at `Defaults.MaxVertices`.
+- **Copying:** all five copy:
+  - `AffineTransformation` copies.
+  - `SetCoordinates` copies the input, then reads the values out of the given coordinates.
+  - The triangulators and `OffsetCurve` build new geometries.
+- **Names:**
+  - `SetCoordinates` follows VL's Set prefix for a value with one field changed, as `SetSRID`.
+  - `Transform (Matrix)` is a version, because the node takes VL's matrix rather than six numbers.
+  - The editor hides the version, so the help note names it in full.
+- No link-breaking change is pending.

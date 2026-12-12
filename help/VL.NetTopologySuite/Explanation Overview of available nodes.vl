@@ -2065,6 +2065,108 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
+          <Pad Id="QzW6dclGhcgYsIVb2Xwkpn" Bounds="640,2320,560,30" ShowValueBox="true" isIOBox="true" Value="NetTopologySuite.Operation - meshes and moving vertices">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">14</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2370,75,19" Id="OoylHhqIhIImWY7ZAWSCDk">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Triangulate" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="UBruW71bKsueTxqZCPxPAq" Name="Geometry" Kind="InputPin" />
+            <Pin Id="NPKE4qFlVj06r95DsvQsxw" Name="Triangles" Kind="OutputPin" />
+          </Node>
+          <Pad Id="AaqVnGmTd4wYnsQy1JI8qA" Bounds="830,2372,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; A polygon filled with triangles, its holes left out.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2405,65,19" Id="Jc3awZv1jMb1BCCyo26Cod">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Delaunay" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="H7ZlmXvGE3ePmWC3GBQiEi" Name="Points" Kind="InputPin" />
+            <Pin Id="JAOjNS2BoQTeMHKv9wu3Dl" Name="Triangles" Kind="OutputPin" />
+          </Node>
+          <Pad Id="TLejHnUsSM10g5o65rmPs0" Bounds="830,2407,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Points joined into a mesh of triangles.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2440,115,19" Id="CBGlRaJ53Ro5IxPd5Plutz">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Transform (Matrix)" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="FWnro059jiXcWe3Jd0wjxU" Name="Geometry" Kind="InputPin" />
+            <Pin Id="PGUeXXZ06oFCH7YmiwHRdf" Name="Transformation" Kind="InputPin" />
+            <Pin Id="R9oZn0VK7fAVXsgdnEMN3q" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Pad Id="IAJlRkA5WPyRk3uLeuaXwa" Bounds="830,2442,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Moved by a VL matrix (Float32; Rotate keeps double).">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2475,100,19" Id="L7S452vLnAVZY7sXEWAhcD">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="SetCoordinates" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="FRRvTFuy6vD3QA4TC8VIBh" Name="Geometry" Kind="InputPin" />
+            <Pin Id="ReKftktPiPABpeorzMOoH8" Name="Coordinates" Kind="InputPin" />
+            <Pin Id="AyJ5Ie2tPxqUL8JjETQNcR" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Pad Id="PKPF67entHEUi3u9g718Tn" Bounds="830,2477,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; The same shape, each vertex at a new place.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2510,80,19" Id="DIPpJRniAfu8oLjeVe6FJw">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="OffsetCurve" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="Q1zci6sCEKMIx6EaIgrfiR" Name="Geometry" Kind="InputPin" />
+            <Pin Id="ByWXJIJjvyvMNcGCdtzafC" Name="Distance" Kind="InputPin" />
+            <Pin Id="QOT3i2pFwJJK31OcZrlLGp" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Pad Id="DX1jFKp6E1JqNz2RJO4gqG" Bounds="830,2512,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; A line shifted sideways: left positive, right negative.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
         </Canvas>
         <Patch Id="QOXrUnHDAbnOxiNgCfIC4c" Name="Create" />
         <Patch Id="LshNVEcTy7TgmBOYa4DXLq" Name="Update" />

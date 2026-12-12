@@ -43,6 +43,8 @@
 		<VLDocument link="HowTo Scatter points in an area.vl" tags="randompoints,random,scatter,sample,points,seed,count,inside,area,polygon,particles,trees,operation" />
 		<VLDocument link="HowTo Turn lines into areas.vl" tags="polygonize,linemerge,split,cut,blade,lines,areas,blocks,streets,river,join,merge,pieces,network,osm,dangles,noding,operation" />
 		<VLDocument link="HowTo Divide an area among points.vl" tags="voronoi,thiessen,cells,nearest,catchment,service,area,maximuminscribedcircle,inscribed,label,polylabel,poleofinaccessibility,center,operation" />
+		<VLDocument link="HowTo Fill an area with triangles.vl" tags="triangulate,triangulation,triangles,tessellate,tessellation,mesh,earcut,fill,delaunay,constrained,holes,gpu,stride,operation" />
+		<VLDocument link="HowTo Move the vertices of a geometry.vl" tags="transform,matrix,affine,setcoordinates,coordinates,vertices,noise,deform,animate,morph,offsetcurve,offset,parallel,kerb,road,side,operation" />
 	</Topic>
 	<Topic title="Features">
 		<VLDocument link="HowTo Attach attributes to a geometry.vl" tags="feature,attributes,properties,dictionary,add,split,getattribute,attribute,property,geojson,mapsui,ntsfeature" />
