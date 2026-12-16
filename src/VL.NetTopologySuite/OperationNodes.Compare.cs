@@ -148,11 +148,11 @@ public static partial class OperationNodes
     /// Two geometries drawn differently compare equal with EqualsExact after Normalize.
     /// Shells come out clockwise; use Orient for a winding such as GeoJSON's.
     /// </remarks>
-    public static Geometry Normalize(Geometry? input)
+    public static Geometry Normalize(Geometry? geometry)
     {
-        if (input is null) return Overlays.Nothing();
-        try { return input.Normalized(); }
-        catch (Exception) { return input; }
+        if (geometry is null) return Overlays.Nothing();
+        try { return geometry.Normalized(); }
+        catch (Exception) { return geometry; }
     }
 
     // NTS has no one-call orient (D4). Shapely's orient_polygons(exterior_cw=False): shells
@@ -166,13 +166,13 @@ public static partial class OperationNodes
     /// <remarks>
     /// Counter-clockwise outer rings by default, as GeoJSON wants. Lines and points are left as they are.
     /// </remarks>
-    /// <param name="input">The geometry.</param>
+    /// <param name="geometry">The geometry.</param>
     /// <param name="clockwise">True for clockwise outer rings, counter-clockwise holes.</param>
-    public static Geometry Orient(Geometry? input, bool clockwise = false)
+    public static Geometry Orient(Geometry? geometry, bool clockwise = false)
     {
-        if (input is null) return Overlays.Nothing();
-        try { return Oriented(input, !clockwise); }
-        catch (Exception) { return input; }
+        if (geometry is null) return Overlays.Nothing();
+        try { return Oriented(geometry, !clockwise); }
+        catch (Exception) { return geometry; }
     }
 
     private static Geometry Oriented(Geometry g, bool shellCcw)
