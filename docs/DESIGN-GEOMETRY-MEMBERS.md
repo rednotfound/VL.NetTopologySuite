@@ -178,6 +178,6 @@ The review against the vvvv-node-design skill:
 - vvvv hides the version in parentheses on a node's face: `Relate (Pattern)` reads `Relate`. Its
   readout is labelled `Relate (Pattern)` so the two can be told apart.
 - Not done:
-  - the Explanation patch does not list the 12 nodes yet;
+  - (done in the next commit: the Explanation lists the 12, in two sections with a Low flag each)
   - F1 not pressed by hand;
   - the full picture suite not run, only the five patches.

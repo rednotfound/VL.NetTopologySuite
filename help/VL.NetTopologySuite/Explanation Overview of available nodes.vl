@@ -2167,6 +2167,250 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
+          <Pad Id="JTLeqDDHLtf0eJ8u8FnTCO" Bounds="60,2320,560,30" ShowValueBox="true" isIOBox="true" Value="NetTopologySuite.Operation - comparing and winding">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">14</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2370,62,19" Id="AP2i67042iPgzUW4Eq1ibt">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Equals" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="UCrdDXZBkeHBa9z3Og7pSs" Name="A" Kind="InputPin" />
+            <Pin Id="UKUzYvUOsOsis373jiCdV9" Name="B" Kind="InputPin" />
+            <Pin Id="G9EPKrkMbGOmA2wSzdUBUj" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="FrYJuoAJfHu9t9OazUKJkR" Bounds="250,2372,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; The same points, however the shape is drawn.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2405,97,19" Id="MNZUQA3jdtaylWfWTqoDlC">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="EqualsExact" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="JreQqozICmqZZnltdZFmyu" Name="A" Kind="InputPin" />
+            <Pin Id="GR9hdBCoDXA6A33LythmBN" Name="B" Kind="InputPin" />
+            <Pin Id="DMyRsAVNWRmeet5zOlID7o" Name="Tolerance" Kind="InputPin" />
+            <Pin Id="U2eI8qMIGZSIAoX1Nj2SPd" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="BsWOx42jV6C773gsdAsQUl" Bounds="250,2407,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; The same vertices in the same order, Z included.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2440,132,19" Id="AOqtd2j2bahz5LTHmhecDk">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Relate (Pattern)" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="Gog13zhmXchrwyAzBqwdOV" Name="A" Kind="InputPin" />
+            <Pin Id="HMyzywzhazXTAXFrkvPkD2" Name="B" Kind="InputPin" />
+            <Pin Id="RbJXCjgv2h9dpl1aWzdrZK" Name="Pattern" Kind="InputPin" />
+            <Pin Id="Gev0jv6vVUHXwNU608ZttP" Name="Result" Kind="OutputPin" />
+            <Pin Id="F2dy4RqA8ddTtrJnJvalMZ" Name="Success" Kind="OutputPin" />
+            <Pin Id="FBEdqxOSY0MGDAp38JLTx5" Name="Error Message" Kind="OutputPin" />
+          </Node>
+          <Pad Id="IpnGlOZL362d5MVyN5MSwU" Bounds="250,2442,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Shows as Relate: does a pattern like T*F**F*** match?">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2475,132,19" Id="EsDPDFIeGaC5OSxj7isFYl">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="ContainsProperly" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="Cw7QhWRpmEoqgbdYprgAUO" Name="A" Kind="InputPin" />
+            <Pin Id="VJSKKcEh9Tv1mjoFF8zWVu" Name="B" Kind="InputPin" />
+            <Pin Id="Euvkg9AISekEDCs3ctcSRt" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="BF1gr4a29GOr7vZyC8wO2Z" Bounds="250,2477,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; B inside A without touching A's edge.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2510,83,19" Id="H71bvZAfi2qqw3iklbtPkI">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Normalize" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="QutbRpQTNitILPH9E7X9bj" Name="Geometry" Kind="InputPin" />
+            <Pin Id="Mp33NmyAEwyGPNVJzO8Vb5" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Pad Id="SfiO68XSE1snIpXHkKtyrT" Bounds="250,2512,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; The vertices in one standard order, for comparing.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,2545,62,19" Id="NEQhOZ7v7Y3PPdD2vPrm04">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Orient" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="R3nf96VUHayEgjSVznagId" Name="Geometry" Kind="InputPin" />
+            <Pin Id="Qed7YGgl0Bg8ExQ6mDXRiu" Name="Clockwise" Kind="InputPin" />
+            <Pin Id="PjaymGxD9jp79zANt2ozEk" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Pad Id="TxRGFH2ZchFUoCeyO273ab" Bounds="250,2547,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Outer rings counter-clockwise, holes clockwise: GeoJSON.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="CitewToVSXZJDrMZ0U3EME" Bounds="640,2570,560,30" ShowValueBox="true" isIOBox="true" Value="NetTopologySuite.Geometry - rings, Z and dimension">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">14</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2620,76,19" Id="PoDL2DazGb0roRftH8bcGt">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="IsClosed" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="S7PCumNniMcxXWCeb6Vjal" Name="Geometry" Kind="InputPin" />
+            <Pin Id="OJ3mFizirbYoVjrkj5N8FC" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="QpwjFMJOOk9Lh8Ui4Z1K5W" Bounds="830,2622,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; A line that ends where it starts.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2655,62,19" Id="NiI9uWy0l28cymL6Qre18T">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="IsRing" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="OV1BMJdFFpMZmyc8gY2iuH" Name="Geometry" Kind="InputPin" />
+            <Pin Id="GcfjPAsAD1DKkmCncVVEKa" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="Kbca20ziTyjHMe8zSnvAXs" Bounds="830,2657,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Closed, and not crossing itself.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2690,55,19" Id="HTr0SgizRGSCDJGioZ4YhU">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="IsCCW" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="UwDX5LnPrDkyE7Q2zZD8Zk" Name="Geometry" Kind="InputPin" />
+            <Pin Id="DVrsRJHQav0ZEdWCPez5Gc" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="HgEx5HYfvv8sht9u4HmFZj" Bounds="830,2692,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; The outer ring runs counter-clockwise, y north.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2725,48,19" Id="BEisT8624tAmr9jIqztSLX">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="HasZ" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="EyTW4EC5Flv8Bmswha0err" Name="Geometry" Kind="InputPin" />
+            <Pin Id="O3y6QL4YKI7asjhtiScMBY" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="Fld2r19DUYcxOua1cXLNet" Bounds="830,2727,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; Any vertex with a height.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2760,83,19" Id="LvUinq3dmLJs319xCwtd57">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Dimension" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="TqGkZL64OHAf37w5V6aT6u" Name="Geometry" Kind="InputPin" />
+            <Pin Id="IVL8aMnaIEqqeXGZh5PWB1" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="UqcvuzbAHaf8b23Gys5vvm" Bounds="830,2762,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; 0 for points, 1 for lines, 2 for areas.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="640,2795,132,19" Id="TarbAvS6WGhUF7Ze9GYd8T">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="MinimumClearance" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">Low</p:HelpFocus>
+            <Pin Id="JaOZENeKBJ8OcihhbJwaxc" Name="Geometry" Kind="InputPin" />
+            <Pin Id="V25oE93mAQU479HykKybtA" Name="Result" Kind="OutputPin" />
+            <Pin Id="VIEi7NoCMB9YqZUtoWG4xT" Name="Line" Kind="OutputPin" />
+          </Node>
+          <Pad Id="GZXgmfDU5Kp7LmKySk8hQr" Bounds="830,2797,375,26" ShowValueBox="true" isIOBox="true" Value="&lt; How far a vertex can move before the shape breaks.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
         </Canvas>
         <Patch Id="QOXrUnHDAbnOxiNgCfIC4c" Name="Create" />
         <Patch Id="LshNVEcTy7TgmBOYa4DXLq" Name="Update" />

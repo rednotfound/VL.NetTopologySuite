@@ -187,7 +187,7 @@ the shape in and uses our `Union` / `Buffer`.
    **Nodes built 2026-12-16** on `feature/geometry-members`: 12 nodes (115 in all), 994 tests;
    the maintainer chose `Equals`, a Success / Error Message pair for a bad pattern, Infinity for no
    clearance, and `Orient`. Help written the same day: two new HowTos, and cells added to Test how
-   geometries relate, Inspect a geometry and Work with Z. The Explanation patch does not list them yet.
+   geometries relate, Inspect a geometry and Work with Z; the Explanation lists them.
 
 Each item is designed against the `vvvv-node-design` skill before any code. Its tests and help patch
 follow the usual ladder.
