@@ -219,6 +219,38 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
+          <Pad Id="RdCGzK49PeXcD9RmBIpvwv" Comment="Pattern: A contains B" Bounds="130,720,90,15" ShowValueBox="true" isIOBox="true" Value="T*****FF*">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Node Bounds="60,760,110,19" Id="Ps1S1mShx9gXPkYKZNClke">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Relate (Pattern)" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
+            <Pin Id="ETskKgVwNJz25UxVX9xwWD" Name="A" Kind="InputPin" />
+            <Pin Id="RaxTltlqXO4IwEjeaYazpp" Name="B" Kind="InputPin" />
+            <Pin Id="JRePKEznS9TkZWXQz0hlOn" Name="Pattern" Kind="InputPin" />
+            <Pin Id="LEFlf02JYeREozc5Pqk7Jj" Name="Result" Kind="OutputPin" />
+            <Pin Id="NvC46uDf1dPYNMhg9sSPGU" Name="Success" Kind="OutputPin" />
+            <Pin Id="Jz8CMXIpQ2Q1Lvw8wgRvTM" Name="Error Message" Kind="OutputPin" />
+          </Node>
+          <Pad Id="DIkOa48LrUNMQT0ESVuCwV" Comment="Relate (Pattern)" Bounds="60,800,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="I4IrAURzLMRDU9hpzivwf2" Comment="Success" Bounds="210,800,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="GMNSoRBHFDjebGn3O0kH05" Comment="Error Message" Bounds="320,800,100,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="545,760,110,19" Id="Iy6TqyN5JAufPbEnUNQE6e">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="ContainsProperly" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
+            <Pin Id="PcL5u0HjZ9uLuYd5fBeoIj" Name="A" Kind="InputPin" />
+            <Pin Id="A1RZFycEo6lC32960oRh2K" Name="B" Kind="InputPin" />
+            <Pin Id="KSGEnGRJpfaP4RwRVwpcNQ" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="AqJQECadQIUPMDf0d5DQs3" Comment="A contains B, off its edge" Bounds="545,800,35,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="ODHSMvGymz9NpSt6Dq94Yf" Name="Create" />
         <Patch Id="Uw8Q6Hdb5CJv1b6XXd69ql" Name="Update" />
@@ -258,6 +290,15 @@
         <Link Id="GWkiF1arfaKos7M2BETfiV" Ids="Eb4NcL85MXGklS3RsB48Ok,BWLn0Ve8KoKYjWMjS52Wbu" />
         <Link Id="V2Rxns77k4PKRoFSxH0AaV" Ids="T4f8Q8yKTSXf6jBBcxMwfr,UvHXbNtEq1VX0vXFtvzk6z" />
         <Link Id="IcRRnBvKrmaKq7voA6aLA8" Ids="I5lCyyZynIYwX6EXyNWHba,GuNRCDFIpF26LPt2ymHmwI" />
+        <Link Id="Fv6E0YxuKnBdYLPAa84rV8" Ids="Eb4NcL85MXGklS3RsB48Ok,ETskKgVwNJz25UxVX9xwWD" />
+        <Link Id="CC49R5HHQqDcBGIdBO55Mx" Ids="T4f8Q8yKTSXf6jBBcxMwfr,RaxTltlqXO4IwEjeaYazpp" />
+        <Link Id="TIltoX1kEOEK46uw9LG347" Ids="RdCGzK49PeXcD9RmBIpvwv,JRePKEznS9TkZWXQz0hlOn" />
+        <Link Id="C9V8ASMoPctfku1cvPlgdq" Ids="LEFlf02JYeREozc5Pqk7Jj,DIkOa48LrUNMQT0ESVuCwV" />
+        <Link Id="KynypRzABJBLZMiAKmBCvq" Ids="NvC46uDf1dPYNMhg9sSPGU,I4IrAURzLMRDU9hpzivwf2" />
+        <Link Id="S3q3swGz5q5CCQ5OvIm3nZ" Ids="Jz8CMXIpQ2Q1Lvw8wgRvTM,GMNSoRBHFDjebGn3O0kH05" />
+        <Link Id="SGsZk90vX7FP56gsp8Lbkk" Ids="Eb4NcL85MXGklS3RsB48Ok,PcL5u0HjZ9uLuYd5fBeoIj" />
+        <Link Id="TgFWtVD3qhdHKS6k0pWBue" Ids="T4f8Q8yKTSXf6jBBcxMwfr,A1RZFycEo6lC32960oRh2K" />
+        <Link Id="R2cUUcaGkRpQpYAZVpkXAz" Ids="KSGEnGRJpfaP4RwRVwpcNQ,AqJQECadQIUPMDf0d5DQs3" />
       </Patch>
     </Node>
   </Patch>

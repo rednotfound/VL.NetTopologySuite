@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Compiles every help patch headlessly with vvvvc and checks that this package's nodes RESOLVED.
 
@@ -134,6 +134,18 @@ $OurNodes = @{
     'Transform (Matrix)' = 'OperationNodes\.TransformMatrix\('
     'SetCoordinates'     = 'GeometryNodes\.SetCoordinates\('
     'OffsetCurve'        = 'OperationNodes\.OffsetCurve\('
+    'Equals'             = 'OperationNodes\.EqualsTopologically\('
+    'EqualsExact'        = 'OperationNodes\.EqualsExact\('
+    'Relate (Pattern)'   = 'OperationNodes\.RelatePattern\('
+    'ContainsProperly'   = 'OperationNodes\.ContainsProperly\('
+    'Normalize'          = 'OperationNodes\.Normalize\('
+    'Orient'             = 'OperationNodes\.Orient\('
+    'IsClosed'           = 'GeometryNodes\.IsClosed\('
+    'IsRing'             = 'GeometryNodes\.IsRing\('
+    'IsCCW'              = 'GeometryNodes\.IsCCW\('
+    'HasZ'               = 'GeometryNodes\.HasZ\('
+    'Dimension'          = 'GeometryNodes\.Dimension\('
+    'MinimumClearance'   = 'GeometryNodes\.MinimumClearance\('
     'FromSKPath'         = 'GeometryNodes\.FromSKPath\('
     'FromSKPath (Lines)' = 'GeometryNodes\.FromSKPathLines\('
     'ToSKPath'           = 'GeometryNodes\.ToSKPath\('

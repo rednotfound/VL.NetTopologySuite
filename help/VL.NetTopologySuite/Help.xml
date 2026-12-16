@@ -17,10 +17,10 @@
 		<VLDocument link="HowTo Make a shape.vl" tags="shape,rectangle,box,circle,ellipse,polygon,hexagon,regularpolygon,arc,sector,pie,anchor,position,size,radius,skia" />
 		<VLDocument link="HowTo Group geometries.vl" tags="geometrycollection,multipoint,multilinestring,multipolygon,collection,group,parts,geometries,cons,spread" />
 		<VLDocument link="HowTo Draw a geometry.vl" tags="draw,editor,geometryeditor,sketch,mouse,window,extension,wkt,polygon,hole,multipolygon,collection,snap,shortcut,srid,crs,epsg,4326,wgs84,lonlat,longitude,latitude,degrees,area,proj" />
-		<VLDocument link="HowTo Work with Z.vl" tags="z,3d,height,coordinatez,split,includez,wkt,ordinate,nan" />
+		<VLDocument link="HowTo Work with Z.vl" tags="z,3d,height,coordinatez,split,includez,wkt,ordinate,nan,hasz" />
 	</Topic>
 	<Topic title="Inspecting">
-		<VLDocument link="HowTo Inspect a geometry.vl" tags="inspect,geometrytype,isempty,srid,area,length,centroid,bounds,envelope,numpoints,issimple,interiorpoint,boundary,outlines,rings,readers,geometry" />
+		<VLDocument link="HowTo Inspect a geometry.vl" tags="inspect,geometrytype,isempty,srid,area,length,centroid,bounds,envelope,numpoints,issimple,interiorpoint,boundary,outlines,rings,readers,geometry,dimension,minimumclearance,clearance,robustness,precision" />
 		<VLDocument link="HowTo Say which CRS a geometry is in.vl" tags="setsrid,srid,crs,epsg,label,coordinatesystem,referencesystem,4326,28992,reproject,proj,geometryfactory" />
 	</Topic>
 	<Topic title="Formats">
@@ -31,11 +31,13 @@
 	<Topic title="Combining and testing">
 		<VLDocument link="HowTo Buffer a geometry.vl" tags="buffer,grow,shrink,offset,intersection,operation,units,segments" />
 		<VLDocument link="HowTo Combine two geometries.vl" tags="union,unionspread,merge,dissolve,intersection,difference,symmetricdifference,overlay,combine,cut,operation,area" />
-		<VLDocument link="HowTo Test how geometries relate.vl" tags="intersects,contains,within,touches,crosses,overlaps,covers,coveredby,relate,de9im,predicate,inside,overlap,boolean,operation" />
+		<VLDocument link="HowTo Test how geometries relate.vl" tags="intersects,contains,within,touches,crosses,overlaps,covers,coveredby,relate,de9im,predicate,inside,overlap,boolean,operation,pattern,relatepattern,containsproperly,matrix" />
+		<VLDocument link="HowTo Compare two geometries.vl" tags="equals,equalsexact,normalize,compare,same,identical,duplicate,dedupe,topological,exact,tolerance,order,vertices,operation" />
 		<VLDocument link="HowTo Measure distance.vl" tags="distance,nearest,nearestpoints,closest,gap,iswithindistance,measure,operation,units" />
 	</Topic>
 	<Topic title="Reshaping">
 		<VLDocument link="HowTo Simplify and densify a geometry.vl" tags="simplify,densify,vertices,segmentize,spacing,simplification,douglaspeucker,topologypreserving,generalize,generalise,tolerance,thin,coastline,track,operation" />
+		<VLDocument link="HowTo Turn the rings of a polygon.vl" tags="orient,winding,ccw,iscw,isccw,clockwise,counterclockwise,ring,isring,isclosed,closed,geojson,rfc7946,righthand,holes,order,operation" />
 		<VLDocument link="HowTo Fix an invalid geometry.vl" tags="makevalid,valid,invalid,isvalid,fix,repair,bowtie,selfintersection,hole,geometryfixer,operation" />
 		<VLDocument link="HowTo Move, turn and resize a geometry.vl" tags="translate,rotate,scale,move,turn,resize,mirror,affine,transform,offset,center,cycles,operation" />
 		<VLDocument link="HowTo Walk along a line.vl" tags="interpolate,substring,locate,project,linearreferencing,along,fraction,position,animate,path,route,snap,gps,progress,lfo,operation" />

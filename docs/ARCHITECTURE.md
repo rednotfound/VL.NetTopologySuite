@@ -1011,7 +1011,9 @@ them in three tiers by user expectation; **tier 1 landed on 2026-11-07** (55 nod
 
 **Re-drawn 2026-12-12, with a second question: is raw NTS actually awkward in VL?** A pure member
 of `Geometry` that returns a value is fine raw. Its only cost is showing the library's own nodes.
-These stay raw, and one help patch teaches the way in:
+**Reversed 2026-12-16 by the maintainer: these are wrapped too** (ROADMAP step 5). Raw costs the
+user a direct NetTopologySuite reference, a category one letter from ours, and every guarantee this
+package tests for. The list as it stood:
 - `Dimension`, `IsCCW`, `IsClosed`, `IsRing`
 - `EqualsTopologically`, `Normalized`
 - `Relate(g, pattern)`, `MinimumClearance`

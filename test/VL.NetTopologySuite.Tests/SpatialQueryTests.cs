@@ -153,6 +153,7 @@ public class SpatialQueryTests
     [InlineData(SpatialPredicate.Touches)]
     [InlineData(SpatialPredicate.Crosses)]
     [InlineData(SpatialPredicate.Overlaps)]
+    [InlineData(SpatialPredicate.ContainsProperly)]
     public void Query_with_a_predicate_answers_as_the_predicate_node_on_every_geometry(SpatialPredicate predicate)
     {
         var geometries = Corpus(new Random(7), 400);

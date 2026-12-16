@@ -147,6 +147,16 @@
             </p:ValueBoxSettings>
           </Pad>
           <Pad Id="KolqwvbUOyy0ypv006GsLc" Comment="Point" Bounds="62,521,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,760,45,19" Id="EPMvSEhhJsyek6NAKq0KRO">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="HasZ" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
+            <Pin Id="Tvq2WE8rXwCOxtpzl8sBmo" Name="Geometry" Kind="InputPin" />
+            <Pin Id="TKvFHFKd3lYEoC3RO7avcH" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="Jz2qHxKwyo9J78it4XcTgT" Comment="Has Z" Bounds="60,800,35,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="GCY9rXlNHfiZm5mzUDunRU" Name="Create" />
         <Patch Id="OusLXOBGDNVys7ZPsKwRlW" Name="Update" />
@@ -168,6 +178,8 @@
         <Link Id="BWeahB160UI7HBT1dbsZsx" Ids="KSNoPFVHfuBXWi2MwUzA5C,I1W0SJU4wdlF3FOCZPIvbB" />
         <Link Id="PJW22rnU0QCxFRXMRLz4XR" Ids="LqtPCNg0gs6ZjmRwTJpnRn,NJv1yLfSKaC4gkASfneG53" />
         <Link Id="LpkoVxFwGKu4z9BPzZXhRB" Ids="EYnMZmzqfJXGPaHrK0srH6,KolqwvbUOyy0ypv006GsLc" />
+        <Link Id="Hd5CgOtO5O5Hj9ETK2GWtp" Ids="EYnMZmzqfJXGPaHrK0srH6,Tvq2WE8rXwCOxtpzl8sBmo" />
+        <Link Id="VdXHJypCshRZfgpqo2zN3P" Ids="TKvFHFKd3lYEoC3RO7avcH,Jz2qHxKwyo9J78it4XcTgT" />
       </Patch>
     </Node>
   </Patch>

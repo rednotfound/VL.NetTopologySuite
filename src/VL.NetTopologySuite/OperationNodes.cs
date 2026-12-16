@@ -430,10 +430,9 @@ public static partial class OperationNodes
     // The DE-9IM intersection matrix as its nine-character string, for the relationship questions
     // that have no named predicate. Each character says what the intersection of one part of A
     // (interior, boundary, exterior) with one part of B has: F for nothing, 0 for points, 1 for
-    // lines, 2 for areas. Two overlapping squares give "212101212". A pattern test against this
-    // string with wildcards (NTS's IntersectionMatrix.Matches) is left raw: the five named
-    // predicates above cover nearly every question a patch asks, and VL has string nodes for the
-    // rest.
+    // lines, 2 for areas. Two overlapping squares give "212101212". The pattern test with
+    // wildcards is Relate (Pattern), in OperationNodes.Compare.cs (ROADMAP step 5, 2026-12-16;
+    // until then it was left raw).
 
     /// <summary>
     /// Returns how two geometries relate as the nine-character DE-9IM string.

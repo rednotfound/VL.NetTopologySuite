@@ -39,5 +39,5 @@ public class PinCoverageTests
         Assert.Equal(PinCountAt20261212, Pins().ToList().Count);
     }
 
-    const int PinCountAt20261212 = 212;   // 182, then the bridge's 9, then Nearest's 4 and Query's Predicate, then step 3's 8, then step 4's 8
+    const int PinCountAt20261212 = 231;   // 182, then the bridge's 9, then Nearest's 4 and Query's Predicate, then step 3's 8, then step 4's 8, then step 5's 19
 }
