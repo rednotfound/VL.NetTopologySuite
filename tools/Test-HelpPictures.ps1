@@ -63,15 +63,29 @@ if (-not ('HelpPictureDiff' -as [type])) {
     Add-Type -ReferencedAssemblies $refs @"
 using System; using System.Drawing; using System.Drawing.Imaging; using System.Runtime.InteropServices;
 public static class HelpPictureDiff {
+    static int[] Crop(int[] p, int width, int w, int h) {
+        if (width == w && p.Length == w * h) return p;
+        var c = new int[w * h];
+        for (int y = 0; y < h; y++) Array.Copy(p, y * width, c, y * w, w);
+        return c;
+    }
     static int[] Read(Bitmap b) {
         var d = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
         var p = new int[b.Width * b.Height]; Marshal.Copy(d.Scan0, p, 0, p.Length); b.UnlockBits(d); return p;
     }
     // The share of pixels that differ, in percent; writes a picture with them in red over a faded A.
-    public static double Compare(string a, string b, int threshold, string diffOut) {
+    // When the window changed size (the maintainer's choice, 2026-12-16, after vvvv's editor went
+    // from 1075 to 1303 px wide and turned 27 unchanged pictures red), the part both pictures share
+    // is compared, less the strip where the window's right and bottom edges moved: the frame and
+    // the title bar's buttons (they start 131 px from the right edge) sit at a different place.
+    public static double Compare(string a, string b, int threshold, string diffOut, out bool resized) {
         using var A = new Bitmap(a); using var B = new Bitmap(b);
-        if (A.Width != B.Width || A.Height != B.Height) return -1;
-        var pa = Read(A); var pb = Read(B); var outp = new int[pa.Length]; int n = 0;
+        resized = A.Width != B.Width || A.Height != B.Height;
+        int w = Math.Min(A.Width, B.Width) - (A.Width != B.Width ? 140 : 0);
+        int h = Math.Min(A.Height, B.Height) - (A.Height != B.Height ? 20 : 0);
+        if (w <= 0 || h <= 0) return 100;
+        int[] pa = Crop(Read(A), A.Width, w, h), pb = Crop(Read(B), B.Width, w, h);
+        var outp = new int[pa.Length]; int n = 0;
         for (int i = 0; i < pa.Length; i++) {
             int x = pa[i], y = pb[i];
             int d = Math.Abs(((x >> 16) & 255) - ((y >> 16) & 255)) + Math.Abs(((x >> 8) & 255) - ((y >> 8) & 255)) + Math.Abs((x & 255) - (y & 255));
@@ -79,7 +93,7 @@ public static class HelpPictureDiff {
             else { int g = (((x >> 16) & 255) + ((x >> 8) & 255) + (x & 255)) / 6 + 128; outp[i] = unchecked((int)0xFF000000) | (g << 16) | (g << 8) | g; }
         }
         if (n > 0 && diffOut != null) {
-            using var D = new Bitmap(A.Width, A.Height, PixelFormat.Format32bppArgb);
+            using var D = new Bitmap(w, h, PixelFormat.Format32bppArgb);
             var dd = D.LockBits(new Rectangle(0, 0, D.Width, D.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
             Marshal.Copy(outp, 0, dd.Scan0, outp.Length); D.UnlockBits(dd); D.Save(diffOut, ImageFormat.Png);
         }
@@ -130,16 +144,18 @@ try {
             if (-not (Test-Path $reference)) { $failures++; Write-Host ("  FAIL  {0}: no reference picture (run with -Update, then look at it)" -f $label) -ForegroundColor Red; continue }
             New-Item -ItemType Directory -Force $failDir | Out-Null
             $diff = Join-Path $failDir "$label - difference.png"
-            $share = [HelpPictureDiff]::Compare($reference, $shot, $Threshold, $diff)
+            $resized = $false
+            $share = [HelpPictureDiff]::Compare($reference, $shot, $Threshold, $diff, [ref]$resized)
+            $sizeNote = if ($resized) { ', window resized: the shared part compared' } else { '' }
             $allowed = if ($tolerances.ContainsKey($label)) { $tolerances[$label][0] } else { $Tolerance }
-            if ($share -lt 0 -or $share -gt $allowed) {
+            if ($share -gt $allowed) {
                 $failures++
                 Copy-Item $shot (Join-Path $failDir "$label - now.png") -Force
-                $why = if ($share -lt 0) { 'the window changed size' } else { '{0:N4}% of the pixels differ (allowed {1}%)' -f $share, $allowed }
+                $why = '{0:N4}% of the pixels differ (allowed {1}%){2}' -f $share, $allowed, $sizeNote
                 Write-Host ("  FAIL  {0}: {1}" -f $label, $why) -ForegroundColor Red
             } else {
                 if (Test-Path $diff) { Remove-Item $diff }
-                Write-Host ("  ok    {0} ({1:N2}%)" -f $label, $share) -ForegroundColor DarkGray
+                Write-Host ("  ok    {0} ({1:N2}%{2})" -f $label, $share, $sizeNote) -ForegroundColor DarkGray
             }
         }
         # A window in the reference that did not open this time (a slow start, or a renderer gone).
