@@ -152,4 +152,32 @@ The review against the vvvv-node-design skill:
   - Orient hands the input back unchanged when no ring turns, so object identity holds downstream.
   - Normalize and MinimumClearance's Line are copies, so the input is never shared.
 - Link-keeping: all twelve are new, and no existing pin changed.
-- Not yet done: help cells, F1 flags, vvvvc, Test-Patches, the pictures, a look in vvvv.
+- One finding, fixed in f1d0a3a: Normalize and Orient named their pin `Input`. Forty-four
+  one-geometry nodes call it `Geometry`; `a`/`b`, `line`, `points` and `area` are the only other
+  names in the package.
+- Not considered a problem:
+  - `Dimension` gives -1 for "none", as CoreLib's IndexOf gives -1 for "not found".
+  - `IsCCW`, `IsClosed` and `IsRing` give false for a kind they do not apply to, as in Shapely.
+- Open, for the maintainer: Query's `Predicate` enum has no ContainsProperly. Adding it would keep
+  every link, and it is the fastest prepared point-in-polygon test.
+
+## 5. Help (2026-12-16)
+
+- Two new patches: `HowTo Compare two geometries` (Equals, EqualsExact, Normalize) and
+  `HowTo Turn the rings of a polygon` (IsCCW, Orient, IsClosed, IsRing). Each has one introduction and no notes.
+- New cells were appended at the bottom of three hand-arranged patches. Nothing there was moved.
+  - `HowTo Test how geometries relate`: Relate (Pattern), ContainsProperly.
+  - `HowTo Inspect a geometry`: Dimension and MinimumClearance, reading the patch's `geometry`
+    slot as its other rows do.
+  - `HowTo Work with Z`: HasZ.
+- Checks:
+  - `vvvvc`: every new call is wired, read in the C#; no `default(`.
+  - Test-Patches: 65 pass, 3 negative tests fail as they must.
+  - Test-VLPatch: 111 of 111 nodes open a help patch on F1.
+  - Pictures taken with `-Update` for the five patches, and looked at. The values are right.
+- vvvv hides the version in parentheses on a node's face: `Relate (Pattern)` reads `Relate`. Its
+  readout is labelled `Relate (Pattern)` so the two can be told apart.
+- Not done:
+  - the Explanation patch does not list the 12 nodes yet;
+  - F1 not pressed by hand;
+  - the full picture suite not run, only the five patches.

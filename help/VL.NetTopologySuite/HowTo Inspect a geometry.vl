@@ -314,6 +314,7 @@
           <Pad Id="DFmA3I2bwyWkZ0GhKo1eEa" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="909,430" />
           <Pad Id="D4BpowuLPm3u1eNa0l1HEq" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="909,810" />
           <Pad Id="TAl0qNvQYUgt896JYtve05" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,1100" />
+          <Pad Id="K93L8dsrsrcn2aXEoCXnlV" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,1470" />
           <Node Bounds="53,1190,86,86" Id="Ke173sf4lTnLnSh61FeEZ0">
             <p:NodeReference LastCategoryFullName="Primitive" LastDependency="Builtin">
               <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
@@ -339,6 +340,28 @@
             <ControlPoint Id="SJkkiqlQZPqNDZJWdOJGwR" Bounds="67,1270" Alignment="Bottom" />
           </Node>
           <Pad Id="KiAHVqZ7grkOqASr7RYZ73" Comment="" Bounds="67,1320,190,132" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,1500,70,19" Id="JteRxgUnzjmEekhol0kSvx">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Dimension" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
+            <Pin Id="LApDcAcb1MdpOR6zf54Hh3" Name="Geometry" Kind="InputPin" />
+            <Pin Id="VQEXEDg2Hzaluz8LZT3Ja6" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="ECiPUM4vjygUkNaeknECDv" Comment="Dimension" Bounds="60,1540,35,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="260,1500,110,19" Id="U6qX95YiiT3nP95q2ScHXl">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="MinimumClearance" />
+            </p:NodeReference>
+            <p:HelpFocus p:Assembly="VL.Lang" p:Type="VL.Model.HelpPriority">High</p:HelpFocus>
+            <Pin Id="E1nyURUfU0vYAQMSKgZi3L" Name="Geometry" Kind="InputPin" />
+            <Pin Id="H5k1VOnzlHgW3Q9YE72yLI" Name="Result" Kind="OutputPin" />
+            <Pin Id="KGxlW3KnrdL70KdFoNPVbi" Name="Line" Kind="OutputPin" />
+          </Node>
+          <Pad Id="QeSmc8SOpENYftQPF7A2C1" Comment="Clearance" Bounds="260,1540,60,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DQTqqpTybHp2HiNxiPO9Ra" Comment="" Bounds="260,1580,180,120" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="RPUybcGdfRC1BIbiHVndoh" Name="Create" />
         <Patch Id="BXUytzEaMEIHMIlmFTaepV" Name="Update" />
@@ -389,6 +412,11 @@
         <Link Id="NFgl9Xwnw1EOdTzYeElApb" Ids="MrFcUHIgg6gLvXEsY1bXJb,Ah8h9RvlsFAPe5wBD4A6nz" />
         <Link Id="NagRfLIDhOXP9urakdtVmx" Ids="IJ89ZLlUU9fPKRTTvW7FYE,SJkkiqlQZPqNDZJWdOJGwR" />
         <Link Id="TqJIxhm9WmkQbsNScMB208" Ids="SJkkiqlQZPqNDZJWdOJGwR,KiAHVqZ7grkOqASr7RYZ73" />
+        <Link Id="NW72eFb7NEdkdJFbGeo1i0" Ids="K93L8dsrsrcn2aXEoCXnlV,LApDcAcb1MdpOR6zf54Hh3" />
+        <Link Id="DUYSH36EP7GRpdVOeZ1NYS" Ids="VQEXEDg2Hzaluz8LZT3Ja6,ECiPUM4vjygUkNaeknECDv" />
+        <Link Id="B6SarngjAmukkYn2qVQ3Yh" Ids="K93L8dsrsrcn2aXEoCXnlV,E1nyURUfU0vYAQMSKgZi3L" />
+        <Link Id="Dj2MNNTVkfrWKjto4SR8fb" Ids="H5k1VOnzlHgW3Q9YE72yLI,QeSmc8SOpENYftQPF7A2C1" />
+        <Link Id="Bnv1j37pRPstsQsJ4RHPIe" Ids="KGxlW3KnrdL70KdFoNPVbi,DQTqqpTybHp2HiNxiPO9Ra" />
       </Patch>
     </Node>
   </Patch>

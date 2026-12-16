@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Validates .vl patch documents structurally, without needing vvvv.
 
@@ -439,6 +439,8 @@ if (-not $Path) {
         'NetTopologySuite.Operation|Interpolate', 'NetTopologySuite.Operation|Substring', 'NetTopologySuite.Operation|Locate',
         'NetTopologySuite.Geometry|Vertices', 'NetTopologySuite.Operation|Densify', 'NetTopologySuite.Operation|MakeValid', 'NetTopologySuite.Operation|ConcaveHull', 'NetTopologySuite.Operation|MinimumBoundingCircle', 'NetTopologySuite.Operation|RandomPoints',
         'NetTopologySuite.Operation|Polygonize', 'NetTopologySuite.Operation|LineMerge', 'NetTopologySuite.Operation|Split (Geometry)', 'NetTopologySuite.Operation|MaximumInscribedCircle', 'NetTopologySuite.Operation|Voronoi', 'NetTopologySuite.Operation|Triangulate', 'NetTopologySuite.Operation|Delaunay', 'NetTopologySuite.Operation|Transform (Matrix)', 'NetTopologySuite.Geometry|SetCoordinates', 'NetTopologySuite.Operation|OffsetCurve',
+        'NetTopologySuite.Operation|Equals', 'NetTopologySuite.Operation|EqualsExact', 'NetTopologySuite.Operation|Relate (Pattern)', 'NetTopologySuite.Operation|ContainsProperly', 'NetTopologySuite.Operation|Normalize', 'NetTopologySuite.Operation|Orient',
+        'NetTopologySuite.Geometry|IsClosed', 'NetTopologySuite.Geometry|IsRing', 'NetTopologySuite.Geometry|IsCCW', 'NetTopologySuite.Geometry|HasZ', 'NetTopologySuite.Geometry|Dimension', 'NetTopologySuite.Geometry|MinimumClearance',
          'NetTopologySuite.Index|SpatialIndex', 'NetTopologySuite.Index|Query', 'NetTopologySuite.Index|Nearest', 'NetTopologySuite.Network|Network', 'NetTopologySuite.Network|ShortestPath')
     # The table above is written by hand, so a node added to the package and not to the table was
     # invisible to this audit: "56 of 56" while seven new shape nodes sat in the tree (2026-11-08).
