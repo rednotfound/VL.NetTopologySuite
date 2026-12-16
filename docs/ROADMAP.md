@@ -35,7 +35,8 @@ comment; the work is deciding whether they earn a node, not writing them.
   - The world example under a real mouse: the country names, and the hover.
   - The full picture suite was last run complete after PR #22. After that, only the changed
     pictures were recorded.
-- **Next:** step 5 below, `HowTo Use NetTopologySuite's own nodes`, tried in vvvv first. Then
+- **Next:** step 5 below, now a small batch of nodes (decided 2026-12-16: wrap, do not teach the raw
+  path). Then
   release `0.0.11-alpha` when the maintainer chooses. Not yet built from step 3:
   `LargestEmptyCircle` and `LineSequencer`.
 - **Each step has a design doc**, with the measurements, the maintainer's decisions and the node
@@ -174,9 +175,18 @@ the shape in and uses our `Union` / `Buffer`.
      areas.
    - `Delaunay`, `Transform (Matrix)` (VL's `Matrix`, not six doubles), `SetCoordinates` (move
      each vertex: noise, animation), `OffsetCurve`.
-5. **One help patch for the raw path**, `HowTo Use NetTopologySuite's own nodes`: how to show the
-   library's own nodes, then `Relate` with a pattern, `EqualsTopologically` and `IsCCW`. It covers
-   the 15 "raw NTS is fine" functions at once. It must be tried in vvvv first.
+5. **The "raw NTS is fine" members, wrapped** (the maintainer, 2026-12-16, replacing the planned
+   help patch `HowTo Use NetTopologySuite's own nodes`). The raw path costs the user more than one
+   member call: the document must reference the NetTopologySuite nuget itself, the raw category
+   `NetTopologySuite.Geometries` is one letter from ours, and a raw node gives none of this package's
+   guarantees (no throw, no null, copied coordinates, a tooltip, F1). The maintainer: we test them
+   anyway, so the quality is ours. The useful ones become nodes: `Relate` with a pattern,
+   `EqualsTopologically`, `EqualsExact`, `IsCCW` (and perhaps an orient), `IsClosed`, `IsRing`,
+   `Normalize`, `MinimumClearance`, perhaps `HasZ` / `Dimension`; the low-level rest (coordinate
+   dimension, segments) stays out until a user asks. Design in docs/DESIGN-GEOMETRY-MEMBERS.md.
+   **Nodes built 2026-12-16** on `feature/geometry-members`: 12 nodes (115 in all), 994 tests;
+   the maintainer chose `Equals`, a Success / Error Message pair for a bad pattern, Infinity for no
+   clearance, and `Orient`. Help not yet written.
 
 Each item is designed against the `vvvv-node-design` skill before any code. Its tests and help patch
 follow the usual ladder.
