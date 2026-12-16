@@ -42,6 +42,7 @@ internal static class Prepared
             SpatialPredicate.Intersects => preparedA.Intersects(b),
             SpatialPredicate.Contains => preparedA.Contains(b),
             SpatialPredicate.Covers => preparedA.Covers(b),
+            SpatialPredicate.ContainsProperly => preparedA.ContainsProperly(b),
             _ => Plainly(predicate, a, b),
         };
 
@@ -57,6 +58,8 @@ internal static class Prepared
         SpatialPredicate.Touches => a.Touches(b),
         SpatialPredicate.Crosses => a.Crosses(b),
         SpatialPredicate.Overlaps => a.Overlaps(b),
+        // NTS's Geometry has no ContainsProperly; the node's pattern test, which never throws.
+        SpatialPredicate.ContainsProperly => OperationNodes.ContainsProperly(a, b),
         _ => false,
     };
 

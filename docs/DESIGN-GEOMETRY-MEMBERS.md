@@ -158,8 +158,11 @@ The review against the vvvv-node-design skill:
 - Not considered a problem:
   - `Dimension` gives -1 for "none", as CoreLib's IndexOf gives -1 for "not found".
   - `IsCCW`, `IsClosed` and `IsRing` give false for a kind they do not apply to, as in Shapely.
-- Open, for the maintainer: Query's `Predicate` enum has no ContainsProperly. Adding it would keep
-  every link, and it is the fastest prepared point-in-polygon test.
+- Query's `Predicate` enum now has ContainsProperly (the maintainer, 2026-12-16). It is the
+  last value, so every saved patch keeps its choice.
+  - Prepared, it is NTS's `PreparedGeometry.ContainsProperly`; unprepared, it is the node's own test.
+  - The predicate theory checks the two agree on 400 geometries, 67 of them a match.
+  - Negative-tested: forcing the prepared answer to false gives "67 expected, 0 found".
 
 ## 5. Help (2026-12-16)
 

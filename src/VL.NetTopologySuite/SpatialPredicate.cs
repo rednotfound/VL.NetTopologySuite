@@ -27,4 +27,7 @@ public enum SpatialPredicate
     Crosses,
     /// <summary>They share some of their area but not all.</summary>
     Overlaps,
+    // Last, so the values before it keep their numbers (ROADMAP step 5, the maintainer, 2026-12-16).
+    /// <summary>The candidate lies inside the search geometry without touching its edge.</summary>
+    ContainsProperly,
 }
