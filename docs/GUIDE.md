@@ -411,7 +411,7 @@ dotnet test test\VL.NetTopologySuite.Tests\VL.NetTopologySuite.Tests.csproj
 .\tools\Test-Install.ps1        # install the packed package from dist\feed like a user would
 .\tools\Test-Install.ps1 -FromNuGetOrg -Version 0.0.1-alpha   # the PUBLISHED package, from nuget.org alone
 
-# Open a help patch in vvvv with the right package repositories (or double-click Open-HelpPatch.cmd):
+# Open a help patch in vvvv with the right package repositories (or tools\Open-HelpPatch-GUI.ps1, a picker):
 .\tools\Open-HelpPatch.ps1 "Buffer"
 ```
 
