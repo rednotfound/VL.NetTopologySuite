@@ -8,7 +8,7 @@
     ************************ Application ************************
 
 -->
-    <Node Name="Application" Bounds="100,100" Id="LVGlTcjmypNgGgOXZBrInW">
+    <Node Name="Application" Bounds="100,172" Id="LVGlTcjmypNgGgOXZBrInW">
       <p:NodeReference>
         <Choice Kind="ContainerDefinition" Name="Process" />
         <CategoryReference Kind="Category" Name="Primitive" />
@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OvAj7Wboegk5XmOjGSUeNF" Bounds="60,90,900,82" ShowValueBox="true" isIOBox="true" Value="A polygon's outer ring and its holes each run one way round. The polygon here has both the wrong way for GeoJSON, which wants the outer ring counter-clockwise and holes clockwise. IsCCW reads the outer ring, with y pointing north. Orient turns every ring the right way, and switches to clockwise outer rings with Clockwise; ToWKT shows the new vertex order. On the right, a line that ends where it starts is closed, and a ring only if it does not cross itself.">
+          <Pad Id="OvAj7Wboegk5XmOjGSUeNF" Bounds="60,90,600,154" ShowValueBox="true" isIOBox="true" Value="A polygon's outer ring and its holes each run one way round. The polygon here has both the wrong way for GeoJSON, which wants the outer ring counter-clockwise and holes clockwise.&#xD;&#xA;&#xD;&#xA;IsCCW reads the outer ring, with y pointing north. Orient turns every ring the right way, and switches to clockwise outer rings with Clockwise; ToWKT shows the new vertex order.&#xD;&#xA;&#xD;&#xA;On the right, a line that ends where it starts is closed (IsClosed), and a ring (IsRing) only if it does not cross itself.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,12 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="KH6YjcrrnZip7eIOZGSo6n" Comment="Polygon" Bounds="60,190,500,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 0 10, 10 10, 10 0, 0 0), (3 3, 7 3, 7 7, 3 7, 3 3))">
+          <Pad Id="KH6YjcrrnZip7eIOZGSo6n" Comment="Polygon" Bounds="60,262,500,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 0 10, 10 10, 10 0, 0 0), (3 3, 7 3, 7 7, 3 7, 3 3))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,230,70,19" Id="UZmqkpe0kDaMSVVr9hZk5K">
+          <Node Bounds="60,302,70,19" Id="UZmqkpe0kDaMSVVr9hZk5K">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -48,8 +48,8 @@
             <Pin Id="H3rW2GmT2TZC8ZSQZiw0ao" Name="Result" Kind="OutputPin" />
             <Pin Id="IT7KXEOOnLvaiPAMf9vNPo" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="S7spfE3Du1mqbCV2fZdMju" Comment="" Bounds="60,270,180,120" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="60,440,50,19" Id="BaTheNeKA8u1Xv7R3ZDsVs">
+          <Pad Id="S7spfE3Du1mqbCV2fZdMju" Comment="" Bounds="60,342,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,512,50,19" Id="BaTheNeKA8u1Xv7R3ZDsVs">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsCCW" />
@@ -58,13 +58,13 @@
             <Pin Id="QbRmBxrZXRCSeeN6V2TaEh" Name="Geometry" Kind="InputPin" />
             <Pin Id="RUvZ1bwjZs5H8pm4kiNw5i" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="E2JNafxridMMCWEtZgR9fH" Comment="Counter-clockwise" Bounds="60,480,35,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Msp2TMsAYmy0dDBdyI12Ln" Comment="Clockwise" Bounds="330,410,35,15" ShowValueBox="true" isIOBox="true" Value="False">
+          <Pad Id="E2JNafxridMMCWEtZgR9fH" Comment="Counter-clockwise" Bounds="60,552,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Msp2TMsAYmy0dDBdyI12Ln" Comment="Clockwise" Bounds="330,482,35,15" ShowValueBox="true" isIOBox="true" Value="False">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="280,440,60,19" Id="C0DisnWwBX7TVIfjC9tKfb">
+          <Node Bounds="280,512,60,19" Id="C0DisnWwBX7TVIfjC9tKfb">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Orient" />
@@ -74,7 +74,7 @@
             <Pin Id="OsjkTIhXOe53xP49eE4Xxb" Name="Clockwise" Kind="InputPin" />
             <Pin Id="Mj4Lgz5Lw6u5S863nqrkcB" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="280,490,50,19" Id="BoetaOxPxDjdzVAsi0dXyA">
+          <Node Bounds="280,562,50,19" Id="BoetaOxPxDjdzVAsi0dXyA">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsCCW" />
@@ -82,8 +82,8 @@
             <Pin Id="DygXJuKxDAYf1ygLs1Y3jL" Name="Geometry" Kind="InputPin" />
             <Pin Id="Hcgzef5JGlQmzCgJsNfhLA" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="G8DwpQYJcKMZGp13lzPIQc" Comment="Counter-clockwise after Orient" Bounds="280,530,35,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="280,580,60,19" Id="KsBpk838u2stLQ10r3lt9z">
+          <Pad Id="G8DwpQYJcKMZGp13lzPIQc" Comment="Counter-clockwise after Orient" Bounds="280,602,35,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="280,652,60,19" Id="KsBpk838u2stLQ10r3lt9z">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -92,13 +92,13 @@
             <Pin Id="VrwoJz166XBaReb2btouVD" Name="Include Z" Kind="InputPin" />
             <Pin Id="TOCYy6eAtGYHgs7MB9inMm" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="SGCMRJjirSJDUzWZNFYoNl" Comment="Oriented" Bounds="280,620,560,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="FAnBE6Ox5dGheQPOq53S3Q" Comment="Line" Bounds="640,190,320,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 4 4, 4 0, 0 4, 0 0)">
+          <Pad Id="SGCMRJjirSJDUzWZNFYoNl" Comment="Oriented" Bounds="280,692,560,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="FAnBE6Ox5dGheQPOq53S3Q" Comment="Line" Bounds="640,262,320,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 4 4, 4 0, 0 4, 0 0)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="640,230,70,19" Id="UOzrElIcSzh0hmbKjKt40o">
+          <Node Bounds="640,302,70,19" Id="UOzrElIcSzh0hmbKjKt40o">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -108,8 +108,8 @@
             <Pin Id="IHQ5wbkdtklsyHnM7p5kkr" Name="Result" Kind="OutputPin" />
             <Pin Id="DN6xn1JRVNvN86O4bl3Pdt" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="TNdfBsQvT0TOpUOlGBEACo" Comment="" Bounds="640,270,180,120" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="640,440,60,19" Id="CfdUdM74KXqg2H4oq4YsGd">
+          <Pad Id="TNdfBsQvT0TOpUOlGBEACo" Comment="" Bounds="640,342,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="640,512,60,19" Id="CfdUdM74KXqg2H4oq4YsGd">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsClosed" />
@@ -118,7 +118,7 @@
             <Pin Id="AHnhfHhgAvLrwoQbvJ8aGa" Name="Geometry" Kind="InputPin" />
             <Pin Id="SA9vbYclmTZfRwZvVGNPmZ" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="800,440,50,19" Id="IU0lwneUtRm8QmlswLpf4m">
+          <Node Bounds="800,512,50,19" Id="IU0lwneUtRm8QmlswLpf4m">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsRing" />
@@ -127,8 +127,8 @@
             <Pin Id="GlQQ09M85lnWOFFl1FnmbB" Name="Geometry" Kind="InputPin" />
             <Pin Id="JXynE1MByjj9Pa7O82kQkQ" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="QVjvFCMRmlsfr4nlFSgBF1" Comment="Closed" Bounds="640,480,35,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Pta15Ia5mCHN5Bu6oJFO2U" Comment="Ring" Bounds="800,480,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="QVjvFCMRmlsfr4nlFSgBF1" Comment="Closed" Bounds="640,552,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Pta15Ia5mCHN5Bu6oJFO2U" Comment="Ring" Bounds="800,552,35,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="O0to1XNqC4sbP3kTtyxxmK" Name="Create" />
         <Patch Id="OIQbVIUh9NFKpRPrOxZWg2" Name="Update" />

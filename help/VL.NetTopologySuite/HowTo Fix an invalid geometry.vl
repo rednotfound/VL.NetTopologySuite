@@ -8,7 +8,7 @@
     ************************ Application ************************
 
 -->
-    <Node Name="Application" Bounds="100,100" Id="B6PPf9NGr3dUsT1pmPArJl">
+    <Node Name="Application" Bounds="100,190" Id="B6PPf9NGr3dUsT1pmPArJl">
       <p:NodeReference>
         <Choice Kind="ContainerDefinition" Name="Process" />
         <CategoryReference Kind="Category" Name="Primitive" />
@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Jo3vBsi0R2DI20FY26llrp" Bounds="60,90,600,46" ShowValueBox="true" isIOBox="true" Value="A polygon that crosses itself, or a hole outside its shell, is invalid, and operations on it give wrong answers or none. MakeValid keeps what it encloses.">
+          <Pad Id="Jo3vBsi0R2DI20FY26llrp" Bounds="60,90,600,136" ShowValueBox="true" isIOBox="true" Value="A polygon that crosses itself, or a hole outside its shell, is invalid, and operations on it give wrong answers or none. IsValid says so, with a Reason and where it goes wrong. MakeValid keeps what the polygon encloses.&#xD;&#xA;&#xD;&#xA;On the left a bowtie: its ring crosses itself, and MakeValid gives the two triangles it encloses, as a MultiPolygon. On the right a hole that sticks out of its shell: MakeValid keeps what the polygon really covers. A valid geometry comes back unchanged.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,12 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TO9DinQiZ02bVgBNOyUPmM" Comment="" Bounds="60,170,380,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 2 2, 2 0, 0 2, 0 0))">
+          <Pad Id="TO9DinQiZ02bVgBNOyUPmM" Comment="" Bounds="60,260,380,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 2 2, 2 0, 0 2, 0 0))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,210,90,19" Id="AlWXZL4wkmf7Y62uOveN41">
+          <Node Bounds="60,300,90,19" Id="AlWXZL4wkmf7Y62uOveN41">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -49,7 +49,7 @@
             <Pin Id="N5mZDPbIOytj0KmD8dTq6J" Name="Result" Kind="OutputPin" />
             <Pin Id="VhiYAfyjEaeH7ewj2twiG9" Name="Success" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,250,60,19" Id="DyQ32AJomt7UITKQxXfmhg">
+          <Node Bounds="60,340,60,19" Id="DyQ32AJomt7UITKQxXfmhg">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsValid" />
@@ -60,9 +60,9 @@
             <Pin Id="IrT2AS7Q06XLzWu5X4IwgB" Name="Reason" Kind="OutputPin" />
             <Pin Id="HL0SDNXAApzzEHKITrkZlM" Name="Location" Kind="OutputPin" />
           </Node>
-          <Pad Id="EjDl0wZqBuR8KV9DkW3lfW" Comment="Reason" Bounds="90,290,140,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="LQHjnBVepJ42Jb83QrYIAq" Comment="" Bounds="60,330,180,120" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="300,330,90,19" Id="RdRELpEe9QcER0CSbVOyA3">
+          <Pad Id="EjDl0wZqBuR8KV9DkW3lfW" Comment="Reason" Bounds="90,380,140,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="LQHjnBVepJ42Jb83QrYIAq" Comment="" Bounds="60,420,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="300,420,90,19" Id="RdRELpEe9QcER0CSbVOyA3">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="MakeValid" />
@@ -71,8 +71,8 @@
             <Pin Id="HhdnQNvr0XU8oE5dntzyZZ" Name="Geometry" Kind="InputPin" />
             <Pin Id="KhaKA51gkUx1LwXpoVH6qr" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="O0gAIq1wOJCZB0tuiCHJhl" Comment="" Bounds="300,370,180,120" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="300,510,90,19" Id="MNHbvmpLXEJbF31UvRhtjq">
+          <Pad Id="O0gAIq1wOJCZB0tuiCHJhl" Comment="" Bounds="300,460,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="300,600,90,19" Id="MNHbvmpLXEJbF31UvRhtjq">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryType" />
@@ -81,22 +81,13 @@
             <Pin Id="CXEFtvahSKgF9gJ3Ej2QYE" Name="Geometry" Kind="InputPin" />
             <Pin Id="MbybXiaAz0u8vtIHKySHoo" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="EsK7djdVwWUroJ7n3jqqJh" Comment="Type" Bounds="300,550,100,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="GTLHI9KHSEgQkpEd1HH28b" Bounds="60,600,400,44" ShowValueBox="true" isIOBox="true" Value="&lt; A bowtie: its ring crosses itself. MakeValid gives the two triangles it encloses, as a MultiPolygon.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="BK32LykJY1eEMCJn8zaWUI" Comment="" Bounds="560,170,380,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 4 0, 4 4, 0 4, 0 0), (3 1, 6 1, 6 3, 3 3, 3 1))">
+          <Pad Id="EsK7djdVwWUroJ7n3jqqJh" Comment="Type" Bounds="300,640,100,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="BK32LykJY1eEMCJn8zaWUI" Comment="" Bounds="560,260,380,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 4 0, 4 4, 0 4, 0 0), (3 1, 6 1, 6 3, 3 3, 3 1))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="560,210,90,19" Id="TyDGQgBe8i8DjcMC8Oaqpp">
+          <Node Bounds="560,300,90,19" Id="TyDGQgBe8i8DjcMC8Oaqpp">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -107,7 +98,7 @@
             <Pin Id="MV9SLxAQp8bW7ph5G8eD2a" Name="Result" Kind="OutputPin" />
             <Pin Id="AofpHhZ8liULgVOJYxGby4" Name="Success" Kind="OutputPin" />
           </Node>
-          <Node Bounds="560,250,60,19" Id="AY6dL4cq25MPYFq2vqf6Lw">
+          <Node Bounds="560,340,60,19" Id="AY6dL4cq25MPYFq2vqf6Lw">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsValid" />
@@ -118,9 +109,9 @@
             <Pin Id="ElEBACNYbOZoJN2gqvUyih" Name="Reason" Kind="OutputPin" />
             <Pin Id="AKZvuGFZdgTRU9ssVZGrB5" Name="Location" Kind="OutputPin" />
           </Node>
-          <Pad Id="EBr3EdGvGEBOW9cYIPjRWy" Comment="Reason" Bounds="590,290,140,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="THvDebHUsm4xzGTFwuRlTX" Comment="" Bounds="560,330,180,120" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="800,330,90,19" Id="L67VkN4giII0u6bOWs5PcP">
+          <Pad Id="EBr3EdGvGEBOW9cYIPjRWy" Comment="Reason" Bounds="590,380,140,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="THvDebHUsm4xzGTFwuRlTX" Comment="" Bounds="560,420,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="800,420,90,19" Id="L67VkN4giII0u6bOWs5PcP">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="MakeValid" />
@@ -129,8 +120,8 @@
             <Pin Id="CYIDN9NbrKKhIbXaP1E5QI" Name="Geometry" Kind="InputPin" />
             <Pin Id="BDexmQJkSv4WbmiIsCubax" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="K4a5l5Do6SJMuVySxM9ar9" Comment="" Bounds="800,370,180,120" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="800,510,90,19" Id="SVAsRLzVwRPRq2NZTUqrE1">
+          <Pad Id="K4a5l5Do6SJMuVySxM9ar9" Comment="" Bounds="800,460,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="800,600,90,19" Id="SVAsRLzVwRPRq2NZTUqrE1">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryType" />
@@ -139,16 +130,7 @@
             <Pin Id="EiNCDmPN6x092LXJyRcunO" Name="Geometry" Kind="InputPin" />
             <Pin Id="Ixbi6VWcqdq0ihI8n4yNrf" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="ROHgnNaZbswij6nvCyzgDE" Comment="Type" Bounds="800,550,100,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="H6e8Gmn5U94XoJc6NPWThG" Bounds="560,600,400,62" ShowValueBox="true" isIOBox="true" Value="&lt; A hole that sticks out of its shell. MakeValid keeps what the polygon really covers. A valid geometry comes back unchanged.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
+          <Pad Id="ROHgnNaZbswij6nvCyzgDE" Comment="Type" Bounds="800,640,100,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="Nng9fxc0i1jHH6b8VfAIGa" Name="Create" />
         <Patch Id="J3JbD3ZKcOjEgsTJrU0vzo" Name="Update" />

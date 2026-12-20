@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="Qsh2pgn43xYjtqt8s9NFr1" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="CLgeDpRhmXNIML5LGCDxqG" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="CLgeDpRhmXNIML5LGCDxqG" Location="VL.CoreLib" />
   <Patch Id="AYUuWMp1CjcNqdCCKAO8g2">
     <Canvas Id="Gj6SIXub97iD4zg7Q7Rm10" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="IayeEi5sbncS2SgCtURS4z" Bounds="60,95,480,64" ShowValueBox="true" isIOBox="true" Value="Every reader takes any Geometry - a Point, a LineString, a Polygon with holes, a collection. Paste a different WKT and every readout follows.">
+          <Pad Id="IayeEi5sbncS2SgCtURS4z" Bounds="60,95,600,352" ShowValueBox="true" isIOBox="true" Value="Every reader takes any Geometry: a Point, a LineString, a Polygon with holes, a collection. Here it is a 4 x 3 rectangle with a unit hole; paste a different WKT and every readout follows.&#xD;&#xA;&#xD;&#xA;Area is 12 minus the hole, Length the perimeter with both rings counted, both in the coordinates' own units: on longitude and latitude that is degrees and square degrees. The hole pulls the Centroid a little right of the rectangle's middle. InteriorPoint is always on the shape, where a Centroid need not be: think of a U. Boundary is the rings as lines; its Length is 18, the same as Length above.&#xD;&#xA;&#xD;&#xA;NumPoints counts every coordinate, ring closers included: 10 here. IsSimple means no self-crossings; a bowtie LineString is valid but not simple. Bounds is the axis-aligned box around the geometry, the cheapest question there is and the one spatial indexes are built on (HowTo Query many geometries fast). Envelope is that box as a geometry, ready for Intersects, Buffer or a map, where Bounds gives numbers.&#xD;&#xA;&#xD;&#xA;Outlines gives every ring and line as its own spread of coordinates, holes separately: two rings here, what drawing nodes want. Dimension is 0 for points, 1 for lines and 2 for areas. MinimumClearance is how far a vertex can move before the shape breaks, and its Line shows where. IsValid is in HowTo Fix an invalid geometry, Vertices in HowTo Simplify and densify a geometry.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,21 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="TMZGRaN5y6qIPNodU1PZYm" Comment="WKT" Bounds="60,170,460,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 4 0, 4 3, 0 3, 0 0), (1 1, 2 1, 2 2, 1 2, 1 1))">
+          <Pad Id="TMZGRaN5y6qIPNodU1PZYm" Comment="WKT" Bounds="60,458,460,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 4 0, 4 3, 0 3, 0 0), (1 1, 2 1, 2 2, 1 2, 1 1))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="SaK55bK0VvRm06SBmCPT12" Bounds="580,170,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; A 4 x 3 rectangle with a unit hole.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,220,90,19" Id="Lg0Ll5SiYl5hBP0iGNGEyZ">
+          <Node Bounds="60,508,90,19" Id="Lg0Ll5SiYl5hBP0iGNGEyZ">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -57,8 +48,9 @@
             <Pin Id="LvECesjgrbgf3EULp6ucxb" Name="Factory" Kind="InputPin" />
             <Pin Id="AY28YyZEeolSqhzOcWHojq" Name="Result" Kind="OutputPin" />
             <Pin Id="V3PtEsAMufV37x0wpGq2Zk" Name="Success" Kind="OutputPin" />
+            <Pin Id="QWxXRFEV1f2QLdE54wEaNu" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,470,110,19" Id="R28GWtzAsg0MOdG8CHDuES">
+          <Node Bounds="60,758,110,19" Id="R28GWtzAsg0MOdG8CHDuES">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryType" />
@@ -67,8 +59,8 @@
             <Pin Id="RCFHhudpu35nF3gNtVna65" Name="Geometry" Kind="InputPin" />
             <Pin Id="B6Dz7mjNWWy24EtrkgnOy2" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="IbGpYmGYq3Uhg0RXBbuukg" Comment="Type" Bounds="60,510,120,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="230,470,70,19" Id="JAvVVyRU3tzBII8f6MzcQm">
+          <Pad Id="IbGpYmGYq3Uhg0RXBbuukg" Comment="Type" Bounds="60,798,120,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="230,758,70,19" Id="JAvVVyRU3tzBII8f6MzcQm">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsEmpty" />
@@ -77,8 +69,8 @@
             <Pin Id="GhQsW5Dstj3OeSVpmSTdoM" Name="Geometry" Kind="InputPin" />
             <Pin Id="HluFWTO941RRkwMF09ro9C" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="DpJJKe1v1OUuqg1WXp8BEz" Comment="Empty" Bounds="230,510,60,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="360,470,50,19" Id="KNhL6gd2PgoJKX1FShithj">
+          <Pad Id="DpJJKe1v1OUuqg1WXp8BEz" Comment="Empty" Bounds="230,798,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="360,758,50,19" Id="KNhL6gd2PgoJKX1FShithj">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SRID" />
@@ -87,17 +79,8 @@
             <Pin Id="OgI50w9eQZxc4S10Du1xLD" Name="Geometry" Kind="InputPin" />
             <Pin Id="QuosgCFxWt87mqVOQ54KKu" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Tbsg60h5aHN8h8YRxz26h6" Comment="SRID" Bounds="360,510,60,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="OTT1KDqv6g3kTtWgtejpwi" Bounds="560,470,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; IsValid is in HowTo Fix an invalid geometry, Vertices in HowTo Simplify and densify a geometry.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,640,50,19" Id="DZIf5yLdVkAMYnvn83wojZ">
+          <Pad Id="Tbsg60h5aHN8h8YRxz26h6" Comment="SRID" Bounds="360,798,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,928,50,19" Id="DZIf5yLdVkAMYnvn83wojZ">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Area" />
@@ -106,8 +89,8 @@
             <Pin Id="V7bof3aV8yIJZNaVCqNZyL" Name="Geometry" Kind="InputPin" />
             <Pin Id="UHuRqNJDaYENypKCIUAzYN" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="IOWzd0X7FXfqpJzaotkXMK" Comment="Area" Bounds="60,680,80,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="230,640,60,19" Id="OzZBKZUJC7fFVrgXSpty9E">
+          <Pad Id="IOWzd0X7FXfqpJzaotkXMK" Comment="Area" Bounds="60,968,80,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="230,928,60,19" Id="OzZBKZUJC7fFVrgXSpty9E">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Length" />
@@ -116,17 +99,8 @@
             <Pin Id="BpPD63hxb4b8Iq4LXHDUKK" Name="Geometry" Kind="InputPin" />
             <Pin Id="QNTknksRiSY2m8ttlxo6Pc" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="GCIfW3uwOy4f3HM6E1ZwX9" Comment="Length" Bounds="230,680,80,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="V4OnvzZcuPoJHLXEqHqJ4h" Bounds="560,640,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Area: 12 minus the hole. Length: the perimeter, both rings counted. Both in the coordinates' own units - on longitude/latitude that is degrees and square degrees.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="360,640,70,19" Id="UX6B3OzOWgK2Zl9CyuovhJ">
+          <Pad Id="GCIfW3uwOy4f3HM6E1ZwX9" Comment="Length" Bounds="230,968,80,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="360,928,70,19" Id="UX6B3OzOWgK2Zl9CyuovhJ">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Centroid" />
@@ -135,7 +109,7 @@
             <Pin Id="AUugM5by3xO0ACFQnxACDp" Name="Geometry" Kind="InputPin" />
             <Pin Id="GAyUp8kq8od66bChuyckyV" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="360,680,90,19" Id="BviqfbIPJGUACgAo2y9Bl6">
+          <Node Bounds="360,968,90,19" Id="BviqfbIPJGUACgAo2y9Bl6">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -144,17 +118,8 @@
             <Pin Id="OvwNbKUgNVFr6pm2bw9mQJ" Name="Include Z" Kind="InputPin" />
             <Pin Id="BReOEtYj0dEgVxo1F45z0W" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="R6sJhEotGgv2vBTLWR9fEa" Comment="Centroid" Bounds="360,720,129,51" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Nmy79UgJBD471HLjbGCtRg" Bounds="560,730,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; The hole pulls the centroid a little right of the rectangle's middle.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="900,640,328,19" Id="KHywiXEKbCXEyM4xP7iIeq">
+          <Pad Id="R6sJhEotGgv2vBTLWR9fEa" Comment="Centroid" Bounds="362,1010,129,51" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="900,928,328,19" Id="KHywiXEKbCXEyM4xP7iIeq">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Bounds" />
@@ -166,20 +131,11 @@
             <Pin Id="EAUJ33N9nX0QFitKZXKVV1" Name="Max X" Kind="OutputPin" />
             <Pin Id="BCrWhiO3hkUXH8Yq63kE0r" Name="Max Y" Kind="OutputPin" />
           </Node>
-          <Pad Id="CnP0BoSmeU9Iycahi0scTj" Comment="Min X" Bounds="900,680,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="BN1QSUmn2BovAUMkKYtoeo" Comment="Min Y" Bounds="1025,680,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="MntLt75WkMaxW4gYdBtKOB" Comment="Max X" Bounds="1150,680,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="SjcfFeaRiquKdcYlSfs9ca" Comment="Max Y" Bounds="1275,680,70,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="UXv1DWeMB3Zv0B8qdqV8Yo" Bounds="1400,640,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Bounds is the axis-aligned box around the geometry: the cheapest question there is, and the one spatial indexes are built on - see HowTo Query many geometries fast.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="900,470,80,19" Id="QRY8lPGgETiW2oeg5gqKcO">
+          <Pad Id="CnP0BoSmeU9Iycahi0scTj" Comment="Min X" Bounds="900,968,70,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="BN1QSUmn2BovAUMkKYtoeo" Comment="Min Y" Bounds="1025,968,70,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="MntLt75WkMaxW4gYdBtKOB" Comment="Max X" Bounds="1150,968,70,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="SjcfFeaRiquKdcYlSfs9ca" Comment="Max Y" Bounds="1275,968,70,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="900,758,80,19" Id="QRY8lPGgETiW2oeg5gqKcO">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="NumPoints" />
@@ -188,8 +144,8 @@
             <Pin Id="AlJcGYNRnTjahfcLv5LO1k" Name="Geometry" Kind="InputPin" />
             <Pin Id="PssVk8KsHNcUfWyQzIHetn" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Hn2kNjsKXsa0c04tPC7r9d" Comment="NumPoints" Bounds="900,510,60,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="1070,470,70,19" Id="EEaNIYhUxEyDfkZsXIqirW">
+          <Pad Id="Hn2kNjsKXsa0c04tPC7r9d" Comment="NumPoints" Bounds="902,791,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="1070,758,70,19" Id="EEaNIYhUxEyDfkZsXIqirW">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsSimple" />
@@ -198,17 +154,8 @@
             <Pin Id="HQSwNYMqGmC4gjFkTE0wVc" Name="Geometry" Kind="InputPin" />
             <Pin Id="IJflOBFAqbg7Vz8itfnqyp" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="FmM84VVlKE9bYvg6WNl7XV" Comment="Simple" Bounds="1070,510,60,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="DFft7K9z8YjKYKeob83zzg" Bounds="1400,470,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; NumPoints counts every coordinate, ring closers included: 10 here. IsSimple: no self-crossings. A bowtie LineString is valid but not simple.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,850,100,19" Id="E9KIAWWXVKITj4YYLlT1a0">
+          <Pad Id="FmM84VVlKE9bYvg6WNl7XV" Comment="Simple" Bounds="1072,791,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,1138,100,19" Id="E9KIAWWXVKITj4YYLlT1a0">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="InteriorPoint" />
@@ -217,7 +164,7 @@
             <Pin Id="LAvFvlblUayJwc5pYouRiz" Name="Geometry" Kind="InputPin" />
             <Pin Id="IDekJ2DGgzQDpCspkJVZ8J" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,1000,90,19" Id="FtGHxRqnMll5ewdEYtUpaQ">
+          <Node Bounds="60,1288,90,19" Id="FtGHxRqnMll5ewdEYtUpaQ">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -226,8 +173,8 @@
             <Pin Id="LBzDp2A60ErlJHY4nNZAB8" Name="Include Z" Kind="InputPin" />
             <Pin Id="NgW8GTBC6LjgmciFeQ94iY" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="KYfjfWrxNS5Df3TBBP6Bsj" Comment="InteriorPoint" Bounds="60,1040,100,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="260,850,80,19" Id="FahSdykn99ab7xyQbVA9Ez">
+          <Pad Id="KYfjfWrxNS5Df3TBBP6Bsj" Comment="InteriorPoint" Bounds="62,1330,100,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="260,1138,80,19" Id="FahSdykn99ab7xyQbVA9Ez">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Boundary" />
@@ -236,7 +183,7 @@
             <Pin Id="EJEyF1Omp4CWocMd1FwzfU" Name="Geometry" Kind="InputPin" />
             <Pin Id="MRtJyzMVDjz6YWNTSEG9cw" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="260,1000,60,19" Id="JIQednqz0TEj1go4cgWQVg">
+          <Node Bounds="260,1288,60,19" Id="JIQednqz0TEj1go4cgWQVg">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Length" />
@@ -244,17 +191,8 @@
             <Pin Id="I7lUlA0VyWEN3oC2drEQIe" Name="Geometry" Kind="InputPin" />
             <Pin Id="CQ9Czc9bzgRL2zS7iM69kO" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="LmNlgUdF9XfQ9r2deHzRJt" Comment="Boundary length" Bounds="260,1040,51,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="GazU5pDW0SGSKaCUGuDd8f" Bounds="560,850,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; InteriorPoint is always on the shape; Centroid is not, think of a U. Boundary is the rings as lines: its Length is 18, the same as Length above, and its Area is 0.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="900,850,70,19" Id="CqlM0s6GVnNRrlN3qGpKoG">
+          <Pad Id="LmNlgUdF9XfQ9r2deHzRJt" Comment="Boundary length" Bounds="262,1330,51,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="900,1138,70,19" Id="CqlM0s6GVnNRrlN3qGpKoG">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Envelope" />
@@ -263,7 +201,7 @@
             <Pin Id="OizSmyIIG9YFwm6dfe84HW" Name="Geometry" Kind="InputPin" />
             <Pin Id="SXpBLx1fEGoXzr675rh6wp" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="900,1020,90,19" Id="QJ2fXN3uYgN1Pi1wkMyYb5">
+          <Node Bounds="900,1308,90,19" Id="QJ2fXN3uYgN1Pi1wkMyYb5">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -272,17 +210,8 @@
             <Pin Id="GpUQbhP7HZWzhTHnbwy64A" Name="Include Z" Kind="InputPin" />
             <Pin Id="OLrP8AySH4CEJWG9w2sW2B" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="CXiMfFP3GOXuAPnBcUrmV7" Comment="Envelope" Bounds="900,1060,287,18" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="I5vFPxRKEZpaNdud3I8B6p" Bounds="1400,850,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; The bounding box as a geometry, POLYGON ((0 0, 0 3, 4 3, 4 0, 0 0)) - ready for Intersects, Buffer or a map, where Bounds gives numbers.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="66,1140,70,19" Id="N5u3egFaEqf8WjIZz329KL">
+          <Pad Id="CXiMfFP3GOXuAPnBcUrmV7" Comment="Envelope" Bounds="902,1350,287,18" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="66,1428,70,19" Id="N5u3egFaEqf8WjIZz329KL">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Outlines" />
@@ -293,29 +222,20 @@
             <Pin Id="SZT4rT8s9yroHard94vc06" Name="Lines" Kind="OutputPin" />
             <Pin Id="Bl41OYFLBIeDjP5Itm49i4" Name="Points" Kind="OutputPin" />
           </Node>
-          <Pad Id="D6kMxjiUtfrZIRlGFodu54" Bounds="560,1140,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Outlines: every ring and line as its own spread of coordinates, holes separately - two rings here. The drawing nodes want exactly this.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="AHWmF5c11anQE3ipbMsjNu" Comment="Geometry" Bounds="182,240,180,120" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="PB45DZwxaIU8WupXYI0Nha" Comment="InteriorPoint" Bounds="60,890,101,96" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="DsYHY0PlImxtes9SmFrNV9" Comment="Boundary" Bounds="260,890,117,95" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Mmli5buE39QJGKhzQsN6Zg" Comment="Envelope" Bounds="900,890,180,120" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Cvn8rhHJz4nQKEpLcbMgSq" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="125,340" />
-          <Pad Id="BJHyeRoo7sSMfeJJscpivP" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="909,600" />
-          <Pad Id="AEWKfe7BFGZNgjepNfGrP5" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,810" />
-          <Pad Id="GbGawbYW5EDLIIwXB2e8qr" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,600" />
-          <Pad Id="LioJT4L4XG7mkE2ps41BC1" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,430" />
-          <Pad Id="DFmA3I2bwyWkZ0GhKo1eEa" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="909,430" />
-          <Pad Id="D4BpowuLPm3u1eNa0l1HEq" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="909,810" />
-          <Pad Id="TAl0qNvQYUgt896JYtve05" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,1100" />
-          <Pad Id="K93L8dsrsrcn2aXEoCXnlV" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,1470" />
-          <Node Bounds="53,1190,86,86" Id="Ke173sf4lTnLnSh61FeEZ0">
+          <Pad Id="AHWmF5c11anQE3ipbMsjNu" Comment="Geometry" Bounds="107,570,180,120" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="PB45DZwxaIU8WupXYI0Nha" Comment="InteriorPoint" Bounds="78,1180,101,96" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DsYHY0PlImxtes9SmFrNV9" Comment="Boundary" Bounds="285,1180,117,95" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Mmli5buE39QJGKhzQsN6Zg" Comment="Envelope" Bounds="931,1180,180,120" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Cvn8rhHJz4nQKEpLcbMgSq" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="62,591" />
+          <Pad Id="BJHyeRoo7sSMfeJJscpivP" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="902,890" />
+          <Pad Id="AEWKfe7BFGZNgjepNfGrP5" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="62,1100" />
+          <Pad Id="GbGawbYW5EDLIIwXB2e8qr" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="62,890" />
+          <Pad Id="LioJT4L4XG7mkE2ps41BC1" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="62,720" />
+          <Pad Id="DFmA3I2bwyWkZ0GhKo1eEa" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="902,711" />
+          <Pad Id="D4BpowuLPm3u1eNa0l1HEq" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="902,1100" />
+          <Pad Id="TAl0qNvQYUgt896JYtve05" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,1388" />
+          <Pad Id="K93L8dsrsrcn2aXEoCXnlV" SlotId="U2U4wTl1YjhPEpmoujdBvs" Bounds="69,1758" />
+          <Node Bounds="53,1478,86,86" Id="Ke173sf4lTnLnSh61FeEZ0">
             <p:NodeReference LastCategoryFullName="Primitive" LastDependency="Builtin">
               <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
               <CategoryReference Kind="Category" Name="Primitive" />
@@ -326,7 +246,7 @@
               <Patch Id="HthG50x7FubPo1p5kT9uIv" Name="Create" ManuallySortedPins="true" />
               <Patch Id="Md6xGcXZRUFOw8iJlfs53R" Name="Update" ManuallySortedPins="true" />
               <Patch Id="LnTzmCu2FylQO0CNuHLFrT" Name="Dispose" ManuallySortedPins="true" />
-              <Node Bounds="65,1237,62,19" Id="QtIi1LKw93GLbjV5JS5FKf">
+              <Node Bounds="65,1525,62,19" Id="QtIi1LKw93GLbjV5JS5FKf">
                 <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
                   <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
                   <Choice Kind="OperationCallFlag" Name="LineString" />
@@ -336,11 +256,11 @@
                 <Pin Id="IJ89ZLlUU9fPKRTTvW7FYE" Name="Result" Kind="OutputPin" />
               </Node>
             </Patch>
-            <ControlPoint Id="MrFcUHIgg6gLvXEsY1bXJb" Bounds="68,1196" Alignment="Top" />
-            <ControlPoint Id="SJkkiqlQZPqNDZJWdOJGwR" Bounds="67,1270" Alignment="Bottom" />
+            <ControlPoint Id="MrFcUHIgg6gLvXEsY1bXJb" Bounds="68,1484" Alignment="Top" />
+            <ControlPoint Id="SJkkiqlQZPqNDZJWdOJGwR" Bounds="67,1558" Alignment="Bottom" />
           </Node>
-          <Pad Id="KiAHVqZ7grkOqASr7RYZ73" Comment="" Bounds="67,1320,190,132" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="60,1500,70,19" Id="JteRxgUnzjmEekhol0kSvx">
+          <Pad Id="KiAHVqZ7grkOqASr7RYZ73" Comment="" Bounds="67,1608,190,132" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="67,1790,70,19" Id="JteRxgUnzjmEekhol0kSvx">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Dimension" />
@@ -349,8 +269,8 @@
             <Pin Id="LApDcAcb1MdpOR6zf54Hh3" Name="Geometry" Kind="InputPin" />
             <Pin Id="VQEXEDg2Hzaluz8LZT3Ja6" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="ECiPUM4vjygUkNaeknECDv" Comment="Dimension" Bounds="60,1540,35,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="260,1500,110,19" Id="U6qX95YiiT3nP95q2ScHXl">
+          <Pad Id="ECiPUM4vjygUkNaeknECDv" Comment="Dimension" Bounds="69,1830,35,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="260,1788,110,19" Id="U6qX95YiiT3nP95q2ScHXl">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="MinimumClearance" />
@@ -360,8 +280,8 @@
             <Pin Id="H5k1VOnzlHgW3Q9YE72yLI" Name="Result" Kind="OutputPin" />
             <Pin Id="KGxlW3KnrdL70KdFoNPVbi" Name="Line" Kind="OutputPin" />
           </Node>
-          <Pad Id="QeSmc8SOpENYftQPF7A2C1" Comment="Clearance" Bounds="260,1540,60,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="DQTqqpTybHp2HiNxiPO9Ra" Comment="" Bounds="260,1580,180,120" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="QeSmc8SOpENYftQPF7A2C1" Comment="Clearance" Bounds="262,1821,60,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DQTqqpTybHp2HiNxiPO9Ra" Comment="" Bounds="367,1861,180,120" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="RPUybcGdfRC1BIbiHVndoh" Name="Create" />
         <Patch Id="BXUytzEaMEIHMIlmFTaepV" Name="Update" />
@@ -420,5 +340,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="MyCxT0kueYNGGjbdUYYlKP" Location="VL.NetTopologySuite" Version="0.0.0" />
+  <NugetDependency Id="MyCxT0kueYNGGjbdUYYlKP" Location="VL.NetTopologySuite" />
 </Document>

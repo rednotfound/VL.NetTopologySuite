@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OVlU7cZmpzv9cvoqInWdai" Bounds="60,95,480,46" ShowValueBox="true" isIOBox="true" Value="A coordinate can carry a third number. Who keeps it and who drops it is the whole story.">
+          <Pad Id="OVlU7cZmpzv9cvoqInWdai" Bounds="60,95,600,190" ShowValueBox="true" isIOBox="true" Value="A coordinate can carry a third number. Who keeps it and who drops it is the whole story.&#xD;&#xA;&#xD;&#xA;Z has no unit and no meaning of its own: metres, floors or a model axis, nothing here knows. M, the fourth ordinate, is not exposed. Split takes any Coordinate apart; on a plain XY Coordinate, Z comes back as NaN, NetTopologySuite's way of saying &quot;never set&quot;. HasZ says whether any vertex of a geometry has a Z.&#xD;&#xA;&#xD;&#xA;ToWKT with Include Z off drops Z silently. With Include Z on it writes POINT Z (...), and FromWKT understands that form too. Whether Buffer and the other operations keep Z is NetTopologySuite's decision: check here when it matters.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,31 +33,22 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="EjiAxd1Q0rgzZSZR6LrOrK" Comment="X" Bounds="60,170,100,15" ShowValueBox="true" isIOBox="true" Value="139.7671">
+          <Pad Id="EjiAxd1Q0rgzZSZR6LrOrK" Comment="X" Bounds="60,314,100,15" ShowValueBox="true" isIOBox="true" Value="139.7671">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="Bur2ga4zfFmrHCHF9rumKh" Comment="Y" Bounds="104,210,100,15" ShowValueBox="true" isIOBox="true" Value="35.6812">
+          <Pad Id="Bur2ga4zfFmrHCHF9rumKh" Comment="Y" Bounds="104,354,100,15" ShowValueBox="true" isIOBox="true" Value="35.6812">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="C2oCJaJBMZIMRs6gWmYyF1" Comment="Z" Bounds="147,250,100,15" ShowValueBox="true" isIOBox="true" Value="40">
+          <Pad Id="C2oCJaJBMZIMRs6gWmYyF1" Comment="Z" Bounds="147,394,100,15" ShowValueBox="true" isIOBox="true" Value="40">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="BM06S1IEJEv9WJQNUpH1nr" Bounds="580,250,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Z has no unit and no meaning of its own - metres, floors or a model axis, nothing here knows. M, the fourth ordinate, is not exposed.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,300,90,19" Id="TnlKdi7Vcop8hl7tqWvBnL">
+          <Node Bounds="60,444,90,19" Id="TnlKdi7Vcop8hl7tqWvBnL">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="CoordinateZ" />
@@ -68,7 +59,7 @@
             <Pin Id="EMHk4OxBHoHHAHvFMbEknI" Name="Z" Kind="InputPin" />
             <Pin Id="EIpJp8VHnzL1vsTQixRfY1" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,360,60,19" Id="Bfqnx91R9CnCYjtZFsqRgW">
+          <Node Bounds="60,504,60,19" Id="Bfqnx91R9CnCYjtZFsqRgW">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Point" />
@@ -78,7 +69,7 @@
             <Pin Id="GZOAzxrYzVzk5gDY52GyuZ" Name="Factory" Kind="InputPin" />
             <Pin Id="EYnMZmzqfJXGPaHrK0srH6" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="299,510,90,19" Id="L6ozYmTiamoNv5fWlJPhNe">
+          <Node Bounds="299,654,90,19" Id="L6ozYmTiamoNv5fWlJPhNe">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -88,22 +79,13 @@
             <Pin Id="Euf9SH8uDeYpBnIpl015sT" Name="Include Z" Kind="InputPin" />
             <Pin Id="NGijjjHHiukDhY9nedHc7n" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="RB9FAUBm6ferWuYylvrbva" Comment="WKT" Bounds="301,560,155,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Q6CNgYtJRlykMzAPOj7z5o" Bounds="580,531,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Include Z off: Z is silently gone.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="K53NAmHfRSipK56b1PTN0L" Comment="Include Z" Bounds="386,590,39,15" ShowValueBox="true" isIOBox="true" Value="True">
+          <Pad Id="RB9FAUBm6ferWuYylvrbva" Comment="WKT" Bounds="301,704,155,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="K53NAmHfRSipK56b1PTN0L" Comment="Include Z" Bounds="386,734,39,15" ShowValueBox="true" isIOBox="true" Value="True">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="299,610,90,19" Id="PI0nzFYHXSMIqpufRVbf0q">
+          <Node Bounds="299,754,90,19" Id="PI0nzFYHXSMIqpufRVbf0q">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -113,17 +95,8 @@
             <Pin Id="QMRHHhVnMBI2u3qPFtGrTm" Name="Include Z" Kind="InputPin" />
             <Pin Id="UqJq5UcdZx913WvsciQboZ" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="ONBNOqDbg0gmjwnhnwUqya" Comment="WKT" Bounds="301,670,163,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="RXHUWcRiynGoJBQ8aJDJXk" Bounds="580,625,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Include Z on: POINT Z (...). FromWKT understands this form too. Whether Buffer and friends keep Z is NetTopologySuite's decision - check here when it matters.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="299,380,182,19" Id="TBDYYh5PWq9Mv0kXGn9SJL">
+          <Pad Id="ONBNOqDbg0gmjwnhnwUqya" Comment="WKT" Bounds="301,814,163,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="299,524,182,19" Id="TBDYYh5PWq9Mv0kXGn9SJL">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Split" />
@@ -134,20 +107,11 @@
             <Pin Id="KSNoPFVHfuBXWi2MwUzA5C" Name="Y" Kind="OutputPin" />
             <Pin Id="LqtPCNg0gs6ZjmRwTJpnRn" Name="Z" Kind="OutputPin" />
           </Node>
-          <Pad Id="Bs9gf9f5BCuRX4hnx9qbAI" Comment="X" Bounds="301,420,50,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="I1W0SJU4wdlF3FOCZPIvbB" Comment="Y" Bounds="389,420,39,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NJv1yLfSKaC4gkASfneG53" Comment="Z" Bounds="478,420,39,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NbUTfeONU3Vk2EUNEEeb7D" Bounds="580,389,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Split takes any Coordinate apart. On a plain XY Coordinate, Z comes back as NaN - NetTopologySuite's way of saying &quot;never set&quot;.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="KolqwvbUOyy0ypv006GsLc" Comment="Point" Bounds="62,521,180,120" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="60,760,45,19" Id="EPMvSEhhJsyek6NAKq0KRO">
+          <Pad Id="Bs9gf9f5BCuRX4hnx9qbAI" Comment="X" Bounds="301,564,50,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="I1W0SJU4wdlF3FOCZPIvbB" Comment="Y" Bounds="389,564,39,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="NJv1yLfSKaC4gkASfneG53" Comment="Z" Bounds="478,564,39,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="KolqwvbUOyy0ypv006GsLc" Comment="Point" Bounds="62,665,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,904,45,19" Id="EPMvSEhhJsyek6NAKq0KRO">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="HasZ" />
@@ -156,7 +120,7 @@
             <Pin Id="Tvq2WE8rXwCOxtpzl8sBmo" Name="Geometry" Kind="InputPin" />
             <Pin Id="TKvFHFKd3lYEoC3RO7avcH" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Jz2qHxKwyo9J78it4XcTgT" Comment="Has Z" Bounds="60,800,35,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Jz2qHxKwyo9J78it4XcTgT" Comment="Has Z" Bounds="60,944,35,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="GCY9rXlNHfiZm5mzUDunRU" Name="Create" />
         <Patch Id="OusLXOBGDNVys7ZPsKwRlW" Name="Update" />

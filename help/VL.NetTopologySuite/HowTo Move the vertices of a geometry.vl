@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="EKc9hvrKkEbcJjQ9t1HzWE" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="GMfNeCx1yGRufgKpjMjtuf" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="GMfNeCx1yGRufgKpjMjtuf" Location="VL.CoreLib" />
   <Patch Id="Sr9xgcX3H3CPuczpNuSZVi">
     <Canvas Id="Lq8J9ULU4VSaAbBCR69OqL" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -8,7 +8,7 @@
     ************************ Application ************************
 
 -->
-    <Node Name="Application" Bounds="100,100" Id="K0zhmmlB8c33v8uCF8J579">
+    <Node Name="Application" Bounds="100,298" Id="K0zhmmlB8c33v8uCF8J579">
       <p:NodeReference>
         <Choice Kind="ContainerDefinition" Name="Process" />
         <CategoryReference Kind="Category" Name="Primitive" />
@@ -16,7 +16,7 @@
       <Patch Id="IGmrSMOZiMZzwTFIStCTwB">
         <Canvas Id="NuMk7ubFfunnbwoRn6dP2W" CanvasType="Group">
           <Pad Id="CK755Yk6GnTwg886fyuBm9" Bounds="60,40,495,41" ShowValueBox="true" isIOBox="true" Value="Move the vertices of a geometry">
-            <p:TypeAnnotation>
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -24,8 +24,8 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="BUvVB1JWAcqzMQPPvKk8UB" Bounds="60,90,900,28" ShowValueBox="true" isIOBox="true" Value="Apply a matrix from VL's Transform nodes, move each vertex by a rule of your own, or shift a line sideways.">
-            <p:TypeAnnotation>
+          <Pad Id="BUvVB1JWAcqzMQPPvKk8UB" Bounds="60,90,600,226" ShowValueBox="true" isIOBox="true" Value="Apply a matrix from VL's Transform nodes, move each vertex by a rule of your own, or shift a line sideways.&#xD;&#xA;&#xD;&#xA;Top left, a TransformSRT with Rotation 0.25, a quarter turn, goes into Transform (Matrix); vvvv shows a version only in the tooltip, so its face reads Transform. Its matrix is Float32: for map data use Rotate, Translate and Scale.&#xD;&#xA;&#xD;&#xA;Top right, Coordinates gives every vertex, a ForEach moves each one to y + x * x * 0.05, a bend, and SetCoordinates puts them back: the same parts and rings, new places.&#xD;&#xA;&#xD;&#xA;Below, OffsetCurve shifts the road sideways: a positive distance goes left of the direction, a negative one right. Together they are the two kerbs of the road.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
@@ -33,12 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OWVwLPOl9h1lNB0sr824nM" Comment="House" Bounds="60,190,360,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 4 0, 4 3, 2 5, 0 3, 0 0))">
+          <Pad Id="OWVwLPOl9h1lNB0sr824nM" Comment="House" Bounds="60,388,360,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 4 0, 4 3, 2 5, 0 3, 0 0))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,240,70,19" Id="T918NSXM2UgpPmUN88Xcbh">
+          <Node Bounds="60,438,70,19" Id="T918NSXM2UgpPmUN88Xcbh">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -49,16 +49,18 @@
             <Pin Id="MeN7c79ZOxDsDaX9N1Ziiz" Name="Success" Kind="OutputPin" />
             <Pin Id="KGhyLzbhL81JCMbEnAnM5Y" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="EP0uihdct4bOI4bdYR3uSK" Comment="Rotation" Bounds="230,240,45,15" ShowValueBox="true" isIOBox="true" Value="0.25">
+          <Pad Id="EP0uihdct4bOI4bdYR3uSK" Comment="Rotation" Bounds="265,440,45,15" ShowValueBox="true" isIOBox="true" Value="0.25">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="160,290,85,19" Id="VZI425fFm5J9uNXNSjwrf1">
+          <Node Bounds="210,490,85,19" Id="VZI425fFm5J9uNXNSjwrf1">
             <p:NodeReference LastCategoryFullName="2D.Transform" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="TransformSRT" />
-              <CategoryReference Kind="Category" Name="Transform" NeedsToBeDirectParent="true"><p:OuterCategoryReference Kind="Category" Name="2D" NeedsToBeDirectParent="true" /></CategoryReference>
+              <CategoryReference Kind="Category" Name="Transform" NeedsToBeDirectParent="true">
+                <p:OuterCategoryReference Kind="Category" Name="2D" NeedsToBeDirectParent="true" />
+              </CategoryReference>
             </p:NodeReference>
             <Pin Id="R4Wc1H6W6JCSLMt998vgPd" Name="Input" Kind="InputPin" />
             <Pin Id="Dcas9Foe0OgrJ1518C5nIF" Name="Scaling" Kind="InputPin" />
@@ -66,7 +68,7 @@
             <Pin Id="AajnhypHQZ5fVm2Azxeo08" Name="Translation" Kind="InputPin" />
             <Pin Id="OZFw6LEZNtMVsVSLpLD4BK" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,340,115,19" Id="PmGGya3LG7W9GGxpcsDbaa">
+          <Node Bounds="100,540,115,19" Id="PmGGya3LG7W9GGxpcsDbaa">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Transform (Matrix)" />
@@ -76,7 +78,7 @@
             <Pin Id="VVRLYykfBoAeNzSoshHyzF" Name="Transformation" Kind="InputPin" />
             <Pin Id="LqMlIMlGV94vLBifXOG7vS" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,390,45,19" Id="M1rfiZDJCvyWBSP9br2Gxr">
+          <Node Bounds="60,588,45,19" Id="M1rfiZDJCvyWBSP9br2Gxr">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -86,7 +88,7 @@
             <Pin Id="EZRQEie8DSUtgQO4RkIflb" Name="Input 2" Kind="InputPin" />
             <Pin Id="TDdgzdiLuzLXVeJadJrFO9" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,430,130,19" Id="CT2bArSRXvqaEftz98H9eX">
+          <Node Bounds="60,628,130,19" Id="CT2bArSRXvqaEftz98H9eX">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryCollection" />
@@ -95,31 +97,13 @@
             <Pin Id="NSWpKHmgtMDq7UNLlKDTro" Name="Factory" Kind="InputPin" />
             <Pin Id="MXjjExcNNDmxkxn4mdGCsh" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="TUoQcSViybIBE5FAQ3fJF4" Comment="" Bounds="60,480,260,180" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Tz485KwGUAt5S0KvYxaDGK" Bounds="350,240,160,26" ShowValueBox="true" isIOBox="true" Value="&lt; A quarter turn.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="Q9TL3eG3tA2xTQDpXfqTYR" Bounds="190,340,300,62" ShowValueBox="true" isIOBox="true" Value="&lt; Transform (Matrix). Its matrix is Float32: for map data use Rotate, Translate and Scale.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="STRbupkAnLwzgQLIPbyOJq" Comment="Line" Bounds="640,190,240,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 10 0)">
+          <Pad Id="TUoQcSViybIBE5FAQ3fJF4" Comment="" Bounds="60,678,260,180" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="STRbupkAnLwzgQLIPbyOJq" Comment="Line" Bounds="640,388,240,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 10 0)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="640,240,70,19" Id="IgZj0cFhPSOTtFKl2KQV3e">
+          <Node Bounds="640,438,70,19" Id="IgZj0cFhPSOTtFKl2KQV3e">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -130,7 +114,7 @@
             <Pin Id="VAMrCzV9mZOJstbjfztW9l" Name="Success" Kind="OutputPin" />
             <Pin Id="BXhsp0FCMTK4dLam7f1jI2" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="640,280,60,19" Id="F4Satpvk85YkvUWev0X83K">
+          <Node Bounds="640,480,60,19" Id="F4Satpvk85YkvUWev0X83K">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Densify" />
@@ -144,7 +128,7 @@
             </Pin>
             <Pin Id="On6AexrizKbMbkiUaF1tWK" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="640,320,80,19" Id="KnwV3Wvb1ChF76LvhzAIeJ">
+          <Node Bounds="775,530,80,19" Id="KnwV3Wvb1ChF76LvhzAIeJ">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinates" />
@@ -152,7 +136,7 @@
             <Pin Id="AOQrbUEQACEY2kvuYjj2YU" Name="Geometry" Kind="InputPin" />
             <Pin Id="VLmS1mxGWMeMEJxw2tdedM" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="640,360,330,150" Id="B1M88fEmN5wGz3fijMG0Og">
+          <Node Bounds="763,574,161,217" Id="B1M88fEmN5wGz3fijMG0Og">
             <p:NodeReference LastCategoryFullName="Primitive" LastDependency="CoreLibBasics.vl">
               <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
               <Choice Kind="ApplicationStatefulRegion" Name="ForEach" />
@@ -163,66 +147,65 @@
               <Patch Id="BrxnLoiV6rGdVtTpco6QQS" Name="Create" ManuallySortedPins="true" />
               <Patch Id="Ma7xAHclngd5dkRVgZDqFD" Name="Update" ManuallySortedPins="true" />
               <Patch Id="P81OWHQhcbhKe6L6yIkSdi" Name="Dispose" ManuallySortedPins="true" />
-          <Node Bounds="670,380,46,19" Id="VmQNcRlw9b6jskIL1h6p3c">
-            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Split" />
-            </p:NodeReference>
-            <Pin Id="O0PrDISEPWNuRWIElKfuLg" Name="Coordinate" Kind="InputPin" />
-            <Pin Id="QQbSFhD2gU0nNDBQ341EXW" Name="X" Kind="OutputPin" />
-            <Pin Id="RsHXWVcYRwYy8lvJkCB2aM" Name="Y" Kind="OutputPin" />
-            <Pin Id="JuCuj4NJLgSDic9unogyIx" Name="Z" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="760,410,45,19" Id="K6oD3dEByd7qHkoYzorhjN">
-            <p:NodeReference LastCategoryFullName="Primitive.Float64" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="*" />
-              <CategoryReference Kind="Float64Type" Name="Float64" NeedsToBeDirectParent="true" />
-            </p:NodeReference>
-            <Pin Id="GJ4P69b4D15iE7EGqoeFb0" Name="Input" Kind="InputPin" />
-            <Pin Id="OeWdht2o5kXsSVonP3pzM0" Name="Input 2" Kind="InputPin" />
-            <Pin Id="Gq4MAEq2i5PxMNVtjTvkyQ" Name="Output" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="760,440,45,19" Id="RsUtbmVsmfFyGUdqf3kCos">
-            <p:NodeReference LastCategoryFullName="Primitive.Float64" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="*" />
-              <CategoryReference Kind="Float64Type" Name="Float64" NeedsToBeDirectParent="true" />
-              <PinReference Kind="InputPin" Name="Input 2" />
-            </p:NodeReference>
-            <Pin Id="ROLDfZujSfHdR63tQ5QcvO" Name="Input" Kind="InputPin" />
-            <Pin Id="FQs8WcqFHIZ9FIWg0UbZVX" Name="Input 2" Kind="InputPin" DefaultValue="0.05">
-              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-                <Choice Kind="TypeFlag" Name="Float64" />
-              </p:TypeAnnotation>
-            </Pin>
-            <Pin Id="LEA5wAeo93sQQsuXH5BSh0" Name="Output" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="720,470,45,19" Id="V6qqVXnrwJd0WVON3G1lXm">
-            <p:NodeReference LastCategoryFullName="Primitive.Float64" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="+" />
-              <CategoryReference Kind="Float64Type" Name="Float64" NeedsToBeDirectParent="true" />
-            </p:NodeReference>
-            <Pin Id="TXGHi4J5nDdQJp7Mo3SXgC" Name="Input" Kind="InputPin" />
-            <Pin Id="UuQS94awWdLp58KRH1qZqh" Name="Input 2" Kind="InputPin" />
-            <Pin Id="EAkp6WeD653yhu0aUCzE0c" Name="Output" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="850,470,70,19" Id="Ryjffxw1rVdgwtd9InTKxW">
-            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Coordinate" />
-            </p:NodeReference>
-            <Pin Id="N4XCpEWpcZaHnjP9jC4uAH" Name="X" Kind="InputPin" />
-            <Pin Id="RNMGKLLEYvhqYKTpRyevCN" Name="Y" Kind="InputPin" />
-            <Pin Id="L6JlTuPEMyb2nmWzXivn35" Name="Result" Kind="OutputPin" />
-          </Node>
+              <Node Bounds="777,600,46,19" Id="VmQNcRlw9b6jskIL1h6p3c">
+                <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="OperationCallFlag" Name="Split" />
+                </p:NodeReference>
+                <Pin Id="O0PrDISEPWNuRWIElKfuLg" Name="Coordinate" Kind="InputPin" />
+                <Pin Id="QQbSFhD2gU0nNDBQ341EXW" Name="X" Kind="OutputPin" />
+                <Pin Id="RsHXWVcYRwYy8lvJkCB2aM" Name="Y" Kind="OutputPin" />
+                <Pin Id="JuCuj4NJLgSDic9unogyIx" Name="Z" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="867,660,45,19" Id="K6oD3dEByd7qHkoYzorhjN">
+                <p:NodeReference LastCategoryFullName="Primitive.Float64" LastDependency="VL.CoreLib.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="OperationCallFlag" Name="*" />
+                  <CategoryReference Kind="Float64Type" Name="Float64" NeedsToBeDirectParent="true" />
+                </p:NodeReference>
+                <Pin Id="GJ4P69b4D15iE7EGqoeFb0" Name="Input" Kind="InputPin" />
+                <Pin Id="OeWdht2o5kXsSVonP3pzM0" Name="Input 2" Kind="InputPin" />
+                <Pin Id="Gq4MAEq2i5PxMNVtjTvkyQ" Name="Output" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="867,690,45,19" Id="RsUtbmVsmfFyGUdqf3kCos">
+                <p:NodeReference LastCategoryFullName="Primitive.Float64" LastDependency="VL.CoreLib.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="OperationCallFlag" Name="*" />
+                  <CategoryReference Kind="Float64Type" Name="Float64" NeedsToBeDirectParent="true" />
+                  <PinReference Kind="InputPin" Name="Input 2" />
+                </p:NodeReference>
+                <Pin Id="ROLDfZujSfHdR63tQ5QcvO" Name="Input" Kind="InputPin" />
+                <Pin Id="FQs8WcqFHIZ9FIWg0UbZVX" Name="Input 2" Kind="InputPin" DefaultValue="0.05">
+                  <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                    <Choice Kind="TypeFlag" Name="Float64" />
+                  </p:TypeAnnotation>
+                </Pin>
+                <Pin Id="LEA5wAeo93sQQsuXH5BSh0" Name="Output" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="827,720,45,19" Id="V6qqVXnrwJd0WVON3G1lXm">
+                <p:NodeReference LastCategoryFullName="Primitive.Float64" LastDependency="VL.CoreLib.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="OperationCallFlag" Name="+" />
+                  <CategoryReference Kind="Float64Type" Name="Float64" NeedsToBeDirectParent="true" />
+                </p:NodeReference>
+                <Pin Id="TXGHi4J5nDdQJp7Mo3SXgC" Name="Input" Kind="InputPin" />
+                <Pin Id="UuQS94awWdLp58KRH1qZqh" Name="Input 2" Kind="InputPin" />
+                <Pin Id="EAkp6WeD653yhu0aUCzE0c" Name="Output" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="777,752,70,19" Id="Ryjffxw1rVdgwtd9InTKxW">
+                <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="OperationCallFlag" Name="Coordinate" />
+                </p:NodeReference>
+                <Pin Id="N4XCpEWpcZaHnjP9jC4uAH" Name="X" Kind="InputPin" />
+                <Pin Id="RNMGKLLEYvhqYKTpRyevCN" Name="Y" Kind="InputPin" />
+                <Pin Id="L6JlTuPEMyb2nmWzXivn35" Name="Result" Kind="OutputPin" />
+              </Node>
             </Patch>
-            <ControlPoint Id="QPNGeQTJJmJAUM5OhUpwBS" Bounds="670,360" Alignment="Top" />
-            <ControlPoint Id="N3Q86Gg8fzbX4ItrNzzcLI" Bounds="670,510" Alignment="Bottom" />
-
+            <ControlPoint Id="QPNGeQTJJmJAUM5OhUpwBS" Bounds="777,580" Alignment="Top" />
+            <ControlPoint Id="N3Q86Gg8fzbX4ItrNzzcLI" Bounds="777,785" Alignment="Bottom" />
           </Node>
-          <Node Bounds="640,540,100,19" Id="Dq6JJ7Y1K0n1H2kI9IEiGf">
+          <Node Bounds="680,830,100,19" Id="Dq6JJ7Y1K0n1H2kI9IEiGf">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SetCoordinates" />
@@ -232,7 +215,7 @@
             <Pin Id="AH1iSgm1XSbBjJ6gh2cNXm" Name="Coordinates" Kind="InputPin" />
             <Pin Id="TO7hB3PHRnLInXZmHbJ3PJ" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="640,580,45,19" Id="Mc05zXCUT8dyigD5KIAX1Y">
+          <Node Bounds="640,870,45,19" Id="Mc05zXCUT8dyigD5KIAX1Y">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -242,7 +225,7 @@
             <Pin Id="AqC6HveoHI9U5Q57XRQi83" Name="Input 2" Kind="InputPin" />
             <Pin Id="Lyb2unonAh6fAZ5Ctrme5p" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="640,620,130,19" Id="Q6adEq0u20VNoHEqibAAIN">
+          <Node Bounds="640,910,130,19" Id="Q6adEq0u20VNoHEqibAAIN">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryCollection" />
@@ -251,31 +234,13 @@
             <Pin Id="Pk6tYHOeg9yRdHxtlpYR3C" Name="Factory" Kind="InputPin" />
             <Pin Id="GSLpthWW4zUKKUWCBvaKyg" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Jv81FiE1Z5NnC4YjHrNA0p" Comment="" Bounds="640,660,260,180" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="ObKEunM6H5LhpgkMETo4ES" Bounds="760,320,240,44" ShowValueBox="true" isIOBox="true" Value="&lt; Each vertex: y + x * x * 0.05, a bend.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="BIJKLAXgWcAWq7IQfimthc" Bounds="760,540,240,44" ShowValueBox="true" isIOBox="true" Value="&lt; Same parts and rings, new places.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="CU6aYbhi4RUN2oKcOc9ILg" Comment="Road" Bounds="60,720,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 6 0, 10 4)">
+          <Pad Id="Jv81FiE1Z5NnC4YjHrNA0p" Comment="" Bounds="642,960,260,180" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="CU6aYbhi4RUN2oKcOc9ILg" Comment="Road" Bounds="60,918,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 6 0, 10 4)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,770,70,19" Id="SN61D6OiykQdsiIMmzZAK8">
+          <Node Bounds="60,968,70,19" Id="SN61D6OiykQdsiIMmzZAK8">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -286,7 +251,7 @@
             <Pin Id="SCawJ6F6Ag4xKJTqBLuzv2" Name="Success" Kind="OutputPin" />
             <Pin Id="Qv7lj4S4QzSR9Bq0Adcv55" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,820,80,19" Id="BQyubZRt5LSjJSo9LJ1WE8">
+          <Node Bounds="100,1040,80,19" Id="BQyubZRt5LSjJSo9LJ1WE8">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="OffsetCurve" />
@@ -301,7 +266,7 @@
             </Pin>
             <Pin Id="SY0SdwB9ORLGEBMDv9eQ1g" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="180,820,80,19" Id="T0us7L7apovpyOZb1QrCnv">
+          <Node Bounds="191,1040,80,19" Id="T0us7L7apovpyOZb1QrCnv">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="OffsetCurve" />
@@ -315,7 +280,7 @@
             </Pin>
             <Pin Id="AGyeQKWghS7wqJbIr4qrnw" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,860,45,19" Id="BznuOGEIImTTdLibIFERhW">
+          <Node Bounds="60,1078,85,19" Id="BznuOGEIImTTdLibIFERhW">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -324,27 +289,9 @@
             <Pin Id="KLYy2D1lv8HSgakyaoZjnR" Name="Input" Kind="InputPin" />
             <Pin Id="JDtm563QTxcfpfm6Dzb4kN" Name="Input 2" Kind="InputPin" />
             <Pin Id="U93pWg1fOYYLmMHLSnDQVS" Name="Result" Kind="OutputPin" />
+            <Pin Id="FoqSbjQnmOrNX0oNa064tT" Name="Input 3" Kind="InputPin" />
           </Node>
-          <Node Bounds="60,890,130,19" Id="QncSXVJ3juoq5biCP8X7t5">
-            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="GeometryCollection" />
-            </p:NodeReference>
-            <Pin Id="BYRBjjjCQHV8FJ821FniXJ" Name="Geometries" Kind="InputPin" />
-            <Pin Id="BLwsmvRdnZuLCRxU794cNY" Name="Factory" Kind="InputPin" />
-            <Pin Id="UwAGA7NvD2YfxHwKmWnoEG" Name="Result" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="60,920,45,19" Id="FtnQ5mEZK5zi0Dwl1huyAt">
-            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="OperationCallFlag" Name="Cons" />
-              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
-            </p:NodeReference>
-            <Pin Id="HoPHtylWME92UIIeTaMIiB" Name="Input" Kind="InputPin" />
-            <Pin Id="QGNYmbZXtC8EzQnDSILiwd" Name="Input 2" Kind="InputPin" />
-            <Pin Id="Q9oxOwEoNxSVprJsAoxcga" Name="Result" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="60,950,130,19" Id="CMuzaxRx0S3U0dAeJQ4ZYu">
+          <Node Bounds="60,1148,130,19" Id="CMuzaxRx0S3U0dAeJQ4ZYu">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryCollection" />
@@ -353,24 +300,16 @@
             <Pin Id="SlfYiIAM6HLkkTn9y214SZ" Name="Factory" Kind="InputPin" />
             <Pin Id="KAZzitO8MIh0jQDDrqPeqV" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="AX46QRBy91Yx7UbPfIFkuF" Comment="" Bounds="60,990,260,180" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="HFD8aM8wzqPUqzZuevJ1M8" Bounds="290,820,280,44" ShowValueBox="true" isIOBox="true" Value="&lt; Positive: left of the direction. Negative: right.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
+          <Pad Id="AX46QRBy91Yx7UbPfIFkuF" Comment="" Bounds="62,1190,260,180" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="IKed3yCR1HpNXGbJ4qudGV" Comment="Distance" Bounds="177,990,35,15" ShowValueBox="true" isIOBox="true" Value="1">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="KF1bqlZiGEcbIgxEK2Qm5D" Bounds="340,990,200,44" ShowValueBox="true" isIOBox="true" Value="&lt; The two kerbs of the road.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
+          <Pad Id="JSphCb4cbryM7oViWR0gbN" Comment="Distance" Bounds="291,991,35,15" ShowValueBox="true" isIOBox="true" Value="-1">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
           </Pad>
         </Canvas>
         <Patch Id="McVquB071tkDzqvPVn3psa" Name="Create" />
@@ -409,15 +348,15 @@
         <Link Id="KYy9IOQFubrQrgdvC8vA8s" Ids="CU6aYbhi4RUN2oKcOc9ILg,GdtfrVK33xTu619PAYrz2g" />
         <Link Id="Q0DGhKhjMREde1Js7AuLxK" Ids="KpPfpr17WlVmakd2zjnZiz,KTIsYZYUdLzac5B1pGmgpG" />
         <Link Id="TcdOGOwvFFeXNcm3GjSKh5" Ids="KpPfpr17WlVmakd2zjnZiz,O399R1nybGg8kV6geC9HtP" />
-        <Link Id="M5geyaEVAxSEnTKekaSznc" Ids="SY0SdwB9ORLGEBMDv9eQ1g,KLYy2D1lv8HSgakyaoZjnR" />
-        <Link Id="T499DENihtzlaX9WHXgHac" Ids="AGyeQKWghS7wqJbIr4qrnw,JDtm563QTxcfpfm6Dzb4kN" />
-        <Link Id="Q5PIAT76GfZQyfodtxWx4D" Ids="U93pWg1fOYYLmMHLSnDQVS,BYRBjjjCQHV8FJ821FniXJ" />
-        <Link Id="S2klg7XvVyd6amh47JD7o0" Ids="UwAGA7NvD2YfxHwKmWnoEG,HoPHtylWME92UIIeTaMIiB" />
-        <Link Id="BWresi6Y9p5OBqtD7pXx38" Ids="KpPfpr17WlVmakd2zjnZiz,QGNYmbZXtC8EzQnDSILiwd" />
-        <Link Id="LmofWuJ11hj3DoKLID3Vy7" Ids="Q9oxOwEoNxSVprJsAoxcga,Lfezpx68C798A5qeOTTY75" />
         <Link Id="SVWtDq06d77P34bt8QqAdw" Ids="KAZzitO8MIh0jQDDrqPeqV,AX46QRBy91Yx7UbPfIFkuF" />
+        <Link Id="UNdrDl8hvl2MvtTdLy7Kv5" Ids="U93pWg1fOYYLmMHLSnDQVS,Lfezpx68C798A5qeOTTY75" />
+        <Link Id="Op3n09407K3N4IZUe6JdCX" Ids="KpPfpr17WlVmakd2zjnZiz,KLYy2D1lv8HSgakyaoZjnR" />
+        <Link Id="M1KE4wf2nB1PRdGbuZEImN" Ids="SY0SdwB9ORLGEBMDv9eQ1g,JDtm563QTxcfpfm6Dzb4kN" />
+        <Link Id="MnhDELNG64PQVxfaR2eYOa" Ids="AGyeQKWghS7wqJbIr4qrnw,FoqSbjQnmOrNX0oNa064tT" />
+        <Link Id="SONy9WQco59MpD22f7ZbVe" Ids="IKed3yCR1HpNXGbJ4qudGV,DVWzdNcau8oy3HEEnyNqPY" />
+        <Link Id="JAYJzpZuCELMuCWrwWrzOx" Ids="JSphCb4cbryM7oViWR0gbN,RXQ5JmVfclD6Iny75zK5aU" />
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="ICO5CdoxJhswQdjZnNPVBQ" Location="VL.NetTopologySuite" Version="0.0.0" />
+  <NugetDependency Id="ICO5CdoxJhswQdjZnNPVBQ" Location="VL.NetTopologySuite" />
 </Document>
