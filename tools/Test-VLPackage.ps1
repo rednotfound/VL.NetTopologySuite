@@ -203,18 +203,20 @@ foreach ($helpDoc in $helpDocs) {
         Fail "help\$name contains a <ProjectDependency>. Shipped documents must not reference a .csproj."
     }
 
-    # Every dependency on a package from this repository must be the 0.0.0 sentinel, not
-    # whichever version vvvv resolved while authoring -- see tools\Normalize-HelpPatches.ps1.
-    # A patch may reference more than one of them, so check them all rather than the first.
+    # Every dependency on a package from this repository must be the 0.0.0 sentinel, or carry no
+    # Version at all, not whichever version vvvv resolved while authoring -- see
+    # tools\Normalize-HelpPatches.ps1. vvvv 8 saves the dependency WITHOUT a Version (2026-12-20:
+    # 18 patches saved in the GUI, all compiling), as vvvv's own shipped help does; both forms
+    # take whatever version is installed. A patch may reference more than one, so check them all.
     $localNames = @($Packages | ForEach-Object { $_.BaseName })
-    $pins = @([regex]::Matches($helpRaw, '<NugetDependency\b[^>]*\bLocation="([^"]*)"[^>]*\bVersion="([^"]*)"') |
+    $pins = @([regex]::Matches($helpRaw, '<NugetDependency\b[^>]*\bLocation="([^"]*)"(?:[^>]*\bVersion="([^"]*)")?[^>]*/?>') |
         Where-Object { $_.Groups[1].Value -in $localNames })
 
     if ($pins.Count -eq 0) {
         Fail "help\$name declares no dependency on any package in this repository, so none of its nodes will resolve."
     }
     foreach ($pin in $pins) {
-        if ($pin.Groups[2].Value -ne '0.0.0') {
+        if ($pin.Groups[2].Success -and $pin.Groups[2].Value -ne '0.0.0') {
             Fail "help\$name pins $($pin.Groups[1].Value) $($pin.Groups[2].Value); it must be 0.0.0 or it will ask for that exact version forever. Run tools\Normalize-HelpPatches.ps1."
         }
     }

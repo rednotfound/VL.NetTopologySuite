@@ -8,37 +8,23 @@ comment; the work is deciding whether they earn a node, not writing them.
 
 ---
 
-## Where it stands — end of 2026-12-12 (read this first in a new session)
+## Where it stands — 2026-12-20 (read this first in a new session)
 
 - **Published:** `0.0.10-alpha` on nuget.org (2026-11-18).
-- **Working version:** `0.0.11-alpha` on `main` at `af0b3f8`. It is unpublished, and the maintainer
-  publishes.
-  - It targets vvvv gamma 8.0 (net10.0); the family no longer releases for 7.x.
-  - 103 public nodes, 30 help patches, 900 tests.
-- **Waiting in `0.0.11-alpha`**, in merge order:
-  1. vvvv 8.0.
-  2. The node review (docs/REVIEW-NODES.md). It has **two link-breaking changes**: B1
-     `Nearest Points` was renamed `NearestPoints`, and B2 `ShortestPath` From/To now take a
-     `Coordinate`. VL.Overworld's Tutorial 1.4 must replace that node when it moves to `0.0.11`.
-  3. The bridge: SKPath and Vector2 rings (PR #19).
-  4. Spatial queries: `Nearest`, Query's `Predicate`, `Indices`, and the world example (PR #20).
-  5. What only a GIS does (PR #21).
-  6. `RobustnessTests` and its five fixes (PR #22). Two of them change behaviour on bad input:
-     `MinimumBoundingCircle` on coincident points now gives radius 0, and `ConcaveHull` on NaN now
-     gives an empty polygon.
-  7. Self-sufficiency (PR #23).
-  
-  The release notes should name the two link-breaking changes. The process is in docs/RELEASE.md
-  and the `vvvv-package-release` skill.
+- **Being released:** `0.0.11-alpha` (2026-12-20; the maintainer chose `0.0.11` over `0.1.0-alpha`).
+  It targets vvvv gamma 8.0 (net10.0); the family no longer releases for 7.x. 111 public nodes,
+  32 help patches. The maintainer uploads; the release notes in the nuspec name the two
+  link-breaking changes (B1 `NearestPoints`, B2 `ShortestPath` From/To `Coordinate`; VL.Overworld
+  moves when it takes this version) and the two changed answers on awkward input.
+- **Since 0.0.10-alpha**, in merge order: vvvv 8.0 and the node review (docs/REVIEW-NODES.md); the
+  bridge (PR #19); spatial queries (PR #20); what only a GIS does (PR #21); `RobustnessTests` (PR
+  #22); self-sufficiency (PR #23); step 5, twelve members of `Geometry` (PR #25); every help patch
+  rewritten with one introduction, the two big ones split into process definitions (PR #26); the
+  repository keeps only development files (PR #27, #28).
 - **Not yet verified by hand:**
   - F1 in the GUI on the nodes added since the bridge.
   - The world example under a real mouse: the country names, and the hover.
-  - The full picture suite was last run complete after PR #22. After that, only the changed
-    pictures were recorded.
-- **Next:** step 5 below, now a small batch of nodes (decided 2026-12-16: wrap, do not teach the raw
-  path). Then
-  release `0.0.11-alpha` when the maintainer chooses. Not yet built from step 3:
-  `LargestEmptyCircle` and `LineSequencer`.
+- **Next:** not yet built from step 3: `LargestEmptyCircle` and `LineSequencer`.
 - **Each step has a design doc**, with the measurements, the maintainer's decisions and the node
   review:
   - DESIGN-BRIDGE
