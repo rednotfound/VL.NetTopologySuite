@@ -435,12 +435,13 @@ the move to vvvv 8.0):
 |---|---|---|
 | `dotnet test` | a node computes the right thing, and **every input pin is wired** | xunit, no vvvv. `PinCoverageTests` reads all 182 input pins from the assembly and fails for one without a case; `PinSensitivityTests` changes each from a base value and requires an output to change; `NodeShapeTests` holds the node rules (Success then Error Message last, Spread outputs, angles in cycles) |
 | `tools\Test-Patches.ps1` | every help patch **starts** in vvvv 8 without an error | VL.TestFramework (vvvv's own NUnit harness): its compiler, then one frame of its runtime. Three negative tests must fail with their own message |
-| `tools\Test-HelpPictures.ps1` | every help patch **shows** what it showed before: the values, the drawn Geometry IOBoxes | vvvv opened, its editor photographed, compared with `test\VL.NetTopologySuite.PatchTests\Pictures` (fail above 0.002 % of pixels: a wrong readout moves about 0.01 %). About a minute a patch; needs the screen and no other vvvv |
+| `tools\Test-HelpPictures.ps1` | every help patch **shows** what it showed before: the values, the drawn Geometry IOBoxes | vvvv opened, its editor photographed, compared with reference pictures kept on this machine only, in `test\VL.NetTopologySuite.PatchTests\Pictures` (fail above 0.002 % of pixels: a wrong readout moves about 0.01 %). About a minute a patch; needs the screen and no other vvvv |
 | a person in vvvv | the Geometry Editor window, the mouse, F1 | the help patches |
 
 Every check was negative-tested: something broken on purpose, and the check went red for it. A
 change meant to show on screen updates its picture: `Test-HelpPictures.ps1 -Name <patch> -Update`,
-look at it, commit it with the change.
+then look at it. The pictures stay out of the repository (`.gitignore`): they are screenshots of one
+machine, so a new machine makes its own with `-Update` first.
 
 ---
 
