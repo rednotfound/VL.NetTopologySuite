@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="R8qpaSZzjKoCoAz7gAVWOG" Bounds="60,90,600,46" ShowValueBox="true" isIOBox="true" Value="Well-Known Binary is how a database stores a geometry. PostGIS prints it as hex text: the (Hex) versions read and write that text.">
+          <Pad Id="R8qpaSZzjKoCoAz7gAVWOG" Bounds="60,90,600,208" ShowValueBox="true" isIOBox="true" Value="Well-Known Binary is how a database stores a geometry. PostGIS prints it as hex text: the (Hex) versions read and write that text. vvvv shows a version only in the tooltip, so the two on the left and in the middle read FromWKB and ToWKB on their faces.&#xD;&#xA;&#xD;&#xA;On the left, FromWKB (Hex) reads text pasted from PostGIS (ST_AsHexEWKB). The SRID inside wins over the Factory's; plain WKB gets the Factory's, 0 when unconnected. In the middle, ToWKB (Hex) writes it: Include SRID writes PostGIS's EWKB, so the SRID travels with it, where WKT has no place for it. Z is dropped unless Include Z is on.&#xD;&#xA;&#xD;&#xA;On the right, ToWKB and FromWKB handle the bytes themselves: for a database column, a file or a message. FromWKB takes them, or a Spread of Byte.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,12 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="ONO0aVUInzypUmofYey5TV" Comment="" Bounds="60,170,400,15" ShowValueBox="true" isIOBox="true" Value="0103000020E61000000200000005000000000000000000000000000000000000000000000000000840000000000000000000000000000008400000000000000040000000000000000000000000000000400000000000000000000000000000000005000000000000000000F03F000000000000E03F0000000000000040000000000000E03F0000000000000040000000000000F83F000000000000F03F000000000000F83F000000000000F03F000000000000E03F">
+          <Pad Id="ONO0aVUInzypUmofYey5TV" Comment="" Bounds="60,332,400,15" ShowValueBox="true" isIOBox="true" Value="0103000020E61000000200000005000000000000000000000000000000000000000000000000000840000000000000000000000000000008400000000000000040000000000000000000000000000000400000000000000000000000000000000005000000000000000000F03F000000000000E03F0000000000000040000000000000E03F0000000000000040000000000000F83F000000000000F03F000000000000F83F000000000000F03F000000000000E03F">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,210,100,19" Id="JilmExzxaOLUWRalP0RUHT">
+          <Node Bounds="60,372,100,19" Id="JilmExzxaOLUWRalP0RUHT">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKB (Hex)" />
@@ -49,8 +49,8 @@
             <Pin Id="SzXJ4A4CypjlakEXt8zD4L" Name="Result" Kind="OutputPin" />
             <Pin Id="G5VuQces5PwRSzmCWkJvmj" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="TQDZxVKy7owTBOcM6YFjXd" Comment="" Bounds="60,250,180,120" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="280,250,40,19" Id="LFKItgWt9l5Xqk2S0FXQWk">
+          <Pad Id="TQDZxVKy7owTBOcM6YFjXd" Comment="" Bounds="60,412,180,120" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="280,412,40,19" Id="LFKItgWt9l5Xqk2S0FXQWk">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SRID" />
@@ -59,22 +59,13 @@
             <Pin Id="M78kXMtOApbd1rgYen7L7e" Name="Geometry" Kind="InputPin" />
             <Pin Id="DGK1gfATpUakSbBIeeWpEr" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Dz6KV84pVCFzswt8dw8ABf" Comment="SRID" Bounds="280,290,60,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="I7Cu2w73HWlrs8caQdHLSj" Bounds="60,390,400,62" ShowValueBox="true" isIOBox="true" Value="&lt; FromWKB (Hex), pasted from PostGIS (ST_AsHexEWKB). The SRID inside wins over the Factory's; plain WKB gets the Factory's, 0 when unconnected.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="HRLz8UUK1iS1R7aaDgedu7" Comment="" Bounds="540,170,300,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 3 0, 3 2, 0 2, 0 0))">
+          <Pad Id="Dz6KV84pVCFzswt8dw8ABf" Comment="SRID" Bounds="280,452,60,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="HRLz8UUK1iS1R7aaDgedu7" Comment="" Bounds="540,332,300,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 3 0, 3 2, 0 2, 0 0))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="700,210,100,19" Id="QpXjq64nwogFea4zHdzSyv">
+          <Node Bounds="700,372,100,19" Id="QpXjq64nwogFea4zHdzSyv">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryFactory" />
@@ -88,7 +79,7 @@
             </Pin>
             <Pin Id="JDSDVCh0knGvTGK7dernW1" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="540,250,90,19" Id="J7ndjJr4S2fCqDfbDRa5lv">
+          <Node Bounds="540,412,90,19" Id="J7ndjJr4S2fCqDfbDRa5lv">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -99,12 +90,12 @@
             <Pin Id="CjvbysDQFOjGeUOVhkwZ9x" Name="Result" Kind="OutputPin" />
             <Pin Id="Fuym9sBmwV0oJ2GOKvWjOa" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="CG68wNoUZsxxiKB2BhEzS9" Comment="Include SRID" Bounds="640,290,40,15" ShowValueBox="true" isIOBox="true" Value="True">
+          <Pad Id="CG68wNoUZsxxiKB2BhEzS9" Comment="Include SRID" Bounds="640,452,40,15" ShowValueBox="true" isIOBox="true" Value="True">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Boolean" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="540,330,120,19" Id="OioaxNRmQvbhv9cRuvKtzu">
+          <Node Bounds="540,492,120,19" Id="OioaxNRmQvbhv9cRuvKtzu">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKB (Hex)" />
@@ -115,22 +106,13 @@
             <Pin Id="Ca75QT9hpsNA22XIivUXF8" Name="Include Z" Kind="InputPin" />
             <Pin Id="M00gcuDjc104J0sSQbJ26R" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="K6F3NVOYOyTKpR5gWiI2CT" Comment="" Bounds="540,370,400,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="HZfYM2kFU68pvH3zugegpS" Bounds="540,410,400,62" ShowValueBox="true" isIOBox="true" Value="&lt; ToWKB (Hex). Include SRID writes PostGIS's EWKB, so the SRID travels with it - WKT has no place for it. Z is dropped unless Include Z is on.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="MCkt5tgwYJhVKJimkH1bCH" Comment="" Bounds="1020,170,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 1 2, 2 1, 3 3)">
+          <Pad Id="K6F3NVOYOyTKpR5gWiI2CT" Comment="" Bounds="540,532,400,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="MCkt5tgwYJhVKJimkH1bCH" Comment="" Bounds="1020,332,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 1 2, 2 1, 3 3)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="1020,210,90,19" Id="Hzg4ZK8pxrVxXRLegHCtJo">
+          <Node Bounds="1020,372,90,19" Id="Hzg4ZK8pxrVxXRLegHCtJo">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -141,7 +123,7 @@
             <Pin Id="OC2Bs1m1zA03pFsXl6CV5r" Name="Result" Kind="OutputPin" />
             <Pin Id="TAIFALmmrqtE0ZmJk9Pe01" Name="Success" Kind="OutputPin" />
           </Node>
-          <Node Bounds="1020,250,90,19" Id="HGS4dyelcnpV9fNKGHnHDz">
+          <Node Bounds="1020,412,90,19" Id="HGS4dyelcnpV9fNKGHnHDz">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKB" />
@@ -152,8 +134,8 @@
             <Pin Id="JhtG2qfIaKf5GhEFiDTI0Z" Name="Include Z" Kind="InputPin" />
             <Pin Id="MhF2ADWbdxjpYFlgAcMM2t" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="LygIZmnuA3ZPIsY4DSr17I" Comment="Bytes" Bounds="1180,250,120,60" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="1020,330,90,19" Id="GjcbfzxjzbEAk9SQ7TjmOr">
+          <Pad Id="LygIZmnuA3ZPIsY4DSr17I" Comment="Bytes" Bounds="1180,412,120,60" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="1020,492,90,19" Id="GjcbfzxjzbEAk9SQ7TjmOr">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKB" />
@@ -164,16 +146,7 @@
             <Pin Id="ADsAGNnvPyWMsie1us6ILY" Name="Result" Kind="OutputPin" />
             <Pin Id="FyceIPyJWrrDloLUIVVGm4" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="NXpGPYxREPi4b9xQQ0cOiK" Comment="" Bounds="1020,370,180,120" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="SbEQf5fIGUFP9lGdMpgQLK" Bounds="1020,510,300,80" ShowValueBox="true" isIOBox="true" Value="&lt; ToWKB and FromWKB, the bytes themselves: for a database column, a file or a message. FromWKB takes them, or a Spread of Byte.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
+          <Pad Id="NXpGPYxREPi4b9xQQ0cOiK" Comment="" Bounds="1020,532,180,120" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="OjvJqfla7Lv77bVO6WiFpE" Name="Create" />
         <Patch Id="HP5Z3XZsl18Wgt0WJA2Lvk" Name="Update" />

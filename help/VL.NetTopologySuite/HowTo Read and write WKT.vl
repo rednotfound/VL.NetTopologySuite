@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="CLYkwk14nkECrzNbOzKV7y" Bounds="60,95,480,64" ShowValueBox="true" isIOBox="true" Value="Well-Known Text is the plain-text form of a geometry, and the quickest way to get one into a patch. Edit the box and watch type, area and SRID follow.">
+          <Pad Id="CLYkwk14nkECrzNbOzKV7y" Bounds="60,95,600,262" ShowValueBox="true" isIOBox="true" Value="Well-Known Text is the plain-text form of a geometry, and the quickest way to get one into a patch. Edit the WKT box and watch type, area and SRID follow. Try these:&#xD;&#xA;POINT (139.7671 35.6812)&#xD;&#xA;LINESTRING (0 0, 1 1, 2 0)&#xD;&#xA;POLYGON ((0 0, 1 0, 1 1, 0 1))   unclosed: it is closed for you&#xD;&#xA;SRID=4326;POINT (1 2)   the SRID travels along&#xD;&#xA;&#xD;&#xA;Break the text on purpose: Success goes False and the geometry goes empty. FromWKT never throws, because half-typed text is the normal state of a box being edited. SRID 0 means unset, as the creation nodes say; NetTopologySuite's own reader would say -1, and this package corrects it so one number means &quot;nobody said&quot;.&#xD;&#xA;&#xD;&#xA;ToWKT does not carry the SRID back out: plain WKT has nowhere to put it. Z is dropped too unless Include Z is on.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,21 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="VoEGDObH6HUA8OtIueJ34x" Comment="WKT" Bounds="60,170,400,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))">
+          <Pad Id="VoEGDObH6HUA8OtIueJ34x" Comment="WKT" Bounds="60,368,400,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="Vm6W1iWYFsKUpQA1TAzDzk" Bounds="580,170,380,116" ShowValueBox="true" isIOBox="true" Value="&lt; Try these:&#xD;&#xA;POINT (139.7671 35.6812)&#xD;&#xA;LINESTRING (0 0, 1 1, 2 0)&#xD;&#xA;POLYGON ((0 0, 1 0, 1 1, 0 1))   unclosed - closed for you&#xD;&#xA;SRID=4326;POINT (1 2)   the SRID travels along">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,220,90,19" Id="Srj4s9VyFfcdufAoEso80L">
+          <Node Bounds="60,418,90,19" Id="Srj4s9VyFfcdufAoEso80L">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -58,17 +49,8 @@
             <Pin Id="Q8y5IhzojDdx6KYJT2wUkB" Name="Result" Kind="OutputPin" />
             <Pin Id="BPhb82JVD4JXaVxsr8KP72" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="JBe7nTQdiIq6FDpxj4QklN" Comment="Success" Bounds="200,220,60,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="D6XM5leAavrGu3u3RDOGgm" Bounds="580,294,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Break the text on purpose: Success goes False and the geometry goes empty. The node never throws - half-typed text is the normal state of a box being edited.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="99,440,110,19" Id="Be0QDjUj1Q83bISufumMeC">
+          <Pad Id="JBe7nTQdiIq6FDpxj4QklN" Comment="Success" Bounds="200,418,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="99,638,110,19" Id="Be0QDjUj1Q83bISufumMeC">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryType" />
@@ -77,8 +59,8 @@
             <Pin Id="E7VGqFTWNWYMXRrrrjD2E2" Name="Geometry" Kind="InputPin" />
             <Pin Id="PmBbzBCySUN66T36mSvyhN" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Q1eTZCi8D6KPQ9ysnnXu38" Comment="Type" Bounds="99,480,120,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="269,440,50,19" Id="SpqHorPoDLt3lb3WXaa49s">
+          <Pad Id="Q1eTZCi8D6KPQ9ysnnXu38" Comment="Type" Bounds="99,678,120,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="269,638,50,19" Id="SpqHorPoDLt3lb3WXaa49s">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Area" />
@@ -87,8 +69,8 @@
             <Pin Id="JtqJv24bvOuIN6aleMvEKJ" Name="Geometry" Kind="InputPin" />
             <Pin Id="Hfk1uXQomFqUbV7UDEVb4r" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="P8e52CKpTBUV3BREvKSAKa" Comment="Area" Bounds="269,480,80,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="399,440,50,19" Id="FVHmbNT7W7K6HlR23crWvi">
+          <Pad Id="P8e52CKpTBUV3BREvKSAKa" Comment="Area" Bounds="269,678,80,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="399,638,50,19" Id="FVHmbNT7W7K6HlR23crWvi">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SRID" />
@@ -97,17 +79,8 @@
             <Pin Id="THJ5wPY7ZcbJn5mpQmE6pO" Name="Geometry" Kind="InputPin" />
             <Pin Id="Rfzx2tclNRz4fm5NRZRoVS" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="JK8auEo5ECQO5lzZaaJo3g" Comment="SRID" Bounds="399,480,60,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="D1UsBcR3tK09B6EyD5czt3" Bounds="580,382,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; SRID 0 means &quot;unset&quot;, the same as the creation nodes say. NetTopologySuite's own reader would say -1 here; this package corrects it so one number means &quot;nobody said&quot;.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,550,90,19" Id="M4sgdUf6Qp6tc3H1qFHGRY">
+          <Pad Id="JK8auEo5ECQO5lzZaaJo3g" Comment="SRID" Bounds="399,678,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,748,90,19" Id="M4sgdUf6Qp6tc3H1qFHGRY">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -117,17 +90,8 @@
             <Pin Id="JBXWHysNotvmGfeRw4wysh" Name="Include Z" Kind="InputPin" />
             <Pin Id="InDbfZDjSddncSR4oFxiS8" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="MFYUcxMgykJFFt0PU03qIj" Comment="WKT" Bounds="60,590,400,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="SDIi3LrwTg8hL9fJsILesk" Bounds="580,470,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; ToWKT does NOT carry the SRID back out - plain WKT has nowhere to put it. Z is dropped too unless Include Z is on.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="VWJ3WKxeAT1aFqx7t34DCs" Comment="Geometry" Bounds="62,271,180,120" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="MFYUcxMgykJFFt0PU03qIj" Comment="WKT" Bounds="60,788,400,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="VWJ3WKxeAT1aFqx7t34DCs" Comment="Geometry" Bounds="62,469,180,120" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="BVYSzGOauoUPBoxhGVuC3l" Name="Create" />
         <Patch Id="RKxjr5X4fIvX4526zqp5ar" Name="Update" />

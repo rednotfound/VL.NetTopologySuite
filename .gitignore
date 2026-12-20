@@ -46,6 +46,9 @@ deps/
 scratch/
 
 # Test-HelpPictures writes what differed here; never committed
+# Test-HelpPictures' reference pictures are this machine's screenshots (window sizes, fonts): local only,
+# never in an open-source repository (the maintainer, 2026-12-20, as VL.Mapsui). A new machine makes its own with -Update.
+test/VL.NetTopologySuite.PatchTests/Pictures/
 test/VL.NetTopologySuite.PatchTests/Pictures-failed/
 
 # Claude's working notes for this machine - kept locally, not in the public repository (the maintainer, 2026-12-12, as VL.Mapsui since 2026-12-10)

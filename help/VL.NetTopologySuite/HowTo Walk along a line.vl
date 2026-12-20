@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="OnKbs6dxJYpPWvhkxCzDt7" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="DD8qa62xRjFOhpAhOgtiMo" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="DD8qa62xRjFOhpAhOgtiMo" Location="VL.CoreLib" />
   <Patch Id="ODXhKytMVHQpSL0d25GLYz">
     <Canvas Id="QbJAYHdcn9LPGWM0BCs6lm" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -8,7 +8,7 @@
     ************************ Application ************************
 
 -->
-    <Node Name="Application" Bounds="100,100" Id="GCCdXTkfQGvbhXflo7UZpi">
+    <Node Name="Application" Bounds="100,226" Id="GCCdXTkfQGvbhXflo7UZpi">
       <p:NodeReference>
         <Choice Kind="ContainerDefinition" Name="Process" />
         <CategoryReference Kind="Category" Name="Primitive" />
@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="SigyByvCqkHFk54f5xYfpC" Bounds="60,90,600,46" ShowValueBox="true" isIOBox="true" Value="A place on a line, said as how far along it is: 0 at the start, 1 at the end. An LFO counts from 0 to 1 over and over.">
+          <Pad Id="SigyByvCqkHFk54f5xYfpC" Bounds="60,90,600,172" ShowValueBox="true" isIOBox="true" Value="A place on a line, said as how far along it is: 0 at the start, 1 at the end. An LFO counts from 0 to 1 over and over.&#xD;&#xA;&#xD;&#xA;Interpolate gives the point that far along; a polygon is walked round its outline, so try a Circle. Substring gives the piece between Start and End: End going from 0 to 1 draws the line, and Start after End reverses it.&#xD;&#xA;&#xD;&#xA;Locate goes the other way: how far along the nearest place to a Point is. Interpolate at that place snaps the point onto the line, as a GPS fix onto a road.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,12 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="JiPd4eC1ofxidK5z0BsqYM" Comment="" Bounds="60,170,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 2 1, 3 3, 5 3, 6 1, 8 2)">
+          <Pad Id="JiPd4eC1ofxidK5z0BsqYM" Comment="" Bounds="60,296,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 2 1, 3 3, 5 3, 6 1, 8 2)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,210,90,19" Id="G181sFE9XcUSpiKV9XDiLj">
+          <Node Bounds="60,336,90,19" Id="G181sFE9XcUSpiKV9XDiLj">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -48,8 +48,9 @@
             <Pin Id="E4buTLt4g8Hjsu3pyR1k9g" Name="Factory" Kind="InputPin" />
             <Pin Id="TgddXPaJnEUP7G3Jw1qaNO" Name="Result" Kind="OutputPin" />
             <Pin Id="Q8xsmDeek0eTAsAiIqFYkj" Name="Success" Kind="OutputPin" />
+            <Pin Id="LK8Ch2temNwPNangdDemVh" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="200,210,65,19" Id="NeKi1T5nqhsUccsCRzj8Fr">
+          <Node Bounds="195,340,65,19" Id="NeKi1T5nqhsUccsCRzj8Fr">
             <p:NodeReference LastCategoryFullName="Animation" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="LFO" />
@@ -69,7 +70,7 @@
             <Pin Id="MyABFGHi8UZO3o9iv2M5Ms" Name="On New Cycle" Kind="OutputPin" />
             <Pin Id="ExfGpE54FPGQGM5oeqNEJh" Name="Cycles" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,260,100,19" Id="CGCFoMRWjUKF4yHJaAeGAY">
+          <Node Bounds="100,390,100,19" Id="CGCFoMRWjUKF4yHJaAeGAY">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Interpolate" />
@@ -79,8 +80,8 @@
             <Pin Id="QY5OTE8NMOkaskASF50VrK" Name="Position" Kind="InputPin" />
             <Pin Id="ObYN4kco6g2qfQfx1MpQ9M" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="AuOIJEjkyfqJral4pl5UXq" Comment="Position" Bounds="280,260,60,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="60,300,45,19" Id="Egt2FMxOIFql0F2de4V2n9">
+          <Pad Id="AuOIJEjkyfqJral4pl5UXq" Comment="Position" Bounds="280,386,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,426,45,19" Id="Egt2FMxOIFql0F2de4V2n9">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -90,7 +91,7 @@
             <Pin Id="OlpviyGoUA9MVYDwmPUyGz" Name="Input 2" Kind="InputPin" />
             <Pin Id="OehnpnM9xJxIsNvxkVAqGf" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,335,140,19" Id="EGumYx1iZcNbHq1BQBtAG1">
+          <Node Bounds="60,461,140,19" Id="EGumYx1iZcNbHq1BQBtAG1">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryCollection" />
@@ -100,22 +101,13 @@
             <Pin Id="Hyme7izmNrv3PoqZ6qD9Mn" Name="Factory" Kind="InputPin" />
             <Pin Id="J3ixLpresRg2XflRovS3bK" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Pi5zOmrgYmoYGUOKyRiz7H" Comment="" Bounds="60,375,180,120" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="LeeWCg8M2ahiFpCN1GghZV" Bounds="60,510,400,44" ShowValueBox="true" isIOBox="true" Value="&lt; Interpolate gives the point that far along. A polygon is walked round its outline: try a Circle.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="TRrMRI6npWVteBI5dFRbRv" Comment="" Bounds="540,170,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 2 1, 3 3, 5 3, 6 1, 8 2)">
+          <Pad Id="Pi5zOmrgYmoYGUOKyRiz7H" Comment="" Bounds="60,501,180,120" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="TRrMRI6npWVteBI5dFRbRv" Comment="" Bounds="663,300,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 2 1, 3 3, 5 3, 6 1, 8 2)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="540,210,90,19" Id="N9fQ5lkOHGu5zj8JZ7mbgx">
+          <Node Bounds="663,340,90,19" Id="N9fQ5lkOHGu5zj8JZ7mbgx">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -125,8 +117,9 @@
             <Pin Id="PnN3Jc7fYkzQH1jtFPsSBm" Name="Factory" Kind="InputPin" />
             <Pin Id="Q5f6RdNPVrWQ76IVAXCGSQ" Name="Result" Kind="OutputPin" />
             <Pin Id="BsyJ4x1hW1HIWOXrlA516x" Name="Success" Kind="OutputPin" />
+            <Pin Id="RGErNrh670eNtTuLKp1NGe" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="680,210,65,19" Id="Tk31nkXjvIae3Y96Kokkm2">
+          <Node Bounds="803,340,65,19" Id="Tk31nkXjvIae3Y96Kokkm2">
             <p:NodeReference LastCategoryFullName="Animation" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="LFO" />
@@ -146,7 +139,7 @@
             <Pin Id="UZgyii8zzIrMDy5D61hjQi" Name="On New Cycle" Kind="OutputPin" />
             <Pin Id="KPrfFSGKmAYM6j0nFvUUQC" Name="Cycles" Kind="OutputPin" />
           </Node>
-          <Node Bounds="540,260,120,19" Id="PThB3EEUg4DR7HNU3R3FkM">
+          <Node Bounds="663,390,120,19" Id="PThB3EEUg4DR7HNU3R3FkM">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Substring" />
@@ -157,22 +150,13 @@
             <Pin Id="PlXdYjMKxFKFOBSHtFuW4A" Name="End" Kind="InputPin" />
             <Pin Id="K6HcYonan2MxTP7gxXJSRg" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="OiARmOXgc2DeuxjZnHH2gp" Comment="" Bounds="665,310,180,120" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="APUFepUY33JRmP67LjtCaG" Bounds="460,441,400,62" ShowValueBox="true" isIOBox="true" Value="&lt; Substring gives the piece between Start and End. End from 0 to 1 draws the line; Start after End reverses it.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="DQGq1XZP31UsoLw7uHvwbE" Comment="" Bounds="1020,170,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 2 1, 3 3, 5 3, 6 1, 8 2)">
+          <Pad Id="OiARmOXgc2DeuxjZnHH2gp" Comment="" Bounds="665,435,180,120" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="DQGq1XZP31UsoLw7uHvwbE" Comment="" Bounds="1022,300,300,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 0, 2 1, 3 3, 5 3, 6 1, 8 2)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="1020,210,90,19" Id="UX9kJYbJfo9FfWnRI3qUTM">
+          <Node Bounds="1020,336,90,19" Id="UX9kJYbJfo9FfWnRI3qUTM">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -182,13 +166,14 @@
             <Pin Id="PZwc4ksTMnEu5KlElq4E44" Name="Factory" Kind="InputPin" />
             <Pin Id="QUEOP3hH72BpF2rSMRMncN" Name="Result" Kind="OutputPin" />
             <Pin Id="NwWftxQurTzwagBWb63Wob" Name="Success" Kind="OutputPin" />
+            <Pin Id="ICwaLArUqgXNtBOzKKRVeV" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Pad Id="Sz0JzHknPaOMPUYFtAqIpj" Comment="" Bounds="1160,240,150,15" ShowValueBox="true" isIOBox="true" Value="POINT (4 1.5)">
+          <Pad Id="Sz0JzHknPaOMPUYFtAqIpj" Comment="" Bounds="1160,366,150,15" ShowValueBox="true" isIOBox="true" Value="POINT (4 1.5)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="1160,270,90,19" Id="DymJxsKf8WFD1FZeEifbxj">
+          <Node Bounds="1160,396,90,19" Id="DymJxsKf8WFD1FZeEifbxj">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -198,8 +183,9 @@
             <Pin Id="Ezm2O0P5mJ5MsGsOGLCJru" Name="Factory" Kind="InputPin" />
             <Pin Id="BBixhGMx58xwgRbrbWreTL" Name="Result" Kind="OutputPin" />
             <Pin Id="SsgNUCy7FoXCLqe5NYAR1g" Name="Success" Kind="OutputPin" />
+            <Pin Id="ER6JkXEkSNeN6XgW2JnifM" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="1020,310,100,19" Id="HFG885rtxI7xGBWPCPX73d">
+          <Node Bounds="1160,460,100,19" Id="HFG885rtxI7xGBWPCPX73d">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Locate" />
@@ -209,8 +195,8 @@
             <Pin Id="HDGxkhvk1wzFKhUyNcMlxD" Name="Point" Kind="InputPin" />
             <Pin Id="GsSQGDjfSL67Uz40nWNa74" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="UADBxaOtnFPsWFe0p7uBPa" Comment="Position" Bounds="1160,350,60,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="1020,350,100,19" Id="Ov44qr5sHTBSJ7kVQQG7cS">
+          <Pad Id="UADBxaOtnFPsWFe0p7uBPa" Comment="Position" Bounds="1196,550,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="1065,540,100,19" Id="Ov44qr5sHTBSJ7kVQQG7cS">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Interpolate" />
@@ -220,7 +206,7 @@
             <Pin Id="Ac9SXoAw0J3Vo46Z39GCa9" Name="Position" Kind="InputPin" />
             <Pin Id="QcpMXmqBEvkT7xdjF9jDgG" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="1020,390,45,19" Id="U6vsxDAiACREeptkAaVTLN">
+          <Node Bounds="1025,576,45,19" Id="U6vsxDAiACREeptkAaVTLN">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -231,7 +217,7 @@
             <Pin Id="ThpSSTIELd1jApCAQuJ0rv" Name="Input 3" Kind="InputPin" />
             <Pin Id="QCZennKkaWgh9gjZdMHF0g" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="1020,425,140,19" Id="IFjDsrSibQDiiEYS2Yhu2a">
+          <Node Bounds="1025,611,140,19" Id="IFjDsrSibQDiiEYS2Yhu2a">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryCollection" />
@@ -241,17 +227,8 @@
             <Pin Id="S93JfFUneG0dxtVJO160m2" Name="Factory" Kind="InputPin" />
             <Pin Id="Uj0z2fDeX5GsOD89CKyHtT" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="EfzZzq7LVXVD8uc4SW8mo9" Comment="" Bounds="1020,465,180,120" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="NgvkQHW1BCjAT4d1W6Yjvd" Bounds="1020,600,400,62" ShowValueBox="true" isIOBox="true" Value="&lt; Locate gives how far along the nearest place is. Interpolate at that place snaps the point onto the line, as a GPS fix onto a road.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="OCWbZfwYfG6PqwRyFMOIKV" Comment="" Bounds="460,300,190,132" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="EfzZzq7LVXVD8uc4SW8mo9" Comment="" Bounds="1027,670,180,120" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="OCWbZfwYfG6PqwRyFMOIKV" Comment="" Bounds="445,434,190,132" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="HpqFtGxty63AMU8eT6zacX" Name="Create" />
         <Patch Id="GOYPHoJ9puIHtMlLkn8sFw" Name="Update" />
@@ -287,5 +264,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="LCXfnqpbQbCzP1VWxwUCjB" Location="VL.NetTopologySuite" Version="0.0.0" />
+  <NugetDependency Id="LCXfnqpbQbCzP1VWxwUCjB" Location="VL.NetTopologySuite" />
 </Document>

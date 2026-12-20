@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="EibDnGlHi6mGRP4GqPiCNI" Bounds="60,95,700,46" ShowValueBox="true" isIOBox="true" Value="An SRID says which coordinate reference system the numbers of a geometry are in. SetSRID writes that label and moves nothing.">
+          <Pad Id="EibDnGlHi6mGRP4GqPiCNI" Bounds="60,95,600,208" ShowValueBox="true" isIOBox="true" Value="An SRID says which coordinate reference system the numbers of a geometry are in. SetSRID writes that label and moves nothing.&#xD;&#xA;&#xD;&#xA;The point here is in metres on the Dutch grid, but the text cannot say so: its SRID before is 0, unset, meaning nobody has said what these numbers are. SetSRID labels it 28992, RD New, the Dutch grid; use the EPSG code the numbers already are in. ToWKT shows the same numbers afterwards: a label, not a move. To change them into another system, use Reproject from VL.PROJ.&#xD;&#xA;&#xD;&#xA;Mixing SRIDs never fails here, it just gives a wrong answer, so label first, then combine. Or label a geometry as it is made: a GeometryFactory into the Factory pin of any creation node, as with the Point below.">
             <p:TypeAnnotation>
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,21 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="J6qBgDIKeYrLb8afuDNfzs" Comment="" Bounds="60,175,200,15" ShowValueBox="true" isIOBox="true" Value="POINT (155000 463000)">
+          <Pad Id="J6qBgDIKeYrLb8afuDNfzs" Comment="" Bounds="60,337,200,15" ShowValueBox="true" isIOBox="true" Value="POINT (155000 463000)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="ED4gsmCxVRy69n2LybLWLl" Bounds="840,170,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Metres on the Dutch grid, but the text cannot say so.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,215,90,19" Id="JNxfgLL9mRXw5cYOSNAkDD">
+          <Node Bounds="60,377,90,19" Id="JNxfgLL9mRXw5cYOSNAkDD">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -58,7 +49,7 @@
             <Pin Id="UGrxFO1ix2t9L9xgqgSxdf" Name="Result" Kind="OutputPin" />
             <Pin Id="VnGJJu0lXs98XWfY5k3Wvp" Name="Success" Kind="OutputPin" />
           </Node>
-          <Node Bounds="300,215,45,19" Id="JBOmYk2LxrKRapeVHmT5ML">
+          <Node Bounds="300,377,45,19" Id="JBOmYk2LxrKRapeVHmT5ML">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SRID" />
@@ -67,17 +58,8 @@
             <Pin Id="TybMGUUpXxCtNUFjC5xWKg" Name="Geometry" Kind="InputPin" />
             <Pin Id="IoEjbsSiyueT6uHNCuIJPv" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="VmncxkxxnFX7Hz0cHafFgQ" Comment="Before" Bounds="300,250,50,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="DoO6Ytr8eBpwa2JSYvQnkx" Bounds="840,222,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; 0: unset. Nobody has said what these numbers are.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,300,110,19" Id="TSgaiLTHPK435CFWA4IUgf">
+          <Pad Id="VmncxkxxnFX7Hz0cHafFgQ" Comment="Before" Bounds="300,412,50,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,462,110,19" Id="TSgaiLTHPK435CFWA4IUgf">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SetSRID" />
@@ -92,16 +74,7 @@
             </Pin>
             <Pin Id="OZ6xyXFsQ64RiNXHhyo79k" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="Ih4oxAPlNqUyZswBMJOa9f" Bounds="840,295,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; 28992 is RD New, the Dutch grid. Use the EPSG code the numbers already are in.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="300,345,45,19" Id="DEyZUcKLvcdKHsSVU4H28X">
+          <Node Bounds="300,507,45,19" Id="DEyZUcKLvcdKHsSVU4H28X">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SRID" />
@@ -110,8 +83,8 @@
             <Pin Id="UUvcNJ5FmBzkGsg2cgb9os" Name="Geometry" Kind="InputPin" />
             <Pin Id="VosLw8IqRDYZhstT4lwqDq" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="AMcgcqo40JFOMGVMHRYj1P" Comment="After" Bounds="300,380,50,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="60,345,45,19" Id="FQQX8LHj2SwHSkIcnyyBst">
+          <Pad Id="AMcgcqo40JFOMGVMHRYj1P" Comment="After" Bounds="300,542,50,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="60,507,45,19" Id="FQQX8LHj2SwHSkIcnyyBst">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -121,26 +94,8 @@
             <Pin Id="SdKQ5b6YVPIeqCZ9DIbxmm" Name="Include Z" Kind="InputPin" />
             <Pin Id="E6MYRIzOIFziStvulO0NgT" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="OFhyggOUl5JtI31bS1d4Im" Comment="" Bounds="60,420,200,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="E0AesVFlrAzWO5VcTDYwbp" Bounds="840,375,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The same numbers: a label, not a move. To change them into another system, use Reproject from VL.PROJ.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="Ct48vMf9pMobC5QOpZXZiV" Bounds="840,455,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Mixing SRIDs never fails here, it just gives a wrong answer. Label first, then combine.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="200,560,100,19" Id="LFHj3J4Sn3x3xINqoSkkwz">
+          <Pad Id="OFhyggOUl5JtI31bS1d4Im" Comment="" Bounds="60,582,200,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="200,722,100,19" Id="LFHj3J4Sn3x3xINqoSkkwz">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="GeometryFactory" />
@@ -154,7 +109,7 @@
             </Pin>
             <Pin Id="Imw8BGo2JXxucPKi3xbzGI" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,560,70,19" Id="CvXb6nMPvypxtnuQyVCyzU">
+          <Node Bounds="60,722,70,19" Id="CvXb6nMPvypxtnuQyVCyzU">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Coordinate" />
@@ -173,7 +128,7 @@
             </Pin>
             <Pin Id="Nx7ImeGouUim32wdkTLRYh" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,610,60,19" Id="Hb7Qsp8P7VtNcqD3CyvNFg">
+          <Node Bounds="60,772,60,19" Id="Hb7Qsp8P7VtNcqD3CyvNFg">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Point" />
@@ -183,7 +138,7 @@
             <Pin Id="BIOTesaJcC8K0IRdmA2aDD" Name="Factory" Kind="InputPin" />
             <Pin Id="CiK2TIYcqVXSTnD9VnI1iK" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,650,40,19" Id="SWwORKlL7gEVGy8ax10Zud">
+          <Node Bounds="60,812,40,19" Id="SWwORKlL7gEVGy8ax10Zud">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SRID" />
@@ -192,16 +147,7 @@
             <Pin Id="Gx6qxPXpeok0IJAuEoM2ky" Name="Geometry" Kind="InputPin" />
             <Pin Id="ALs2vmB1SxkyYHWkEnbZhU" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="Hm6IlDZl5YjyHwkmXOWmR7" Comment="SRID" Bounds="60,690,60,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="FllxYiJM0fhNsZk9OV317i" Bounds="840,560,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Or label it as it is made: a GeometryFactory into the Factory pin of any creation node.">
-            <p:TypeAnnotation>
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
+          <Pad Id="Hm6IlDZl5YjyHwkmXOWmR7" Comment="SRID" Bounds="60,852,60,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="TWlDjXdXTiPgUWBkVzQXjC" Name="Create" />
         <Patch Id="BrdkhVWlMjjgw3kTiwBSKK" Name="Update" />

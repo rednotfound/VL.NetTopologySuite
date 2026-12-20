@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="Ff4XMVvrVB0seSU71RT81z" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="R0E5z9y8IWuAAEkHtdsxuC" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="R0E5z9y8IWuAAEkHtdsxuC" Location="VL.CoreLib" />
   <Patch Id="Uw2zsTXqfV5itEhEJBHy4q">
     <Canvas Id="PsBBFIqoYMwWAVimUbtuf0" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="OmDwWQxq8r408LpFvLYXDg" Bounds="60,95,480,46" ShowValueBox="true" isIOBox="true" Value="The shortest gap between two geometries, and where it is. A is a unit square, B a point some way off.">
+          <Pad Id="OmDwWQxq8r408LpFvLYXDg" Bounds="60,95,600,226" ShowValueBox="true" isIOBox="true" Value="The shortest gap between two geometries, and where it is. A is a unit square, B a point some way off.&#xD;&#xA;&#xD;&#xA;Distance is measured between the closest parts, not the centres: 0 for anything that touches, the square root of 5 here, in the coordinates' own units; on longitude and latitude that is degrees, so project first. Move B inside the square and Distance drops to 0. Move it level with a side and the nearest point on A slides along that side: a point on the boundary, not a vertex.&#xD;&#xA;&#xD;&#xA;NearestPoints gives one coordinate on each geometry, the two ends of the line you would draw; Point turns them into geometry again. IsWithinDistance is True while the gap is no more than Distance: the gap is about 2.24, so 2.5 says True and 2 says False. On big geometries it is cheaper than Distance and a compare.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,26 +33,17 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="ADKnLB014VAS3tX5L054q8" Comment="A" Bounds="60,170,186,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))">
+          <Pad Id="ADKnLB014VAS3tX5L054q8" Comment="A" Bounds="60,350,186,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="T51sxGSv2srlvXK4RBA0W3" Comment="B" Bounds="232,210,186,15" ShowValueBox="true" isIOBox="true" Value="POINT (3 2)">
+          <Pad Id="T51sxGSv2srlvXK4RBA0W3" Comment="B" Bounds="232,390,186,15" ShowValueBox="true" isIOBox="true" Value="POINT (3 2)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="UMrf4Nx5BUcbBZ9ddYBq90" Bounds="580,210,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Move B inside the square: Distance drops to 0. Move it level with a side: the nearest point on A slides along that side - a point on the boundary, not a vertex.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,260,90,19" Id="LHPOErB7TiPUx6sAeCGPgN">
+          <Node Bounds="60,440,90,19" Id="LHPOErB7TiPUx6sAeCGPgN">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -62,8 +53,9 @@
             <Pin Id="LMPKeA551JOGWq0ymhnNJd" Name="Factory" Kind="InputPin" />
             <Pin Id="V76TcUlwrPLoREGHsyWGtn" Name="Result" Kind="OutputPin" />
             <Pin Id="UPmljtDzI93ZhyZ3DqHPq1" Name="Success" Kind="OutputPin" />
+            <Pin Id="VKyHSEFHW7RMc31Ic0ZYd0" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="230,260,90,19" Id="GTzDrfeY7rBlAPXWdYOUoR">
+          <Node Bounds="230,440,90,19" Id="GTzDrfeY7rBlAPXWdYOUoR">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -73,8 +65,9 @@
             <Pin Id="EVlCwrQl0ZIthmQGKAfa99" Name="Factory" Kind="InputPin" />
             <Pin Id="OEZhfDbjkC2bjHhQQZQT0P" Name="Result" Kind="OutputPin" />
             <Pin Id="CfMKXYmoXwfuBpD7DyivzQ" Name="Success" Kind="OutputPin" />
+            <Pin Id="R0a9WGTtHM6OFueHA1Yh5P" Name="Error Message" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,330,70,19" Id="S8VJxohspI5qvgnv2tNSME">
+          <Node Bounds="60,540,70,19" Id="S8VJxohspI5qvgnv2tNSME">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Distance" />
@@ -84,17 +77,8 @@
             <Pin Id="BFHPykQrE9uXCs6Sl0DAEu" Name="B" Kind="InputPin" />
             <Pin Id="VaLrSSem4R26JTHZKRm2Jt" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="EBGWqWJIaFkNuw2Zxe74M9" Comment="Distance" Bounds="60,370,80,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="SIe3RlLeV3gLOo8xiHQwcN" Bounds="580,330,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Between the closest parts, not the centres: 0 for anything that touches. sqrt 5 here, in the coordinates' own units - degrees on lon/lat, so project first.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="230,330,100,19" Id="JWn9lSc9gwlK3vsHR0mUPI">
+          <Pad Id="EBGWqWJIaFkNuw2Zxe74M9" Comment="Distance" Bounds="60,580,80,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="230,540,100,19" Id="JWn9lSc9gwlK3vsHR0mUPI">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="NearestPoints" />
@@ -105,16 +89,7 @@
             <Pin Id="Ka1gQ9wzn5Iywt6Te75rjA" Name="On A" Kind="OutputPin" />
             <Pin Id="I8DCBWRk0mrR2U2FqlkkY7" Name="On B" Kind="OutputPin" />
           </Node>
-          <Pad Id="GC5lIuHYbyOkwpRIXx7BzU" Bounds="580,418,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; NearestPoints gives one coordinate on each geometry: the two ends of the line you would draw. Point turns them into geometry again.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="230,400,60,19" Id="JrCzY7T3u0TVIc8gANZCdF">
+          <Node Bounds="230,610,60,19" Id="JrCzY7T3u0TVIc8gANZCdF">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Point" />
@@ -124,7 +99,7 @@
             <Pin Id="PiM5cRvpEr3NwDosXiL3if" Name="Factory" Kind="InputPin" />
             <Pin Id="LxtkX4EWJuxPsEnJAzhXUl" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="230,450,90,19" Id="Hef4H4xY90sYdzioC4WPcD">
+          <Node Bounds="230,660,90,19" Id="Hef4H4xY90sYdzioC4WPcD">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -133,8 +108,8 @@
             <Pin Id="IYNsznUat78rAXllxuODtv" Name="Include Z" Kind="InputPin" />
             <Pin Id="TcuT0ExY5wjhBhyREajOj6" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="CZVD2btyutWcnJcgVSaNBV" Comment="On A" Bounds="230,490,140,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="400,400,60,19" Id="PopYekNJTBjEyc9vTYVICd">
+          <Pad Id="CZVD2btyutWcnJcgVSaNBV" Comment="On A" Bounds="230,700,140,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="400,610,60,19" Id="PopYekNJTBjEyc9vTYVICd">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Point" />
@@ -144,7 +119,7 @@
             <Pin Id="OToUIpOpubnlRJhk8XVksq" Name="Factory" Kind="InputPin" />
             <Pin Id="Gdgf1tKX9yFSmn12ZJLjoF" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="400,450,90,19" Id="OZePFLURuACgMAUxAhJnD8">
+          <Node Bounds="400,660,90,19" Id="OZePFLURuACgMAUxAhJnD8">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -153,13 +128,13 @@
             <Pin Id="EYT7P5c35MUUIiz107nlxH" Name="Include Z" Kind="InputPin" />
             <Pin Id="O82zZ12P4Y3xR7VFxWUQMs" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="NopOvCe39bbWTohYpyfTAA" Comment="On B" Bounds="400,490,140,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="CwipcsImR2ZOFbFAoC0q7V" Comment="Distance" Bounds="177,550,80,15" ShowValueBox="true" isIOBox="true" Value="2.5">
+          <Pad Id="NopOvCe39bbWTohYpyfTAA" Comment="On B" Bounds="400,700,140,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="CwipcsImR2ZOFbFAoC0q7V" Comment="Distance" Bounds="177,760,80,15" ShowValueBox="true" isIOBox="true" Value="2.5">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Float64" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,580,120,19" Id="GaNYKyQPBDH9do9f6kaQ0T">
+          <Node Bounds="60,790,120,19" Id="GaNYKyQPBDH9do9f6kaQ0T">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="IsWithinDistance" />
@@ -170,16 +145,15 @@
             <Pin Id="NNUlLQkD7z9METL8rWo9Xx" Name="Distance" Kind="InputPin" />
             <Pin Id="AV4xpfa08CD87TFrZAkfBp" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="MD9cPJLSbeP0JIBx0XgODg" Comment="Within" Bounds="60,620,60,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="FTtpcpMxjT6F5yKHDicqdx" Bounds="580,580,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; True while the gap is no more than Distance: the gap is sqrt 5, about 2.24, so 2.5 says True and 2 says False. Cheaper than Distance and a compare on big geometries.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
+          <Pad Id="MD9cPJLSbeP0JIBx0XgODg" Comment="Within" Bounds="60,830,60,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="S63WtE0ZNyNImTbNUObplq" SlotId="KtHh9zchmkE1Lbp2TeCiuG" Bounds="62,480" />
+          <Pad Id="KW93ArcTUrDkOPTZPtjb6y" SlotId="KtHh9zchmkE1Lbp2TeCiuG" Bounds="62,514" />
+          <Pad Id="TEdY1FbMmmQ7NgpAcuLU4b" SlotId="KtHh9zchmkE1Lbp2TeCiuG" Bounds="232,514" />
+          <Pad Id="RTfWLSVnbIumH8DXoJZLFv" SlotId="KtHh9zchmkE1Lbp2TeCiuG" Bounds="62,764" />
+          <Pad Id="L5wGpJQ40obeCF3g2agqFQ" SlotId="Q3vXLZ2Z2ptEcUXCjfLlmn" Bounds="232,480" />
+          <Pad Id="GdOaj61FJRBTa9onzPdYSe" SlotId="Q3vXLZ2Z2ptEcUXCjfLlmn" Bounds="124,514" />
+          <Pad Id="MCZ7JrGiE13wpsGmoDKmLU" SlotId="Q3vXLZ2Z2ptEcUXCjfLlmn" Bounds="324,514" />
+          <Pad Id="Hu9c3kcqPoFVFatkrsuyqy" SlotId="Q3vXLZ2Z2ptEcUXCjfLlmn" Bounds="118,764" />
         </Canvas>
         <Patch Id="Iz8uAwb464cNncQUuMLYsy" Name="Create" />
         <Patch Id="Fz4STYtVsHc8YSL3Y8hOl3" Name="Update" />
@@ -187,25 +161,29 @@
           <Fragment Id="GmJgWPkfgr7mybX3x9REqr" Patch="Iz8uAwb464cNncQUuMLYsy" Enabled="true" />
           <Fragment Id="Myq5jfIuoQaxnV4JtjPEj3" Patch="Fz4STYtVsHc8YSL3Y8hOl3" Enabled="true" />
         </ProcessDefinition>
+        <Slot Id="KtHh9zchmkE1Lbp2TeCiuG" Name="A" />
+        <Slot Id="Q3vXLZ2Z2ptEcUXCjfLlmn" Name="B" />
+        <Link Id="A0Ch43NuS158xTlY8iUSeF" Ids="V76TcUlwrPLoREGHsyWGtn,S63WtE0ZNyNImTbNUObplq" />
+        <Link Id="LWQxECGiNJp3H52tPlWr0H" Ids="KW93ArcTUrDkOPTZPtjb6y,Fyc1pe4HK9g7D0tidcaqAk" />
+        <Link Id="McgXnj3bdgoA0J0sM8YRqj" Ids="TEdY1FbMmmQ7NgpAcuLU4b,TAw6l5F2JyBKPSjoG6sCdL" />
+        <Link Id="QK2cg7qCQ3WpLTGEoC2r3R" Ids="RTfWLSVnbIumH8DXoJZLFv,LrXuM0AHYv9Zh46Ud0SdZs" />
+        <Link Id="IlCmZ7jVxskjoVmYVwfxQN" Ids="OEZhfDbjkC2bjHhQQZQT0P,L5wGpJQ40obeCF3g2agqFQ" />
+        <Link Id="I4Dgf1pDVALVfpG43LcwhL" Ids="GdOaj61FJRBTa9onzPdYSe,BFHPykQrE9uXCs6Sl0DAEu" />
+        <Link Id="QT96G0miIkm41oXGUUypca" Ids="MCZ7JrGiE13wpsGmoDKmLU,RhPtJsyt3wnMwzKTG16f5c" />
+        <Link Id="QzjO0BV9WlP42paz1haDKi" Ids="Hu9c3kcqPoFVFatkrsuyqy,EJGVcd4WoJwiJ8O9i1FFqr" />
         <Link Id="ACMI2LDiubIEG0tTBEGHAN" Ids="ADKnLB014VAS3tX5L054q8,Ovj9lUv6fwE3sQ60XhLvwL" />
         <Link Id="HuiQwOfQoBy2DBhSNrONsJ" Ids="T51sxGSv2srlvXK4RBA0W3,R3pwBmDEHekonm5ArQOuAc" />
-        <Link Id="M0jUueZr2qFW40BRxsnYJM" Ids="V76TcUlwrPLoREGHsyWGtn,Fyc1pe4HK9g7D0tidcaqAk" />
-        <Link Id="JaWRzlrFLvXEYmJV8sMkyX" Ids="OEZhfDbjkC2bjHhQQZQT0P,BFHPykQrE9uXCs6Sl0DAEu" />
         <Link Id="KqkIPt2LGFnKR0T0dIWWGH" Ids="VaLrSSem4R26JTHZKRm2Jt,EBGWqWJIaFkNuw2Zxe74M9" />
-        <Link Id="T4D1ZJ6wNcDd542Dyfas9m" Ids="V76TcUlwrPLoREGHsyWGtn,TAw6l5F2JyBKPSjoG6sCdL" />
-        <Link Id="PphtYDzTG3MXJbGBQfc0nb" Ids="OEZhfDbjkC2bjHhQQZQT0P,RhPtJsyt3wnMwzKTG16f5c" />
         <Link Id="FuTVTbEBu5Ik2418q32c9n" Ids="Ka1gQ9wzn5Iywt6Te75rjA,MH5WA3x0qcqn36A0UcxHmy" />
         <Link Id="NOdEYCPGYDo8fRTvRrIwT9" Ids="LxtkX4EWJuxPsEnJAzhXUl,NV42PBS8k8I5poGcHto2IH" />
         <Link Id="Dm0Ntbx8Kdozvb9NgbBsFl" Ids="TcuT0ExY5wjhBhyREajOj6,CZVD2btyutWcnJcgVSaNBV" />
         <Link Id="K08irhXH1fq1FRGhtl50OV" Ids="I8DCBWRk0mrR2U2FqlkkY7,LVvPZBl5DXcXS9nxzuDuOA" />
         <Link Id="IoQqNof0ygMT8jGpurMUM1" Ids="Gdgf1tKX9yFSmn12ZJLjoF,TH1nFKZLAJTmItMe3exX39" />
         <Link Id="R0fSzCAPyWfuSzYfOsvDBw" Ids="O82zZ12P4Y3xR7VFxWUQMs,NopOvCe39bbWTohYpyfTAA" />
-        <Link Id="MRuIWYAFYg5eFaSIy7kvnl" Ids="V76TcUlwrPLoREGHsyWGtn,LrXuM0AHYv9Zh46Ud0SdZs" />
-        <Link Id="OX3TEJ8orE0uu8aFMtvV1o" Ids="OEZhfDbjkC2bjHhQQZQT0P,EJGVcd4WoJwiJ8O9i1FFqr" />
         <Link Id="IU4I3KW7q56YqmmTYkasLQ" Ids="CwipcsImR2ZOFbFAoC0q7V,NNUlLQkD7z9METL8rWo9Xx" />
         <Link Id="Nh9wRAXK0PyuPP2IEVzfdf" Ids="AV4xpfa08CD87TFrZAkfBp,MD9cPJLSbeP0JIBx0XgODg" />
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="AHX8V0aNFh6mIh8KrlStl4" Location="VL.NetTopologySuite" Version="0.0.0" />
+  <NugetDependency Id="AHX8V0aNFh6mIh8KrlStl4" Location="VL.NetTopologySuite" />
 </Document>

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Document xmlns:p="property" xmlns:r="reflection" Id="BMvJ4a6kv0xPvdX36PKKEt" LanguageVersion="2026.8.0" Version="0.128">
-  <NugetDependency Id="U4tRnb6m5MP7h2HdY28qaA" Location="VL.CoreLib" Version="2026.8.0" />
+  <NugetDependency Id="U4tRnb6m5MP7h2HdY28qaA" Location="VL.CoreLib" />
   <Patch Id="KBZNrxOJhkdwFeV7WA6L9c">
     <Canvas Id="BQKsnM9Yz14MYdiFrDTHlN" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
     <!--
@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="PizQsFkkcU0mLrckMZFmUI" Bounds="60,95,480,46" ShowValueBox="true" isIOBox="true" Value="Select the node and press Ctrl+Shift+W. A window opens: draw in it, and the patch follows.">
+          <Pad Id="PizQsFkkcU0mLrckMZFmUI" Bounds="60,95,600,298" ShowValueBox="true" isIOBox="true" Value="Select a GeometryEditor node and press Ctrl+Shift+W. A window opens: draw in it, and the patch follows.&#xD;&#xA;&#xD;&#xA;In the window, click a shape, then drag its points or the +. Drag a box to select several shapes, or several points. Rectangle and Circle are drags. Two polygons make a MULTIPOLYGON; add a line and it is a GEOMETRYCOLLECTION. Ctrl+Z undoes a stroke. Is Editable is false for geometry with Z or nested collections: it is shown, not changed.&#xD;&#xA;&#xD;&#xA;The drawing lives on the WKT pin and is saved with the patch, so leave that pin unconnected.&#xD;&#xA;&#xD;&#xA;SRID labels the numbers. The second editor uses 4326, WGS 84, what GPS and web maps give, and the window's status bar says lon, lat and degrees. A degree east is shorter than a degree north there, so the box and the window narrow it and the circle stays round. Its Area is in square degrees, not square metres: Reproject (VL.PROJ) to 6677, Japan's zone IX, first to measure. With VL.Mapsui referenced in any open document, an OpenStreetMap basemap shows under the drawing (4326 or 3857; B turns it off). Without it, the grid.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,7 +33,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="60,180,110,19" Id="Fcm41JLNVWJYvIY7MRVj3N">
+          <Node Bounds="74,440,110,19" Id="Fcm41JLNVWJYvIY7MRVj3N">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="GeometryEditor" />
@@ -50,7 +50,7 @@
             <Pin Id="Po8ak14nynZKvir6btkNe6" Name="Is Editable" Kind="OutputPin" />
             <Pin Id="N8Kdjow8K0gN9VHyDoR3Qj" Name="SRID" Kind="InputPin" />
           </Node>
-          <Pad Id="OS3mTnodikCBguOB6o3Lc3" Bounds="580,172,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Select me, then Ctrl+Shift+W.">
+          <Pad Id="OS3mTnodikCBguOB6o3Lc3" Bounds="199,447,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Select me, then Ctrl+Shift+W.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -59,36 +59,9 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="DHyiGLw2iL0qcrl26GW7SC" Comment="" Bounds="60,220,240,170" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Nrhqw4nGiYaezA6MRs4PFc" Comment="Is Editable" Bounds="340,220,35,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="ALg5dN8BMgRUZg9d70I7gl" Bounds="580,220,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Click a shape, then drag its points or the +. Drag a box to select several shapes, or several points.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="NiyCfpDnihnItSPNb41Kvj" Bounds="580,290,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; Rectangle and Circle are drags. Two polygons make a MULTIPOLYGON; add a line and it is a GEOMETRYCOLLECTION.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="HgJ2EteFtQdbOWMBrjN9Ar" Bounds="580,360,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Is Editable is false for geometry with Z or nested collections: shown, not changed.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,420,48,19" Id="MI90EFJsHkVv4Qhbj0bb3D">
+          <Pad Id="DHyiGLw2iL0qcrl26GW7SC" Comment="" Bounds="148,528,240,170" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="Nrhqw4nGiYaezA6MRs4PFc" Comment="Is Editable" Bounds="181,488,35,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="76,718,48,19" Id="MI90EFJsHkVv4Qhbj0bb3D">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="ToWKT" />
@@ -98,31 +71,13 @@
             <Pin Id="KlG9ekB9fQoKZa8liNUmly" Name="Include Z" Kind="InputPin" />
             <Pin Id="DKE1ADMb4H6bVwgfDBdJ48" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="HbnwQ34cff4ixeql2Z3FrQ" Comment="WKT" Bounds="60,460,480,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="Lt9fNCNwcGiOUQA8GRnFfe" Bounds="580,420,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; The drawing lives on the WKT pin and is saved with the patch. Leave that pin unconnected. Ctrl+Z undoes a stroke.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="HJqBBUnCQrB2rZyXBSWdXy" Bounds="580,500,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; SRID labels the numbers. 4326 is lon/lat: the window draws it at true proportions.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="QMKYdToiAf7XosgHZne3Wk" Comment="SRID" Bounds="167,610,50,15" ShowValueBox="true" isIOBox="true" Value="4326">
+          <Pad Id="HbnwQ34cff4ixeql2Z3FrQ" Comment="WKT" Bounds="78,778,480,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="QMKYdToiAf7XosgHZne3Wk" Comment="SRID" Bounds="167,862,50,15" ShowValueBox="true" isIOBox="true" Value="4326">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,640,110,19" Id="Cbmb9h5q7ikChdbsVPqwhB">
+          <Node Bounds="60,892,110,19" Id="Cbmb9h5q7ikChdbsVPqwhB">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="GeometryEditor" />
@@ -138,8 +93,8 @@
             <Pin Id="DAMA4OnmzjNarGIkQQSZI5" Name="Result" Kind="OutputPin" />
             <Pin Id="BxKP7zmU30NPHnf7YqSqew" Name="Is Editable" Kind="OutputPin" />
           </Node>
-          <Pad Id="JBOcBsJIAUOunWkoKGkIAM" Comment="" Bounds="60,680,240,170" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="340,680,40,19" Id="C8fBmHQsGSrakJDqXQTad2">
+          <Pad Id="JBOcBsJIAUOunWkoKGkIAM" Comment="" Bounds="60,932,240,170" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="340,932,40,19" Id="C8fBmHQsGSrakJDqXQTad2">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="SRID" />
@@ -148,8 +103,8 @@
             <Pin Id="MXqT6HNG1MpbJFUWMTKMmI" Name="Geometry" Kind="InputPin" />
             <Pin Id="IDzl1AeBXPeE02Mq6oevfo" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="ICrRHVzuZXdibrmCY9xEFR" Comment="SRID" Bounds="340,720,60,15" ShowValueBox="true" isIOBox="true" />
-          <Node Bounds="340,760,40,19" Id="M8s8WB6MSiwSy0Qij3AA3J">
+          <Pad Id="ICrRHVzuZXdibrmCY9xEFR" Comment="SRID" Bounds="340,972,60,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="340,1012,40,19" Id="M8s8WB6MSiwSy0Qij3AA3J">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Area" />
@@ -158,49 +113,13 @@
             <Pin Id="SbI1nSoe3kBoiy3NFwyB9E" Name="Geometry" Kind="InputPin" />
             <Pin Id="B4ajh4tdXKlPaFaUVlYvwa" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="TJUwET7h5y7DyAq6K7K3CF" Comment="Area" Bounds="340,800,80,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="LTj4YvPhO4fTBHMbVKmqww" Bounds="580,683,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; 4326 is WGS 84, what GPS and web maps give. The window's status bar says lon, lat and degrees.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="QaTieqDeXsRFrLNrgLgBXf" Bounds="580,763,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; A degree east is shorter than a degree north here, so the box and the window narrow it: this circle stays round.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="FoubYfutG9Q9PABYn2eig5" Bounds="580,843,320,44" ShowValueBox="true" isIOBox="true" Value="&lt; Square degrees, not square metres. Reproject (VL.PROJ) to 6677, Japan's zone IX, first to measure.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="T4VieSfEaVGgAcMnoVD4dY" Bounds="580,900,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; With VL.Mapsui referenced in any open document, an OpenStreetMap basemap shows under the drawing (4326 or 3857; B turns it off). Without it, the grid.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="BezXBU60c4GOGZoEUmFIGS" Comment="SRID" Bounds="167,150,35,15" ShowValueBox="true" isIOBox="true" Value="0">
+          <Pad Id="TJUwET7h5y7DyAq6K7K3CF" Comment="Area" Bounds="340,1052,80,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="BezXBU60c4GOGZoEUmFIGS" Comment="SRID" Bounds="181,410,35,15" ShowValueBox="true" isIOBox="true" Value="0">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Integer32" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="CzC6u0cUK91Opu75y4HE4n" Bounds="580,646,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Select me, then Ctrl+Shift+W.">
+          <Pad Id="CzC6u0cUK91Opu75y4HE4n" Bounds="580,898,320,26" ShowValueBox="true" isIOBox="true" Value="&lt; Select me, then Ctrl+Shift+W.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -230,5 +149,5 @@
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="Q825TloDC4jmSCK7mXXR8N" Location="VL.NetTopologySuite" Version="0.0.0" />
+  <NugetDependency Id="Q825TloDC4jmSCK7mXXR8N" Location="VL.NetTopologySuite" />
 </Document>

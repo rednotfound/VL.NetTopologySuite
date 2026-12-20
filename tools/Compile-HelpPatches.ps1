@@ -283,6 +283,16 @@ foreach ($p in $patches) {
     $patchXml = Get-Content $p.FullName -Raw
     $claimed  = @(Get-ClaimedNodes $patchXml)
 
+    # A link VL dropped in silence: an input handed default(object). Seen 2026-12-20 when the drawing
+    # of HowTo Find the shortest path became a process node of the document: its From X pin, linked
+    # inside only to a generic ToFloat32, was inferred as object, and the Float64 IOBox outside was
+    # quietly disconnected. vvvvc exited 0 and every node resolved. Typing the pin fixed it.
+    $dropped = @([regex]::Matches($csharp, '(\w+)_In: default\(object\)') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+    if ($dropped.Count -gt 0) {
+        $failures.Add("$($p.Name): input(s) $($dropped -join ', ') get default(object) - a link was dropped, give the pin a type")
+        Write-Host "  FAIL  default(object) passed to $($dropped -join ', ')" -ForegroundColor Red
+    }
+
     if ($claimed.Count -eq 0) {
         Write-Host "  ok    compiled (uses no VL.NetTopologySuite node)" -ForegroundColor DarkGray
         continue
@@ -306,9 +316,12 @@ foreach ($p in $patches) {
             $class = $OurProcessNodes[$nodeName]
             # The FIRST "__Create__" in the file is a CALL, not the definition, and the parameter
             # list has its own parentheses - hence the lazy `.*?\)\{`. Carried from vl-geojson.
-            $createBody = [regex]::Match(
+            # A patch with process definitions of its own has one __Create__ per definition, and the
+            # first is not necessarily the one holding our node: look in every one (2026-12-20, the
+            # world example split into WorldData, MouseInDegrees, CountryLabels and MapLayer).
+            $createBodies = [regex]::Matches(
                 $csharp, 'public\s+[\w\.]+\s+__Create__\(.*?\)\{(?<body>.*?)\n        \}', 'Singleline')
-            if ($createBody.Success -and $createBody.Groups['body'].Value -match "new\s+[\w\.]*$class\(") {
+            if (@($createBodies | Where-Object { $_.Groups['body'].Value -match "new\s+[\w\.]*$class\(" }).Count -gt 0) {
                 Write-Host "  ok    '$nodeName' is constructed in Create, not Update" -ForegroundColor DarkGray
             }
             else {

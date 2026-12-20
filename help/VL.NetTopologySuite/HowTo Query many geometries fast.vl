@@ -24,7 +24,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="CSl2bTbUQ3uKHq7N9U1U3r" Bounds="60,95,480,47" ShowValueBox="true" isIOBox="true" Value="Asking every geometry &quot;do you touch this?&quot; is fine for ten and hopeless for a hundred thousand. An index answers &quot;which ones MIGHT?&quot; in a handful of steps.">
+          <Pad Id="CSl2bTbUQ3uKHq7N9U1U3r" Bounds="60,95,600,190" ShowValueBox="true" isIOBox="true" Value="Asking every geometry &quot;do you touch this?&quot; is fine for ten and hopeless for a hundred thousand. An index answers &quot;which ones MIGHT?&quot; in a handful of steps.&#xD;&#xA;&#xD;&#xA;SpatialIndex builds the index once. Edit the search area all you like: Indexes Built stays at 1. It rebuilds only when the geometries themselves change; new objects with the same coordinates keep it.&#xD;&#xA;&#xD;&#xA;Query searches by bounding box first. Candidates counts what the boxes find, and their shapes may not touch: the line misses the search area, but its box covers it. Predicate Intersects then keeps only those that really do; None gives all the candidates.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -33,12 +33,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="RzNZSnmGO0qKZa0ocg66PS" Comment="Point" Bounds="62,271,68,15" ShowValueBox="true" isIOBox="true" Value="POINT (1 1)">
+          <Pad Id="RzNZSnmGO0qKZa0ocg66PS" Comment="Point" Bounds="62,414,68,15" ShowValueBox="true" isIOBox="true" Value="POINT (1 1)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="60,300,90,19" Id="AZmRH9y0C894cG5fJsAFLO">
+          <Node Bounds="60,443,90,19" Id="AZmRH9y0C894cG5fJsAFLO">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -49,12 +49,12 @@
             <Pin Id="VDW6zvSY3VJljPe0GFnemD" Name="Result" Kind="OutputPin" />
             <Pin Id="AtCHfkIE2AU4xaM544iQGn" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="T4ZEhIiiTyZfRpy8rNx5AB" Comment="Point" Bounds="200,270,68,15" ShowValueBox="true" isIOBox="true" Value="POINT (5 5)">
+          <Pad Id="T4ZEhIiiTyZfRpy8rNx5AB" Comment="Point" Bounds="200,413,68,15" ShowValueBox="true" isIOBox="true" Value="POINT (5 5)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="198,300,90,19" Id="UXAewKfrgMw9drLGkbSlNJ">
+          <Node Bounds="198,443,90,19" Id="UXAewKfrgMw9drLGkbSlNJ">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -65,12 +65,12 @@
             <Pin Id="RTSHlQYQR12tPWCy4Z3fSO" Name="Result" Kind="OutputPin" />
             <Pin Id="TfQ0sldhdRBhpJhqi9LacL" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="Vhj2KefsNohReKPbBTGUB4" Comment="Polygon" Bounds="338,201,185,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((2 2, 3 2, 3 3, 2 3, 2 2))">
+          <Pad Id="Vhj2KefsNohReKPbBTGUB4" Comment="Polygon" Bounds="338,344,185,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((2 2, 3 2, 3 3, 2 3, 2 2))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="336,300,90,19" Id="GJDolVJG6YE04kdX1noRGW">
+          <Node Bounds="336,443,90,19" Id="GJDolVJG6YE04kdX1noRGW">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -81,12 +81,12 @@
             <Pin Id="F6VWjh4CB13gbLPMQQ7y0V" Name="Result" Kind="OutputPin" />
             <Pin Id="EccznEJt16WvnXQILm8IEe" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="N81XYwf6N5V0oid7GgmSaG" Comment="Line" Bounds="489,261,137,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 4, 4 0)">
+          <Pad Id="N81XYwf6N5V0oid7GgmSaG" Comment="Line" Bounds="489,404,137,15" ShowValueBox="true" isIOBox="true" Value="LINESTRING (0 4, 4 0)">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="487,300,90,19" Id="FpftG78xvIkyY5JpxDM9TN">
+          <Node Bounds="487,443,90,19" Id="FpftG78xvIkyY5JpxDM9TN">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -97,16 +97,7 @@
             <Pin Id="KiYD0l7mYYUH2bXx1mF0dp" Name="Result" Kind="OutputPin" />
             <Pin Id="Ti7RJeQU5QGLkbLDkrEAhf" Name="Success" Kind="OutputPin" />
           </Node>
-          <Pad Id="FwvEJJ1QyBFIF8Jvy1iSeF" Bounds="649,290,320,62" ShowValueBox="true" isIOBox="true" Value="&lt; This line misses the search area, but its bounding BOX covers it. It will be a candidate.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="60,360,419,19" Id="PVa40BjzT7vvT5DZcJuuBG">
+          <Node Bounds="60,503,419,19" Id="PVa40BjzT7vvT5DZcJuuBG">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Cons" />
@@ -118,7 +109,7 @@
             <Pin Id="INMxT8GcgO7w20QUa1UpyG" Name="Input 4" Kind="InputPin" />
             <Pin Id="DA2lTIVQmUjxOf8WygQbTk" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,430,100,19" Id="MU8V6LTEMouKw849Gxm4ro">
+          <Node Bounds="60,573,100,19" Id="MU8V6LTEMouKw849Gxm4ro">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Index" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="SpatialIndex" />
@@ -129,23 +120,14 @@
             <Pin Id="JX3teMQg3fyLYapWMOAruQ" Name="Count" Kind="OutputPin" />
             <Pin Id="L7XqeiivfgussCoOSb1Ach" Name="Indexes Built" Kind="OutputPin" />
           </Node>
-          <Pad Id="PnRmGGY559ZgPDRApMeqXs" Comment="Count" Bounds="110,470,50,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="OTFyzpeug6bM85W23Np92b" Comment="Indexes Built" Bounds="157,500,50,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="BVahQ8gCaWtcWX0h2eWJ3F" Bounds="649,437,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Built once. Edit the search area all you like: Indexes Built stays at 1. It rebuilds only when the set of geometries changes - a different count or object.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Pad Id="IeDhLyqa9K5U3OUmxbjSKh" Comment="Search area" Bounds="117,560,272,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0.5 0.5, 1.5 0.5, 1.5 1.5, 0.5 1.5, 0.5 0.5))">
+          <Pad Id="PnRmGGY559ZgPDRApMeqXs" Comment="Count" Bounds="110,613,50,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="OTFyzpeug6bM85W23Np92b" Comment="Indexes Built" Bounds="157,643,50,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="IeDhLyqa9K5U3OUmxbjSKh" Comment="Search area" Bounds="117,703,272,15" ShowValueBox="true" isIOBox="true" Value="POLYGON ((0.5 0.5, 1.5 0.5, 1.5 1.5, 0.5 1.5, 0.5 0.5))">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="115,600,90,19" Id="CIfYEDQoSjrKZlM9hcJqcZ">
+          <Node Bounds="115,743,90,19" Id="CIfYEDQoSjrKZlM9hcJqcZ">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="FromWKT" />
@@ -156,7 +138,7 @@
             <Pin Id="PUcAkk2J046PRKILoZvRzR" Name="Result" Kind="OutputPin" />
             <Pin Id="Lmyg6KcrT0OBzFPKWyd6B8" Name="Success" Kind="OutputPin" />
           </Node>
-          <Node Bounds="60,660,60,19" Id="P6F5VTZAqLf9HlL3SahkXT">
+          <Node Bounds="60,803,60,19" Id="P6F5VTZAqLf9HlL3SahkXT">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Index" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Query" />
@@ -168,23 +150,14 @@
             <Pin Id="FtOvgcfaWVxOLT3AfWFQBD" Name="Result" Kind="OutputPin" />
             <Pin Id="ATTwMRykeeBSx5Ap97Bo1W" Name="Candidate Count" Kind="OutputPin" />
           </Node>
-          <Pad Id="NTrB0i89ZJgL7i7BvqDsqN" Comment="Predicate" Bounds="230,616,80,15" ShowValueBox="true" isIOBox="true" Value="Intersects">
+          <Pad Id="NTrB0i89ZJgL7i7BvqDsqN" Comment="Predicate" Bounds="230,759,80,15" ShowValueBox="true" isIOBox="true" Value="Intersects">
             <p:TypeAnnotation LastCategoryFullName="NetTopologySuite" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="TypeFlag" Name="SpatialPredicate" />
             </p:TypeAnnotation>
           </Pad>
-          <Pad Id="PIoaeu8SiocIjTGcjDsPWM" Comment="Candidates" Bounds="117,700,50,15" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="QGhP7c6EeQtyl4s277pAic" Comment="Result" Bounds="62,750,270,122" ShowValueBox="true" isIOBox="true" />
-          <Pad Id="L53ltEYaP8itBzLneoPuay" Bounds="649,661,320,80" ShowValueBox="true" isIOBox="true" Value="&lt; Candidates are what the boxes find: their shapes may not touch. Predicate Intersects keeps only those that do; None gives all the candidates.">
-            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
-              <Choice Kind="TypeFlag" Name="String" />
-            </p:TypeAnnotation>
-            <p:ValueBoxSettings>
-              <p:fontsize p:Type="Int32">9</p:fontsize>
-              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
-            </p:ValueBoxSettings>
-          </Pad>
-          <Node Bounds="412,660,80,19" Id="CklGbUnyF0NquPGCVNCG5b">
+          <Pad Id="PIoaeu8SiocIjTGcjDsPWM" Comment="Candidates" Bounds="117,843,50,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="QGhP7c6EeQtyl4s277pAic" Comment="Result" Bounds="62,893,270,122" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="412,803,80,19" Id="CklGbUnyF0NquPGCVNCG5b">
             <p:NodeReference LastCategoryFullName="NetTopologySuite.Operation" LastDependency="VL.NetTopologySuite.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="OperationCallFlag" Name="Intersects" />
@@ -194,7 +167,7 @@
             <Pin Id="EarU1k9AhNAPVKGTNKG4Pu" Name="B" Kind="InputPin" />
             <Pin Id="B6OcrdoMscxUgk8JlrLwdL" Name="Result" Kind="OutputPin" />
           </Node>
-          <Pad Id="HtBMidNy8DwRg1Nrppb5rr" Comment="Line intersects?" Bounds="414,710,60,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="HtBMidNy8DwRg1Nrppb5rr" Comment="Line intersects?" Bounds="414,853,60,15" ShowValueBox="true" isIOBox="true" />
         </Canvas>
         <Patch Id="CMa1XXEGnZne2LXczuPNQl" Name="Create" />
         <Patch Id="OP5U5hs0D4zWQ0D50r0rXh" Name="Update" />
