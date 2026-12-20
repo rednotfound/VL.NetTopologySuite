@@ -78,6 +78,13 @@ foreach ($patch in $patches) {
     $relative = $patch.FullName.Substring($RepoRoot.Length + 1)
     $text     = [IO.File]::ReadAllText($patch.FullName)
 
+    # vvvv 8 saves a dependency with no Version at all (Location="VL.NetTopologySuite" />), as its
+    # own shipped help does: nothing is pinned, so there is nothing to normalise (2026-12-20; 18
+    # patches came back that way from the help walk, as 25 of VL.Mapsui's did the same day).
+    $unversioned = '<NugetDependency\b[^>]*\bLocation="(?:' +
+        (($LocalPackages | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')"(?![^>]*\bVersion=)[^>]*/>'
+    if ($text -notmatch $Pattern -and $text -match $unversioned) { continue }
+
     if ($text -notmatch $Pattern) {
         # Not every help patch has to use nodes from this repository, but one that does not
         # is much more likely to have lost its dependency than to be deliberate.
