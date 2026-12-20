@@ -4,10 +4,11 @@ Geometry for vvvv gamma, built on [NetTopologySuite](https://github.com/NetTopol
 
 * Points, lines and polygons from coordinates, from shapes by position and size, or drawn by hand in an editor window
 * Measuring: area, length, distance, bounds, validity
-* Operations: buffer, union, intersection, difference, simplify, hulls, moving and rotating, a point along a line
+* Operations: buffer, union, intersection, difference, simplify, hulls, moving and rotating, a point along a line, lines into areas, Voronoi cells, triangles
 * Tests: intersects, contains, within, touches and the rest of the spatial predicates
 * Well-Known Text and Well-Known Binary, including the hex text PostGIS prints
-* Attributes on a geometry, a spatial index over many geometries, shortest paths through a network
+* Attributes on a geometry, a spatial index over many geometries and the nearest of them, shortest paths through a network
+* VL.Skia paths and Vector2 rings in and out
 * A geometry draws itself in IOBoxes and tooltips, the way a GIS draws it
 
 It works in double precision and keeps holes, multi-part shapes and validity explicit, so map and survey data come through every step intact. Coordinates are just numbers: nothing here knows about maps or projections. For those, see the related packages below.

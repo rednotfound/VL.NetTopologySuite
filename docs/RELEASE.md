@@ -454,6 +454,32 @@ requires this). `Test-Install -FromNuGetOrg -Version 0.0.10-alpha` failed once m
 listing and passed twice after (signed, 23 of 23); the first output was not kept. Working version
 `0.0.11-alpha`.
 
+## `0.0.11-alpha` — 2026-12-20
+
+The first version for vvvv gamma 8.0 (net10.0); it no longer loads in 7.x. 27 new nodes (111), the
+node review with its two link-breaking changes (B1 `NearestPoints`, B2 `ShortestPath` From/To
+`Coordinate`), `RobustnessTests` and the two answers it changed (`MinimumBoundingCircle`,
+`ConcaveHull`), and every help patch rewritten with one introduction. The release notes in the
+nuspec name all of it.
+
+**The number.** Asked whether this should be `0.1.0`, the maintainer chose `0.0.11-alpha`
+(2026-12-20). The case for `0.1.0-alpha` was the breaking changes and VL.Globe's precedent; a bare
+`0.1.0` was advised against (a stable version ahead of the family, two checks still open). The
+family's numbers have not been in step since VL.Mapsui `0.0.5-alpha`; every package still carries
+`-alpha`.
+
+Gate green from a clean build on branch `release/0.0.11-alpha`: 995 tests, `Test-VLPackage`,
+`Test-VLPatch` (111 of 111 on F1), `pack -NoBuild`, 32 of 32 patches compiled against the nupkg,
+`Test-Install` from `dist\feed`, `Test-Patches` (65 + 3 negatives). The nupkg opened: version,
+the new notes, two dependencies, 32 help patches with the world example's `Assets`, nothing local.
+`Test-VLPackage` failed 18 patches saved by vvvv 8 (no `Version` on the dependency, as
+Normalize already accepts); the check was fixed and negative-tested (a pinned version and a
+missing dependency still fail). **The reference pictures were gone**: untracking them in PR #26
+deleted the local copies on the next pull. Retaken with `-Update` (35 from 32 patches, no help
+patch changed since the afternoon's full comparison) and looked at (the world map named at every
+country's centre, the shortest path, the triangles); one patch compared again: 0.00 %. **Not done
+by hand:** F1 on the new nodes, the world example under a real mouse.
+
 ## Updating a vvvv that already has the previous version
 
 `nuget install VL.NetTopologySuite -pre` again, in vvvv's command line; the nugets folder then

@@ -17,7 +17,24 @@
     <description>Geometry for VL, built on NetTopologySuite: make, measure, combine and test points, lines and polygons; read and write WKT and WKB.</description>
     <summary>Geometry for VL, built on NetTopologySuite: make, measure, combine and test points, lines and polygons; read and write WKT and WKB.</summary>
     <releaseNotes>
-      0.0.11-alpha - In development, not published. Requires vvvv gamma 8.0 or newer (.NET 10): from this version on the package targets net10.0 and no longer loads in vvvv 7.x.
+      0.0.11-alpha (2026-12-20) - Requires vvvv gamma 8.0 or newer (.NET 10): this version no longer
+      loads in vvvv 7.x. Two changes break links in saved patches: Nearest Points is renamed
+      NearestPoints (replace the node), and ShortestPath's From and To take a Coordinate instead of a
+      Point (relink them). Two answers changed on awkward input: MinimumBoundingCircle on points all at
+      one place gives that point with radius 0, and ConcaveHull on NaN coordinates gives an empty polygon.
+      27 new nodes, 111 in all. VL.Skia paths in and out: FromSKPath, FromSKPath (Lines), ToSKPath,
+      Polygon (FromVector2). Nearest finds the closest geometries in a SpatialIndex; Query takes a
+      Predicate, and both output Indices, the positions in the input. Polygonize, LineMerge, Split
+      (Geometry), MaximumInscribedCircle (a label point), Voronoi (clipped to any area), Triangulate (holes
+      left empty), Delaunay, Transform (Matrix), SetCoordinates, OffsetCurve. Comparing and checking:
+      Equals, EqualsExact, Relate (Pattern), ContainsProperly, Normalize, Orient, IsClosed, IsRing, IsCCW,
+      MinimumClearance, HasZ, Dimension. FromWKT and FromWKB output an Error Message next to Success;
+      Coordinates, Geometries, Outlines and Query output a Spread; Resolution on Circle, Ellipse, Arc and
+      Sector is an optional pin. SpatialIndex and Network rebuild only when their geometries' content
+      changes, not on every new but equal object. No node throws or returns null on empty, invalid,
+      NaN or mixed input. Help: 32 patches, each with one short introduction; new ones on paths,
+      nearest geometry, comparing two geometries, turning a polygon's rings, lines into areas, dividing an area among points, triangles, moving vertices,
+      and a world map that answers what is under the mouse (Natural Earth data, shipped in the help).
 
       0.0.10-alpha (2026-11-18) - No node changed. The GeometryEditor window draws a map under the
       drawing when VL.Mapsui 0.0.5-alpha or later is installed and the editor's SRID is 4326 or 3857:
