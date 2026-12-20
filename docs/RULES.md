@@ -157,5 +157,5 @@ Full forensics, kept where they were written:
 - [`../../vvvv-gis/docs/DESIGN.md`](../../vvvv-gis/docs/DESIGN.md) — why VL.GIS is shaped the way
   it is, and the division of labour between the two packages
 
-Those links assume both repositories sit side by side under `D:\2026_Projects\`. If they do not,
+Those links assume both repositories sit side by side in one parent folder. If they do not,
 this file is still complete on its own.

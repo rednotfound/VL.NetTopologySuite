@@ -217,7 +217,7 @@ geometry intersected with an SRID 0 one returns 4326 without complaint. A wrong 
 produces a confident wrong answer that looks exactly like a right one.
 
 **An SRID is a label, not a transformation.** No node here implies that setting it reprojects
-anything, because it does not. That work belongs in a focused package — VL.PROJ (`D:\2026_Projects\vl-proj`, PROJ through
+anything, because it does not. That work belongs in a focused package — VL.PROJ (the `vl-proj` repository beside this one, PROJ through
 SharpProj, 2026-11-11; ProjNet was measured 177 m off) — and is out of scope here.
 
 One wart this package does correct: NTS's `WKTReader` stamps **-1** rather than 0 for "unknown",
@@ -1060,7 +1060,7 @@ for how NTS's entire API looks as nodes.
 
 ## Relationship with the sibling repositories
 
-Two other repositories sit beside this one under `D:\2026_Projects\`.
+Two other repositories sit beside this one, in the same parent folder.
 
 ### `vl-mapsui` (`VL.Mapsui`) — composes through NTS, not through us
 

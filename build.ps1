@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Builds VL.NetTopologySuite and stages it under dist\.
 
@@ -20,7 +20,7 @@
     dist\ is the package *repository*; each folder inside it is a package. Point vvvv at the
     repository, not at a package:
 
-        vvvv.exe --package-repositories D:\2026_Projects\vl-nettopologysuite\dist
+        vvvv.exe --package-repositories <this repository>\dist
 
     Which DLLs get staged is driven by the .vl's <PlatformDependency> entries, so dist\ always
     contains exactly what the document declares.

@@ -31,7 +31,7 @@ repositories currently assert in prose.
 **The MVP described in §35 of the brief already exists, is already wrapped as VL nodes, and is
 already published to nuget.org — in `VL.GIS 0.2.0-alpha`.**
 
-`D:\2026_Projects\vvvv-gis\src\VL.GIS.Core\GeometryNodes.cs` and `SerializationNodes.cs` between
+`vvvv-gis\src\VL.GIS.Core\GeometryNodes.cs` and `SerializationNodes.cs` between
 them ship roughly 40 nodes over NetTopologySuite under the categories `GIS.Geometry` and
 `GIS.Serialization`. Mapped against the brief's own roadmap (§34):
 
