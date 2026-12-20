@@ -10,10 +10,11 @@ comment; the work is deciding whether they earn a node, not writing them.
 
 ## Where it stands — 2026-12-20 (read this first in a new session)
 
-- **Published:** `0.0.10-alpha` on nuget.org (2026-11-18).
-- **Being released:** `0.0.11-alpha` (2026-12-20; the maintainer chose `0.0.11` over `0.1.0-alpha`).
-  It targets vvvv gamma 8.0 (net10.0); the family no longer releases for 7.x. 111 public nodes,
-  32 help patches. The maintainer uploads; the release notes in the nuspec name the two
+- **Published:** `0.0.11-alpha` on nuget.org (2026-12-20; the maintainer chose `0.0.11` over
+  `0.1.0-alpha`), installed back from nuget.org alone; GitHub release `v0.0.11-alpha`. Working
+  version `0.0.12-alpha`.
+- **What 0.0.11-alpha is:** vvvv gamma 8.0 (net10.0); the family no longer releases for 7.x.
+  111 public nodes, 32 help patches. The release notes in the nuspec name the two
   link-breaking changes (B1 `NearestPoints`, B2 `ShortestPath` From/To `Coordinate`; VL.Overworld
   moves when it takes this version) and the two changed answers on awkward input.
 - **Since 0.0.10-alpha**, in merge order: vvvv 8.0 and the node review (docs/REVIEW-NODES.md); the

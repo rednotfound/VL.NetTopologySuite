@@ -480,6 +480,11 @@ patch changed since the afternoon's full comparison) and looked at (the world ma
 country's centre, the shortest path, the triangles); one patch compared again: 0.00 %. **Not done
 by hand:** F1 on the new nodes, the world example under a real mouse.
 
+Merged as PR #29 (`d8fd2d4`), tagged `v0.0.11-alpha`, uploaded in the browser by the maintainer
+the same evening. `Test-Install -FromNuGetOrg -Version 0.0.11-alpha` green at the first try
+(signed, dependencies from nuget.org, every shipped help patch compiles). GitHub release made with
+`gh`. Working version `0.0.12-alpha`.
+
 ## Updating a vvvv that already has the previous version
 
 `nuget install VL.NetTopologySuite -pre` again, in vvvv's command line; the nugets folder then
