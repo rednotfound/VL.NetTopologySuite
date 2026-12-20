@@ -1,9 +1,14 @@
 """Natural Earth (public domain) -> the WKT and name files of the help patch
-'Example Countries and cities under the mouse'. Run with: python -I make-world-data.py <out folder>"""
+'Example Ask a world map what is under the mouse'.
+Run with: python -I Make-WorldHelpData.py <out folder> [<cities.geojson> <countries.geojson>]
+The two inputs default to the sibling repositories vl-geojson and vl-overworld, beside this one."""
 import json, sys, os
 
-CITIES = r"D:\2026_Projects\vl-geojson\help\VL.NetTopologySuite.GeoJSON\Assets\ne_10m_populated_places_simple.geojson"
-COUNTRIES = r"D:\2026_Projects\vl-overworld\help\Assets\countries-population.geojson"
+_parent = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+CITIES = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
+    _parent, "vl-geojson", "help", "VL.NetTopologySuite.GeoJSON", "Assets", "ne_10m_populated_places_simple.geojson")
+COUNTRIES = sys.argv[3] if len(sys.argv) > 3 else os.path.join(
+    _parent, "vl-overworld", "help", "Assets", "countries-population.geojson")
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 

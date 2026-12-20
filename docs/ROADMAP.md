@@ -687,7 +687,7 @@ Recorded as *never* so it stops being re-proposed. The reasoning is in
 | | |
 |---|---|
 | **Rendering, styling, layers, maps** | A different question. `VL.Mapsui` answers it, and this package must not know that maps exist. |
-| **CRS transformation** | VL.PROJ's job (`D:\2026_Projects\vl-proj`, PROJ through SharpProj, since 2026-11-11; ProjNet was measured 177 m off). No node here will ever imply that setting an SRID reprojects anything — because it does not. |
+| **CRS transformation** | VL.PROJ's job (the `vl-proj` repository, PROJ through SharpProj, since 2026-11-11; ProjNet was measured 177 m off). No node here will ever imply that setting an SRID reprojects anything — because it does not. |
 | **GeoJSON** | Lives in a separate NuGet package, brings a feature model that is not this package's business, and deserves its own focused package. Taking it on is the first step towards becoming a generic geospatial file-format package. |
 | **A `Feature` model of our own** | No `VLFeature`, ever. The cross-package need appeared and was answered on 2026-08-22 by wrapping `NetTopologySuite.Features.Feature` — the NTS team's neutral model — as `NetTopologySuite.Feature`. Wrapping theirs is what keeps us from inventing ours. |
 | **Generalised GIS abstractions** | `IGISGeometry`, `IGeoObject`, `SpatialEntity`, `GISContext`, `GISDocument`. No current problem requires any of them. |
