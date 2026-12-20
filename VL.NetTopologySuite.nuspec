@@ -4,7 +4,7 @@
     <id>VL.NetTopologySuite</id>
     <!-- The WORKING version: always one ahead of what is on nuget.org, so a local repack can never be
          mistaken for the published package in a NuGet cache. Managed in step with VL.Mapsui. -->
-    <version>0.0.11-alpha</version>
+    <version>0.0.12-alpha</version>
     <title>VL.NetTopologySuite — NetTopologySuite geometry nodes for vvvv gamma</title>
     <authors>red</authors>
     <owners>red</owners>
@@ -17,6 +17,8 @@
     <description>Geometry for VL, built on NetTopologySuite: make, measure, combine and test points, lines and polygons; read and write WKT and WKB.</description>
     <summary>Geometry for VL, built on NetTopologySuite: make, measure, combine and test points, lines and polygons; read and write WKT and WKB.</summary>
     <releaseNotes>
+      0.0.12-alpha - In development, not published.
+
       0.0.11-alpha (2026-12-20) - Requires vvvv gamma 8.0 or newer (.NET 10): this version no longer
       loads in vvvv 7.x. Two changes break links in saved patches: Nearest Points is renamed
       NearestPoints (replace the node), and ShortestPath's From and To take a Coordinate instead of a
